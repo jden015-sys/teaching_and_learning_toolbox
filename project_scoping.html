@@ -1,0 +1,901 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Scoping + Wrap-up · Learning design</title>
+<style>
+:root{--ink:#172b3a;--muted:#637381;--line:#d8e0e6;--paper:#fff;--bg:#f3f6f8;--blue:#174d6b;--blue2:#e8f1f6;--accent:#287a65;--danger:#a33b3b;--shadow:0 8px 28px rgba(20,43,58,.08)}
+*{box-sizing:border-box}
+html{scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.topbar{background:#102f43;color:#fff;padding:16px max(22px,calc((100vw - 1320px)/2));display:flex;align-items:center;justify-content:space-between;gap:18px;position:sticky;top:0;z-index:10}
+.brand{font-weight:750;letter-spacing:.01em;font-size:18px}.brand small{display:block;color:#c1d3dd;font-size:12px;font-weight:450;margin-top:2px}
+.top-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:flex-end}
+.autosave{font-size:12px;color:#c1d3dd;white-space:nowrap}.autosave.warn{color:#ffd59a}
+.btn-group{display:flex}.btn-group .btn{border-radius:0;margin-left:-1px}.btn-group .btn:first-child{border-radius:7px 0 0 7px;margin-left:0}.btn-group .btn:last-child{border-radius:0 7px 7px 0}
+.howto{margin:0 0 10px;font-size:13px}.howto dt{font-weight:700;margin-top:9px}.howto dd{margin:2px 0 0;color:var(--muted)}
+.shell{max-width:1320px;margin:28px auto;padding:0 22px;display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:22px;align-items:start}
+main{min-width:0}.intro{margin:0 0 18px}.intro h1{font-size:26px;margin:0 0 5px;letter-spacing:-.025em}.intro p{margin:0;color:var(--muted)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:21px;margin-bottom:16px;box-shadow:0 2px 8px rgba(20,43,58,.025)}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.panel h2{font-size:17px;margin:0}.hint{color:var(--muted);font-size:12px;margin:4px 0 0}
+.panel-head .head-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.field{min-width:0}.field>label,.field .flabel{display:block;font-size:12px;font-weight:700;color:#4c606e;margin:0 0 5px}
+.field input,.field textarea,.field select{width:100%;border:1px solid #cbd6de;border-radius:7px;padding:9px 10px;background:#fff;color:var(--ink);outline:none}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:#397c9e;box-shadow:0 0 0 3px #e1eff5}
+.field textarea{min-height:72px;resize:vertical}
+.field textarea.short{min-height:52px}
+.span-1{grid-column:span 1}.span-2{grid-column:span 2}.span-3{grid-column:span 3}.span-4{grid-column:span 4}.span-5{grid-column:span 5}.span-6{grid-column:span 6}
+.item-list{display:grid;gap:10px}
+.item{border:1px solid var(--line);border-radius:9px;padding:13px;background:#fcfdfe}
+.item-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.item-title{font-size:13px;font-weight:750;color:#345264}
+.item-actions{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.icon-btn{border:1px solid var(--line);background:#fff;border-radius:6px;padding:5px 8px;color:#526775;font-size:12px}
+.icon-btn:hover{background:#eef4f7}
+.btn{border:1px solid transparent;border-radius:7px;padding:9px 13px;font-weight:650;font-size:13px}
+.btn-primary{background:#1b5878;color:#fff}.btn-primary:hover{background:#12435e}
+.btn-light{background:#fff;border-color:#cbd6de;color:#244356}.btn-light:hover{background:#f1f6f8}
+.btn-small{padding:7px 10px;font-size:12px;white-space:nowrap}
+.side{position:sticky;top:96px;max-height:calc(100vh - 110px);overflow:auto;padding-bottom:4px}.side .panel{padding:18px}
+.side h3{font-size:14px;margin:0 0 10px}.side p{font-size:13px;color:var(--muted);margin:0 0 12px}
+.side .btn{width:100%;margin:4px 0}
+.stat{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:9px 0;font-size:13px}.stat strong{font-variant-numeric:tabular-nums}
+.note{font-size:12px;color:var(--muted);line-height:1.5}
+.abc-help{background:none;border:0;padding:0;color:#1b5878;font-size:12px;font-weight:650;text-decoration:underline;cursor:pointer}
+.hint .abc-help{margin-left:6px}
+.abc-dialog{width:min(880px,calc(100vw - 32px));max-height:calc(100vh - 40px);border:0;border-radius:14px;padding:0;color:var(--ink);box-shadow:0 18px 60px rgba(10,30,45,.3)}
+.abc-dialog-body{padding:22px}
+.abc-dialog::backdrop{background:rgba(16,47,67,.45)}
+.abc-dialog-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:14px}
+.abc-dialog h2{margin:0 0 6px;font-size:20px}.abc-dialog-head p{margin:0;color:var(--muted);font-size:13px}
+.abc-types{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.abc-type{border-radius:10px;padding:13px 15px}.abc-type h3{margin:0 0 6px;font-size:15px}.abc-type p{margin:0 0 8px;font-size:13px}
+.abc-type ul,.abc-type ol{margin:0;padding-left:18px;font-size:13px}.abc-type li{margin-bottom:3px}
+.help-card{background:#f5f8fa;border:1px solid var(--line)}.span-all{grid-column:1/-1}
+@media(max-width:700px){.abc-types{grid-template-columns:1fr}}
+.hidden{display:none!important}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#173d52;color:white;padding:10px 15px;border-radius:8px;box-shadow:var(--shadow);font-size:13px;z-index:20}
+.badge{font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 9px;white-space:nowrap;background:#eef2f5;color:#4c606e}
+.ok{background:#e3f2ec!important;color:#1f6b55!important}.under{background:#fff3d6!important;color:#8a5a00!important}.over{background:#fbe5e5!important;color:#a33b3b!important}
+.empty-box{padding:16px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:10px;font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:5px;border:1px solid #cbd6de;border-radius:999px;padding:4px 10px 4px 7px;font-size:12px;background:#fff;cursor:pointer;user-select:none}
+.chip input,.field .chip input{margin:0;width:auto;padding:0;border:0;box-shadow:none}
+.chip.on{background:#e8f1f6;border-color:#8fb6cb;color:#12435e;font-weight:650}
+.checks{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.checks li{font-size:12.5px;line-height:1.4;border-radius:7px;padding:7px 9px;background:#eef2f5;color:#4c606e}
+.checks li[data-go]{cursor:pointer}.checks li[data-go]:hover{outline:1px solid #b9c8d2}
+.checks li.good{background:#e3f2ec;color:#1f6b55}.checks li.warn{background:#fff3d6;color:#7a5000}.checks li.bad{background:#fbe5e5;color:#a33b3b}
+/* Project scoping additions */
+.stages{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:14px 0 0}
+.stage-card{display:block;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:12.5px;color:#4c606e;text-decoration:none}
+.stage-card:hover{border-color:#8fb6cb}
+.stage-card strong{display:block;color:var(--ink);font-size:13px;margin-bottom:2px}
+.mini-bar{height:5px;border-radius:3px;background:#e6ecf0;overflow:hidden;margin-top:8px}.mini-bar span{display:block;height:100%;background:#2f8a70;width:0}
+.stage-head{display:flex;align-items:center;gap:12px;margin:26px 0 12px}
+.stage-head:first-child{margin-top:6px}
+.stage-no{flex:none;width:34px;height:34px;border-radius:50%;background:#102f43;color:#fff;font-weight:750;display:grid;place-items:center}
+.stage-head h2{margin:0;font-size:20px;letter-spacing:-.015em}.stage-head p{margin:1px 0 0;color:var(--muted);font-size:13px}
+.sub-head{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin:18px 0 10px;padding-top:14px;border-top:1px dashed var(--line)}
+.sub-head:first-child{margin-top:0;padding-top:0;border-top:0}
+.sub-head h3{margin:0;font-size:14px;color:#163d55}.sub-head .hint{margin-top:2px}
+.row-list{display:grid;gap:6px}
+.row{display:grid;grid-template-columns:2em minmax(0,1fr) auto;gap:8px;align-items:center}
+.row .tag{font-size:12px;font-weight:750;color:#345264;text-align:right}
+.row input{width:100%;border:1px solid #cbd6de;border-radius:7px;padding:8px 10px;outline:none}
+.row input:focus{border-color:#397c9e;box-shadow:0 0 0 3px #e1eff5}
+.check-row{display:flex;align-items:flex-start;gap:8px;font-size:13.5px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fcfdfe;cursor:pointer}
+.check-row input{margin-top:3px;width:auto}
+.check-row.on{background:#e3f2ec;border-color:#a9d3c3}
+.field .check-row{font-weight:500;color:var(--ink)}
+.ref{background:#f5f8fa;border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:13px;white-space:pre-wrap}
+.ref.empty{color:var(--muted);font-style:italic}
+.ref b{display:block;font-size:12px;color:#4c606e;margin-bottom:3px;white-space:normal}
+.pitch-meta{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:12px;color:var(--muted)}
+.q-cat{margin:0 0 6px}
+.q-row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:6px 0;border-top:1px solid #e6ecf0;font-size:13px}
+.q-row:first-of-type{border-top:0}
+.q-row .icon-btn{flex:none}
+.q-row .icon-btn.added{background:#e3f2ec;color:#1f6b55;border-color:#a9d3c3}
+.print-modes{display:grid;gap:6px;margin:0 0 8px}
+.print-modes label{display:flex;gap:8px;align-items:flex-start;font-size:13px;border:1px solid var(--line);border-radius:8px;padding:7px 9px;cursor:pointer}
+.print-modes label.on{background:#e8f1f6;border-color:#8fb6cb}
+.print-modes input{margin-top:3px}
+.print-modes span small{display:block;color:var(--muted);font-size:11.5px}
+.roadmap{list-style:none;margin:0;padding:0;display:grid;gap:6px;counter-reset:rm}
+.roadmap li{counter-increment:rm;position:relative;padding:7px 10px 7px 38px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:13px}
+.roadmap li::before{content:counter(rm);position:absolute;left:9px;top:7px;width:20px;height:20px;border-radius:50%;background:#e8f1f6;color:#12435e;font-weight:750;font-size:11.5px;display:grid;place-items:center}
+.roadmap li.here{border-color:#8fb6cb;background:#f2f8fb}.roadmap li.here::before{background:#1b5878;color:#fff}
+.roadmap a{color:#1b5878;font-weight:650}
+.roadmap small{color:var(--muted)}
+@media(max-width:1100px){.stages{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.shell{grid-template-columns:1fr}.side{position:static;max-height:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.span-1,.span-2,.span-3,.span-4,.span-5,.span-6{grid-column:span 2}.stages{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.topbar{align-items:flex-start;flex-direction:column;position:static}.top-actions{justify-content:flex-start}.shell{padding:0 12px;margin:18px auto}.panel{padding:15px}.grid{grid-template-columns:1fr}.span-1,.span-2,.span-3,.span-4,.span-5,.span-6{grid-column:span 1}.stages{grid-template-columns:1fr}}
+/* Print document. Styles are scoped to #printRoot and also apply on screen (off-screen) so the layout can be measured before printing. */
+#printRoot{display:none;font:var(--pf,9.5pt)/1.3 Arial,Helvetica,sans-serif;color:#172b3a;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#printRoot.measuring{display:block;position:absolute;left:-99999px;top:0;width:186mm;background:#fff}
+#printRoot *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#printRoot .doc-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2em;margin:0 0 .7em;border-bottom:2px solid #163d55;padding-bottom:.4em}
+#printRoot .doc-title{font-size:1.9em;font-weight:700;margin:0;color:#163d55;line-height:1.15}
+#printRoot .doc-kicker{font-size:.85em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#536572;margin:0 0 .2em}
+#printRoot .doc-time{font-size:.95em;color:#536572;text-align:right;flex:none;max-width:40%}
+#printRoot .doc-time strong{display:block;font-size:1.25em;color:#163d55}
+#printRoot .doc-table{width:100%;border-collapse:collapse;table-layout:fixed;margin:0 0 .5em}
+#printRoot .doc-table th,#printRoot .doc-table td{border:1px solid #8b98a1;padding:.4em .55em;vertical-align:top;overflow-wrap:anywhere;text-align:left}
+#printRoot .doc-table thead th{background:#e6eef2;font-weight:700;font-size:.92em}
+#printRoot .doc-table tbody th{background:#f3f6f8;font-weight:700;color:#163d55;font-size:.95em}
+#printRoot .doc-table td.blank{height:var(--bh,1.9em)}
+#printRoot .prompt{display:block;font-weight:400;font-style:italic;color:#6d7880;font-size:.88em;margin-top:.15em}
+#printRoot .stage-label{font-size:.8em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#536572;margin:1.1em 0 .1em;break-after:avoid;page-break-after:avoid}
+#printRoot .sec{margin-top:.6em}
+#printRoot .sec.keep{break-inside:avoid;page-break-inside:avoid}
+#printRoot .section-heading{font-size:1.12em;font-weight:700;color:#173f58;margin:0 0 .3em;border-bottom:1px solid #9eabb3;padding-bottom:.2em;break-after:avoid;page-break-after:avoid}
+#printRoot .lead{font-size:.9em;color:#445762;margin:0 0 .35em;break-after:avoid}
+#printRoot .tick-grid{display:grid;grid-template-columns:1fr 1fr;gap:.25em 1.5em;margin:0 0 .4em}
+#printRoot .tick{display:flex;gap:.45em}
+#printRoot .box{flex:none;width:.95em;height:.95em;border:1px solid #5d6d78;border-radius:2px;margin-top:.12em;text-align:center;line-height:.9em;font-size:.95em;font-weight:700;color:#1f6b55}
+#printRoot tr{break-inside:avoid;page-break-inside:avoid}
+#printRoot thead{display:table-header-group}
+#printRoot .muted-print{color:#6d7880;font-style:italic}
+#printRoot .check-list{margin:0;padding-left:1.2em}#printRoot .check-list li{margin:0 0 .2em}
+#printRoot ol.agenda{margin:0 0 .4em;padding-left:1.5em}
+#printRoot .pitch{font-size:1.08em;border-left:3px solid #2f8a70;padding:.3em .7em;background:#f1f8f5;margin:0 0 .5em}
+@page{size:A4 portrait;margin:12mm 12mm 14mm}
+@media print{
+  body{background:#fff}
+  .topbar,.shell,.toast,.abc-dialog{display:none!important}
+  #printRoot{display:block!important}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">Project Scoping + Wrap-up <small>Learning design projects · first meeting to celebration</small></div>
+  <div class="top-actions">
+    <span class="autosave" id="autosave" role="status" title="Your project record is saved automatically in this browser as you type.">✓ Autosaved in this browser</span>
+    <div class="btn-group" role="group" aria-label="Project file">
+      <button class="btn btn-light" id="newBtn" title="Clear the form and start a new project">New project</button>
+      <button class="btn btn-light" id="uploadBtn" title="Open a .json project file you saved earlier">Open saved file</button>
+      <button class="btn btn-light" id="downloadBtn" title="Download this project as a .json file you can reopen later">Save to file</button>
+    </div>
+    <button class="btn btn-primary" id="printBtn" title="Open the A4 printout chosen in the sidebar. Choose Save as PDF in the print dialog for a PDF.">Print or save PDF</button>
+    <input type="file" id="fileInput" accept=".json,application/json" class="hidden">
+  </div>
+</header>
+
+<div class="shell">
+<main>
+  <div class="intro"><h1>Scope, run and close a learning design project</h1><p>One record for the whole project. Start it before your first meeting, fill in the scope with the teaching team, keep it up to date as things change, and finish it with the wrap-up and reflection. Everything is a prompt, not a rule: skip what doesn't apply. <button type="button" class="abc-help" data-help="processDialog">Where this fits in the design process</button></p>
+    <nav class="stages" id="stages" aria-label="Project stages"></nav>
+  </div>
+  <div id="form"></div>
+</main>
+
+<aside class="side">
+  <section class="panel">
+    <h3>Project progress</h3>
+    <div id="progress"></div>
+    <h3 style="margin-top:12px">Project health</h3>
+    <ul class="checks" id="checks" role="status"></ul>
+    <label style="display:block;font-size:12px;color:#526775;margin-top:10px"><input type="checkbox" id="includeChecks"> Include project health in the full record printout</label>
+  </section>
+  <section class="panel">
+    <h3>Printout</h3>
+    <p>Choose what to print, then use <strong>Print or save PDF</strong>.</p>
+    <div class="print-modes" id="printModes" role="radiogroup" aria-label="Printout"></div>
+    <button class="btn btn-primary" id="printBtn2">Print or save PDF</button>
+  </section>
+  <section class="panel">
+    <h3>Saving, opening and printing</h3>
+    <p>Everything is in the bar at the top of the page.</p>
+    <dl class="howto">
+      <dt>Autosave</dt><dd>Your project saves in this browser as you type. Come back on the same computer and browser and it will still be here.</dd>
+      <dt>Save to file</dt><dd>Downloads the project as a .json file. Keep it in the project folder so anyone on the team can open it and carry on.</dd>
+      <dt>Open saved file</dt><dd>Loads a .json file you saved earlier so you can keep editing.</dd>
+      <dt>Print or save PDF</dt><dd>Opens the A4 printout you chose above. For a PDF, choose "Save as PDF" in the print dialog. A PDF can't be reopened for editing, so use Save to file as well.</dd>
+    </dl>
+    <p class="note">Nothing is sent to a server.</p>
+  </section>
+</aside>
+</div>
+
+<datalist id="peopleList"></datalist>
+<div id="printRoot" aria-hidden="true"></div>
+
+<dialog id="processDialog" class="abc-dialog" aria-labelledby="processDialogTitle"><div class="abc-dialog-body">
+  <div class="abc-dialog-head">
+    <div><h2 id="processDialogTitle">Where this tool fits in the learning design process</h2>
+    <p>Treat the process as a road map with signposts rather than a strict sequence. The highlighted steps are the ones this tool covers. The other tools in the toolbox pick up the design work in between.</p></div>
+    <button type="button" class="icon-btn" data-close aria-label="Close">✕</button>
+  </div>
+  <div class="abc-types">
+    <section class="abc-type help-card span-all"><h3>The road map</h3>
+      <ol class="roadmap">
+        <li><strong>Proposal.</strong> <small>The project is proposed and approved, with a type (strategic, small ad hoc, paid) that sets how it's governed.</small></li>
+        <li><strong>Team allocated.</strong> <small>Designers and a project lead are allocated, based on interest, skills and current workload.</small></li>
+        <li class="here"><strong>Internal planning meeting.</strong> <small>The design team discusses the proposal, roles and what to ask at scoping. <em>Stage 1: Prepare.</em></small></li>
+        <li class="here"><strong>Project board and shared spaces.</strong> <small>Set up the project card, chat channels and file space. <em>Stage 3: Communication and housekeeping.</em></small></li>
+        <li class="here"><strong>Scoping meeting with the teaching team.</strong> <small>Build the relationship, agree the vision and scope, and set up a regular meeting. <em>Stage 2: Scope.</em></small></li>
+        <li><strong>Curriculum mapping.</strong> <small>Map outcomes, assessment and content. Use the <a href="../course-map/course-map.html">Course Map</a>.</small></li>
+        <li><strong>Design.</strong> <small>Plan topics and sessions with the <a href="../topic-planner/topic-planner.html">Topic Planner</a>, <a href="../lesson-planner/lesson-planner.html">Lesson Planner</a> and <a href="../outcome-verbs/outcome-verbs.html">Outcome Verbs</a>.</small></li>
+        <li class="here"><strong>Updates to the team.</strong> <small>A short start-up presentation, regular updates on the project card, and scope check-ins. <em>Stage 4: Review.</em></small></li>
+        <li class="here"><strong>Wrap-up.</strong> <small>Final meeting and evaluation with the teaching team, the closing reflection and a one-page wrap-up. <em>Stage 5: Close.</em></small></li>
+        <li class="here"><strong>Celebration.</strong> <small>Your project has launched. Take time to celebrate, and share it as an exemplar.</small></li>
+      </ol></section>
+  </div>
+</div></dialog>
+
+<dialog id="rolesDialog" class="abc-dialog" aria-labelledby="rolesDialogTitle"><div class="abc-dialog-body">
+  <div class="abc-dialog-head">
+    <div><h2 id="rolesDialogTitle">People and roles</h2>
+    <p>Projects that went well had roles communicated from the start and a strong lead. Projects that struggled often had unclear roles, key people missing from scoping, or a decision maker who wasn't available.</p></div>
+    <button type="button" class="icon-btn" data-close aria-label="Close">✕</button>
+  </div>
+  <div class="abc-types">
+    <section class="abc-type help-card"><h3>Before scoping</h3>
+      <ul><li>Name a project lead, and a co-lead if the project is large. The lead sets deadlines, moves the project along, and manages communication and administration.</li>
+      <li>List everyone who should be at the scoping meeting, including the teaching staff who will do the work, not only the people who proposed it.</li>
+      <li>Identify other stakeholders (programme leaders, media, library, student partners) and the input you'll need from them.</li>
+      <li>Name who signs off decisions, and check when they're available.</li></ul></section>
+    <section class="abc-type help-card"><h3>Sharing out the work</h3>
+      <ul><li>Take time to find each person's strengths and how they'd like to contribute, so roles can be shared out by strength rather than only assigned by the lead.</li>
+      <li>Be clear from the start about what you expect from the teaching team: time each week, content, feedback turnaround and decisions.</li>
+      <li>Agree what the design team does and doesn't do, so the work stays a partnership rather than a service request.</li>
+      <li>Follow up on these expectations during the project, not just at the end.</li></ul></section>
+  </div>
+</div></dialog>
+
+<dialog id="relationshipDialog" class="abc-dialog" aria-labelledby="relationshipDialogTitle"><div class="abc-dialog-body">
+  <div class="abc-dialog-head">
+    <div><h2 id="relationshipDialogTitle">Building the relationship</h2>
+    <p>The first meeting sets the tone for the whole project. Aim for a relationship that is authentic and welcoming, and for a shared challenge you are working on together.</p></div>
+    <button type="button" class="icon-btn" data-close aria-label="Close">✕</button>
+  </div>
+  <div class="abc-types">
+    <section class="abc-type help-card"><h3>Introductions</h3>
+      <ul><li>Design team: who you are, your background and interests, what drew you to this project, and what you can do. In an online meeting, a slide per person works well.</li>
+      <li>Teaching team: what drew them to the discipline or programme, how long they've taught it, their experience of teaching or learning online, and recent wins and challenges.</li>
+      <li>Ask what matters most to them about how they teach this subject.</li></ul></section>
+    <section class="abc-type help-card"><h3>Relational, not transactional</h3>
+      <ul><li>Empathise and listen to their pains and challenges as well as their wishes. Say clearly how you can help.</li>
+      <li>Check their workload and availability before setting timelines.</li>
+      <li>Send an action plan after each meeting, and support them step by step without overloading them.</li>
+      <li>Learn enough about the subject area to talk with them about it. Allow time for this.</li>
+      <li>Connect designers directly with the teaching team from the start.</li></ul></section>
+    <section class="abc-type help-card span-all"><h3>A one-page brief</h3>
+      <p>Before or at the first meeting, give the teaching team a one-page brief: who the design team is, what you can do, the learning design process and the project roles. The <strong>Scoping summary</strong> printout from this tool can serve as that brief once the scope is agreed.</p></section>
+  </div>
+</div></dialog>
+
+<dialog id="scopeDialog" class="abc-dialog" aria-labelledby="scopeDialogTitle"><div class="abc-dialog-body">
+  <div class="abc-dialog-head">
+    <div><h2 id="scopeDialogTitle">Writing a clear scope</h2>
+    <p>When the scope was shared and referred to, it kept projects on track when things got murky. When it wasn't clear, projects suffered from scope creep, moving goalposts and unrealistic timelines.</p></div>
+    <button type="button" class="icon-btn" data-close aria-label="Close">✕</button>
+  </div>
+  <div class="abc-types">
+    <section class="abc-type help-card"><h3>Start with the problem</h3>
+      <ul><li>Develop the scope with the designers and teaching team together, after the problem is clearly defined.</li>
+      <li>Then describe what the completed, successful project looks like. These become the objectives you check against at wrap-up.</li>
+      <li>Surface assumptions made before the project reached the design team, and check them.</li>
+      <li>Consider one or two longer workshop meetings for these decisions.</li></ul></section>
+    <section class="abc-type help-card"><h3>Set boundaries</h3>
+      <ul><li>Say what is in scope <em>and</em> out of scope, with explicit time commitments or release time.</li>
+      <li>Balance fixed and flexible: everyone should be able to question whether the scope still suits the project, through an agreed check-in rather than drift.</li>
+      <li>Record risks and constraints with a plan for each.</li></ul></section>
+    <section class="abc-type help-card"><h3>Elevator pitch</h3>
+      <p>Two or three sentences that someone joining part-way through can read to understand the project. Aim for 50 words or fewer. It also heads the scoping summary and wrap-up printouts.</p></section>
+    <section class="abc-type help-card"><h3>Wider goals</h3>
+      <ul><li>Note how the project supports institutional, faculty or programme strategy.</li>
+      <li>Plan how Indigenous knowledge and perspectives, such as mātauranga Māori, will be part of the design from the start.</li></ul></section>
+  </div>
+</div></dialog>
+
+<dialog id="planDialog" class="abc-dialog" aria-labelledby="planDialogTitle"><div class="abc-dialog-body">
+  <div class="abc-dialog-head">
+    <div><h2 id="planDialogTitle">Action plan and communication</h2>
+    <p>A scope works best when it's followed by a clear plan, and when everyone knows how they'll talk to each other and where the work lives.</p></div>
+    <button type="button" class="icon-btn" data-close aria-label="Close">✕</button>
+  </div>
+  <div class="abc-types">
+    <section class="abc-type help-card"><h3>Action plan</h3>
+      <ul><li>Agree milestones with a date and an owner for each.</li>
+      <li>Mark one or more as review points, such as a midway scope check-in.</li>
+      <li>Identify professional development the teaching team needs, and existing teaching and learning resources you can reuse.</li>
+      <li>Send the updated action plan after each meeting.</li></ul></section>
+    <section class="abc-type help-card"><h3>Communication</h3>
+      <ul><li>Agree channels: often a shared channel with the teaching team, a design-team-only channel, and a shared document space.</li>
+      <li>Decide how versions are managed, who sets the spaces up, and who owns the folders and chats when the project ends.</li>
+      <li>Make sure designers and the lead have direct contact with the teaching team and stakeholders, so nobody waits on a go-between.</li>
+      <li>Chat posts are often lost when a project closes. Copy anything worth keeping into a project file as you go.</li></ul></section>
+  </div>
+</div></dialog>
+
+<dialog id="reviewDialog" class="abc-dialog" aria-labelledby="reviewDialogTitle"><div class="abc-dialog-body">
+  <div class="abc-dialog-head">
+    <div><h2 id="reviewDialogTitle">Keeping the scope alive</h2>
+    <p>Use the scope as the plan for the project, not a document that's filed after the first meeting.</p></div>
+    <button type="button" class="icon-btn" data-close aria-label="Close">✕</button>
+  </div>
+  <div class="abc-types">
+    <section class="abc-type help-card"><h3>When to check in</h3>
+      <ul><li>At the review points in your action plan, and at least once midway.</li>
+      <li>Whenever a significant change is agreed, such as a new deliverable, a changed deadline or a change in people.</li>
+      <li>When someone new joins: share the elevator pitch and scoping summary.</li></ul></section>
+    <section class="abc-type help-card"><h3>What to record</h3>
+      <ul><li>What was reviewed or changed, who agreed it, and its effect on the timeline, deliverables or roles.</li>
+      <li>Follow-up on the expectations agreed at the start, for both teams.</li>
+      <li>Brief progress updates for your team. These make the closing reflection much easier to write.</li></ul></section>
+  </div>
+</div></dialog>
+
+<dialog id="closeDialog" class="abc-dialog" aria-labelledby="closeDialogTitle"><div class="abc-dialog-body">
+  <div class="abc-dialog-head">
+    <div><h2 id="closeDialogTitle">Closing the project</h2>
+    <p>The wrap-up has two audiences: the project team, who get a one-page summary, and your own team, who learn from an open and honest reflection.</p></div>
+    <button type="button" class="icon-btn" data-close aria-label="Close">✕</button>
+  </div>
+  <div class="abc-types">
+    <section class="abc-type help-card"><h3>One-page wrap-up (for the project team)</h3>
+      <ul><li>A summary of the project and what it achieved against the success vision.</li>
+      <li>Who to contact for further work.</li>
+      <li>An evaluation plan: how and when the project's effect will be evaluated.</li>
+      <li>Print it with the <strong>One-page wrap-up</strong> option in the sidebar.</li></ul></section>
+    <section class="abc-type help-card"><h3>Closing reflection (for your team)</h3>
+      <ul><li>What worked well, what was challenging, what you learned, and what you'd do differently.</li>
+      <li>Keep reflections where your team can find them, to help with related projects, professional growth and new staff onboarding.</li>
+      <li>Use them for project showcases and exemplars.</li>
+      <li>Pass ideas for improving team processes on to whoever can act on them.</li></ul></section>
+  </div>
+</div></dialog>
+
+<dialog id="questionDialog" class="abc-dialog" aria-labelledby="questionDialogTitle"><div class="abc-dialog-body">
+  <div class="abc-dialog-head">
+    <div><h2 id="questionDialogTitle">Scoping question bank</h2>
+    <p>Add the questions you want to ask at the scoping meeting. They go into your list, where you can reword them and take notes on the answers.</p></div>
+    <button type="button" class="icon-btn" data-close aria-label="Close">✕</button>
+  </div>
+  <div class="abc-types" id="qbank"></div>
+</div></dialog>
+<div id="toast" class="toast hidden" role="status"></div>
+
+<script>
+const STORAGE_KEY = "projectScoping.project.v1";
+let idSeq = 0;
+const uid = p => p + Date.now().toString(36) + (idSeq++).toString(36) + Math.random().toString(36).slice(2,6);
+const $ = id => document.getElementById(id);
+const esc = value => String(value ?? "").replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const has = v => String(v||"").trim()!=="";
+const words = s => (String(s||"").trim().match(/\S+/g)||[]).length;
+let toastTimer;
+function toast(message){$("toast").textContent=message;$("toast").classList.remove("hidden");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.add("hidden"),3200)}
+
+// ---------- What the form contains ----------
+const STAGES = [
+  {n:1,name:"Prepare",when:"Before the first meeting · design team"},
+  {n:2,name:"Scope",when:"First meeting with the teaching team"},
+  {n:3,name:"Plan",when:"Roles, action plan and communication"},
+  {n:4,name:"Review",when:"During the project"},
+  {n:5,name:"Close",when:"Wrap-up, reflection and celebration"}
+];
+const GROUPS = {design:"Design team",teaching:"Teaching team",stakeholder:"Other stakeholder"};
+const STATUS = ["Not started","In progress","Done"];
+// Field types: text, date, textarea, short (small textarea), select, chips, pitch, check.
+// q is the prompt shown on the blank paper form; bh is the writing space on that form.
+const SECTIONS = [
+  {id:"details",stage:1,title:"Project details",hint:"The basics. Start these before your internal planning meeting.",summary:true,fields:[
+    {k:"details.title",label:"Project title",span:4,ph:"e.g. Blended redesign of first-year statistics"},
+    {k:"details.type",label:"Project type",type:"select",span:2,options:["","Strategic / institution-wide","Small ad hoc","Paid (on charge)","Faculty or school initiative","Other"]},
+    {k:"details.courses",label:"Programme and courses",span:6,ph:"e.g. Bachelor of Science · STAT 101 and STAT 102"},
+    {k:"details.start",label:"Project start",type:"date",span:2},
+    {k:"details.first",label:"First meeting with the teaching team",type:"date",span:2},
+    {k:"details.end",label:"Target finish",type:"date",span:2},
+    {k:"details.lead",label:"Project lead",span:2,ph:"Name",list:true},
+    {k:"details.colead",label:"Co-lead (optional)",span:2,ph:"Name",list:true},
+    {k:"details.decider",label:"Decision maker / sign-off",span:2,ph:"Name and role",list:true}
+  ]},
+  {id:"people",stage:1,title:"People on the project",hint:"Everyone who should be part of scoping: the design team, the teaching team and other stakeholders. Note strengths now so roles can be shared out by strength.",help:"rolesDialog",helpText:"Roles that work",summary:true,list:"people"},
+  {id:"prep",stage:1,title:"Internal planning meeting",hint:"Design team only, before you meet the teaching team. Discuss the proposal, plan the scoping meeting and talk through roles.",fields:[
+    {k:"prep.draw",label:"What draws each of us to this project?",type:"short",span:3,ph:"Interests, research and experience we bring",bh:4},
+    {k:"prep.approach",label:"Development and design approach (brainstorm)",type:"short",span:3,ph:"Approaches, models or examples that might fit",bh:4},
+    {k:"prep.assumptions",label:"Assumptions to check with the teaching team",type:"short",span:6,ph:"What was decided before the project reached us? What don't we know yet?",bh:3.5}
+  ],list:"agenda",listTitle:"Agenda for the first meeting",listHint:"Send it to the teaching team before you meet."},
+  {id:"rel",stage:2,title:"Building the relationship",hint:"Start relational, not transactional. Listen to the teaching team's experiences, challenges and wishes, and say clearly how you can help.",help:"relationshipDialog",helpText:"Introduction prompts",fields:[
+    {k:"rel.designIntro",label:"Design team introductions",type:"short",span:3,ph:"Who we are, our background and interests, what we can do",bh:4},
+    {k:"rel.teachingIntro",label:"Teaching team introductions",type:"short",span:3,ph:"Why this discipline, how long teaching it, experience of teaching online, recent wins and challenges",bh:4},
+    {k:"rel.important",label:"What matters most to them about how they teach this?",type:"short",span:6,bh:3},
+    {k:"rel.team",label:"Teaching team skills, experience and interests",type:"short",span:3,bh:3},
+    {k:"rel.workload",label:"Workload and availability",type:"short",span:3,ph:"Teaching load, release time, leave and busy periods",bh:3}
+  ]},
+  {id:"questions",stage:2,title:"Scoping questions",hint:"Questions to ask at the meeting, with notes on the answers. Pick from the question bank or write your own.",help:"questionDialog",helpText:"Open the question bank",list:"questions"},
+  {id:"vision",stage:2,title:"Shared vision",hint:"Agree the problem first, then what success looks like. Capture both teams' expectations.",help:"scopeDialog",helpText:"Writing a clear scope",summary:true,fields:[
+    {k:"vision.problem",label:"The problem we're solving",type:"textarea",span:6,ph:"What isn't working now, for whom, and why it matters",bh:4},
+    {k:"vision.success",label:"What a successful project looks like",type:"textarea",span:6,ph:"At the end of the project… (these become your objectives at wrap-up)",bh:4},
+    {k:"vision.expTeaching",label:"Teaching team's expectations of the project and of us",type:"short",span:3,bh:3.5},
+    {k:"vision.expDesign",label:"Design team's expectations of the teaching team",type:"short",span:3,bh:3.5},
+    {k:"vision.cohort",label:"Students: who they are, and their needs and expectations",type:"short",span:6,bh:3},
+    {k:"vision.pitch",label:"Elevator pitch",type:"pitch",span:6,ph:"Two or three sentences anyone joining the project can read to understand it.",q:"Two or three sentences, 50 words or fewer.",bh:3}
+  ]},
+  {id:"spec",stage:2,title:"Project specification",hint:"Go through the proposal together so everyone shares the same picture. Clear boundaries make scope creep easier to spot.",help:"scopeDialog",helpText:"Setting boundaries",summary:true,fields:[
+    {k:"spec.outline",label:"Project outline",type:"short",span:6,ph:"What the finished project will look like for the teaching team",bh:3},
+    {k:"spec.courses",label:"Number of courses: new content or redevelopment",span:3,ph:"e.g. 2 courses, redevelopment"},
+    {k:"spec.delivery",label:"Delivery mode",type:"chips",span:3,options:["Online","Blended","Flipped","Face to face","Hybrid","Interactive / active"]},
+    {k:"spec.resources",label:"Existing resources and programme outcomes",type:"short",span:3,ph:"Slides, lesson plans, assessments and outcomes we can build on",bh:3},
+    {k:"spec.deliverables",label:"Deliverables and milestones expected",type:"short",span:3,bh:3},
+    {k:"spec.artefacts",label:"Artefacts we'll collaborate on",span:6,ph:"e.g. course map, topic plans, storyboards, a prototype module"},
+    {k:"spec.inScope",label:"In scope",type:"short",span:3,bh:3},
+    {k:"spec.outScope",label:"Out of scope",type:"short",span:3,ph:"What this project won't do. Agreeing this now guards against scope creep.",bh:3},
+    {k:"spec.strategic",label:"Links to strategic goals",type:"short",span:3,ph:"Institutional, faculty or programme priorities this supports",bh:2.5},
+    {k:"spec.indigenous",label:"Indigenous knowledge and perspectives",type:"short",span:3,ph:"e.g. how mātauranga Māori will be part of the design",bh:2.5}
+  ],list:"risks",listTitle:"Constraints and risks",listHint:"Timeline, platform, accreditation, budget, people. Note how you'll manage each."},
+  {id:"roles",stage:3,title:"Roles and expectations",hint:"Be explicit about who does what. Projects with clear roles from the start and a strong lead go better.",help:"rolesDialog",helpText:"Roles that work",summary:true,fields:[
+    {k:"roles.lead",label:"What the project lead is responsible for",type:"short",span:3,ph:"Deadlines, progressing the project, communication, administration",bh:3},
+    {k:"roles.teaching",label:"What we need from the teaching team",type:"short",span:3,ph:"Time each week, content, feedback turnaround, decisions",bh:3},
+    {k:"roles.stakeholders",label:"Input needed from other stakeholders",type:"short",span:3,bh:3},
+    {k:"roles.decisions",label:"How decisions and sign-off happen",type:"short",span:3,bh:3}
+  ]},
+  {id:"plan",stage:3,title:"Action plan and milestones",hint:"Agree milestones with dates, owners and review points, and send the updated plan after each meeting.",help:"planDialog",helpText:"Action plan tips",summary:true,list:"milestones",listFirst:true,fields:[
+    {k:"plan.pd",label:"Professional development the teaching team needs",type:"short",span:3,bh:2.5},
+    {k:"plan.reuse",label:"Existing teaching and learning resources to reuse",type:"short",span:3,bh:2.5}
+  ]},
+  {id:"comms",stage:3,title:"Communication and housekeeping",hint:"Decide at the start how you'll talk, where files live, who sets things up and who owns them at the end.",help:"planDialog",helpText:"Communication tips",summary:true,fields:[
+    {k:"comms.channels",label:"Channels we'll use",type:"chips",span:6,options:["Email","Shared chat channel with the teaching team","Design-team-only channel","Shared document space","Regular video meetings","In-person meetings","Online whiteboard","Project board or task cards"]},
+    {k:"comms.meetings",label:"Regular meeting day and time",span:3,ph:"e.g. Tuesdays 10–11am, fortnightly"},
+    {k:"comms.minutes",label:"Meeting notes and action plans",span:3,ph:"Who writes them, and when they're sent"},
+    {k:"comms.files",label:"Where files live, and version control",span:3,ph:"Folder location, naming, who edits what"},
+    {k:"comms.setup",label:"Who sets up the shared spaces",span:3,ph:"Name",list:true},
+    {k:"comms.owner",label:"Who owns folders and chats when the project ends",span:3,ph:"Name",list:true},
+    {k:"comms.direct",label:"Direct contact with the teaching team",span:3,ph:"Agreed so nobody waits on a go-between"},
+    {k:"comms.availability",label:"Availability and key dates",type:"short",span:6,ph:"Events, holidays, leave, work hours, support staff",bh:3}
+  ]},
+  {id:"review",stage:4,title:"Scope check-ins and changes",hint:"Revisit the scope at planned review points, midway, and whenever a significant change is agreed. A record of what changed makes the closing reflection easy to write.",help:"reviewDialog",helpText:"When to check in",list:"changes",listFirst:true,fields:[
+    {k:"review.updates",label:"Progress updates and team presentations",type:"short",span:6,ph:"Start-up presentation date, regular project card updates, wrap-up presentation",bh:3}
+  ]},
+  {id:"wrap",stage:5,title:"Wrap-up checklist",hint:"Tick these off as you close the project.",help:"closeDialog",helpText:"Closing the project",fields:[
+    {k:"wrap.finalMeeting",label:"Final meeting and evaluation with the teaching team",type:"check",span:3},
+    {k:"wrap.reflection",label:"Closing reflection written",type:"check",span:3},
+    {k:"wrap.summary",label:"One-page wrap-up shared with the project team",type:"check",span:3},
+    {k:"wrap.archive",label:"Project files archived",type:"check",span:3},
+    {k:"wrap.posts",label:"Chat posts and links worth keeping saved",type:"check",span:3},
+    {k:"wrap.board",label:"Project card or tracker closed",type:"check",span:3},
+    {k:"wrap.presentation",label:"Wrap-up presentation to our team",type:"check",span:3},
+    {k:"wrap.celebrate",label:"Celebrated 🎉",type:"check",span:3}
+  ]},
+  {id:"close",stage:5,title:"Project summary and evaluation",hint:"This becomes the one-page wrap-up for the project team.",help:"closeDialog",helpText:"What goes in the wrap-up",ref:true,fields:[
+    {k:"close.closed",label:"Date closed",type:"date",span:2},
+    {k:"close.contact",label:"Contact for further work",span:4,ph:"Name, role and how to reach them"},
+    {k:"close.outcomes",label:"Project outcomes",type:"textarea",span:6,ph:"What was delivered and achieved, against the success vision above",bh:5},
+    {k:"close.evalPlan",label:"How and when will the project be evaluated?",type:"short",span:6,bh:3},
+    {k:"close.feedback",label:"Feedback from project partners or other stakeholders",type:"short",span:3,bh:3},
+    {k:"close.future",label:"Future opportunities from this project",type:"short",span:3,bh:3}
+  ]},
+  {id:"reflect",stage:5,title:"Closing reflection",hint:"For the design team. Be open and honest so others can learn from this project.",help:"closeDialog",helpText:"How reflections are used",fields:[
+    {k:"close.worked",label:"What worked well?",type:"short",span:3,bh:4},
+    {k:"close.challenges",label:"What were the challenges?",type:"short",span:3,bh:4},
+    {k:"close.learned",label:"What did we learn? What was surprising or interesting?",type:"short",span:3,bh:4},
+    {k:"close.improve",label:"What could we improve? What would we do differently?",type:"short",span:3,bh:4},
+    {k:"close.process",label:"Ideas to improve our team's processes",type:"short",span:3,bh:3},
+    {k:"close.share",label:"How we'll share and celebrate it",type:"short",span:3,ph:"Showcase, exemplar, case study, celebration",bh:3}
+  ]}
+];
+// Repeating lists. title(item,i) gives each item's heading; blankRows is the number of empty rows on the paper form.
+const LISTS = {
+  people:{add:"+ Add person",keys:{name:"",group:"design",role:"",strengths:""},blankRows:6,
+    title:(x,i)=>(has(x.name)?x.name:`Person ${i+1}`)+" · "+(GROUPS[x.group]||GROUPS.design),
+    fields:[{k:"name",label:"Name",span:2,ph:"Name"},{k:"group",label:"Group",type:"select",span:2,options:Object.entries(GROUPS)},{k:"role",label:"Role on the project",span:2,ph:"e.g. Lead designer, course coordinator"},{k:"strengths",label:"Strengths, and how they'd like to contribute",type:"short",span:6}]},
+  agenda:{add:"+ Add agenda item",keys:{text:""},compact:true,blankRows:5,ph:"Agenda item"},
+  questions:{add:"+ Add question",keys:{q:"",notes:""},blankRows:8,
+    title:(x,i)=>`Question ${i+1}`,
+    fields:[{k:"q",label:"Question",type:"short",span:6},{k:"notes",label:"Notes from the meeting",type:"short",span:6}]},
+  risks:{add:"+ Add constraint or risk",keys:{risk:"",plan:""},blankRows:4,
+    title:(x,i)=>`Constraint or risk ${i+1}`,
+    fields:[{k:"risk",label:"Constraint or risk",type:"short",span:3},{k:"plan",label:"How we'll manage it",type:"short",span:3}]},
+  milestones:{add:"+ Add milestone",keys:{text:"",due:"",owner:"",status:"Not started",review:false},blankRows:8,
+    title:(x,i)=>`Milestone ${i+1}`,
+    fields:[{k:"text",label:"Milestone or action",span:6,ph:"e.g. Course map agreed with the teaching team"},{k:"due",label:"Due",type:"date",span:2},{k:"owner",label:"Owner",span:2,ph:"Name",list:true},{k:"status",label:"Status",type:"select",span:2,options:STATUS.map(s=>[s,s])},{k:"review",label:"This is a scope review point",type:"check",span:6}]},
+  changes:{add:"+ Add check-in or change",keys:{date:"",kind:"Planned review",what:"",agreed:"",impact:""},blankRows:5,
+    title:(x,i)=>`${x.kind||"Check-in"} ${i+1}`,
+    fields:[{k:"date",label:"Date",type:"date",span:2},{k:"kind",label:"Type",type:"select",span:2,options:["Planned review","Change agreed","Expectations follow-up","New team member","Other"].map(s=>[s,s])},{k:"agreed",label:"Agreed by",span:2,ph:"Names"},{k:"what",label:"What was reviewed or changed",type:"short",span:3},{k:"impact",label:"Effect on timeline, deliverables or roles",type:"short",span:3}]}
+};
+const QBANK = [
+  ["Getting to know the teaching team",["What has drawn you to this discipline or programme?","How long have you taught in this area?","What experience have you had of teaching, or being taught, online?","What have been your recent wins and challenges in teaching this?","What's most important to you about how you teach this?"]],
+  ["The problem and the vision",["What problem are we trying to solve, and why now?","What would a successful project look like for you at the end?","How will we know it has worked for students?","What's driving this project: a review, student feedback, data, or strategy?"]],
+  ["Students",["Who are the students in this cohort?","What do we know about their needs, expectations and prior learning?","Where do students struggle most at the moment?","What have students said in feedback or evaluations?"]],
+  ["Scope and content",["How many courses are involved, and is this new content or a redevelopment?","What delivery mode are you planning: online, blended, flipped or face to face?","What existing resources (slides, lesson plans, assessments) can you share?","Which programme learning outcomes do these courses contribute to?","What is definitely out of scope for this project?"]],
+  ["Time and people",["How much time can you commit each week, and is there release time?","Are there busy periods, leave or events we should plan around?","Who else needs to be involved or consulted?","Who makes final decisions and signs off?"]],
+  ["Constraints and risks",["What constraints are we working within (timeline, platform, accreditation, budget)?","What could get in the way of this project?","What has been tried before, and what happened?"]],
+  ["Working together",["How would you like us to communicate between meetings?","How do you prefer to give feedback on drafts?","What professional development might help you during the project?"]]
+];
+const DEFAULT_AGENDA = ["Introductions","Our learning design approach","Timeline and deadlines","Expectations and deliverables"];
+const PRINT_MODES = [
+  ["full","Full project record","Everything entered so far, stage by stage."],
+  ["summary","Scoping summary","To share with the teaching team: people, vision, scope, plan and communication. Leaves out internal notes and the reflection."],
+  ["wrapup","One-page wrap-up","For the project team at the end: summary, outcomes, evaluation and contact."],
+  ["blank","Blank meeting guide","A paper version of the whole form with prompts and writing space."]
+];
+
+// ---------- State ----------
+const allFields = () => SECTIONS.flatMap(s=>s.fields||[]);
+const newItem = (name,over={}) => Object.assign({id:uid(name[0])},JSON.parse(JSON.stringify(LISTS[name].keys)),over);
+function getPath(o,path){return path.split(".").reduce((a,k)=>a==null?undefined:a[k],o)}
+function setPath(o,path,v){const ps=path.split(".");let a=o;for(let i=0;i<ps.length-1;i++){if(a[ps[i]]==null||typeof a[ps[i]]!=="object")a[ps[i]]={};a=a[ps[i]]}a[ps[ps.length-1]]=v}
+function emptyFor(f){return f.type==="chips"?[]:f.type==="check"?false:""}
+function blank(){
+  const s={app:"project-scoping",version:1};
+  allFields().forEach(f=>setPath(s,f.k,emptyFor(f)));
+  s.people=[newItem("people",{group:"design"}),newItem("people",{group:"teaching"})];
+  s.agenda=DEFAULT_AGENDA.map(t=>newItem("agenda",{text:t}));
+  s.questions=[];s.risks=[newItem("risks")];s.milestones=[newItem("milestones")];s.changes=[];
+  s.includeChecks=true;s.printMode="full";
+  return s;
+}
+function normalise(data){
+  const obj=v=>v&&typeof v==="object"&&!Array.isArray(v)?v:{};
+  const str=v=>typeof v==="string"?v:v==null?"":String(v);
+  const arr=v=>Array.isArray(v)?v:[];
+  const d=obj(data),s=blank();
+  allFields().forEach(f=>{
+    const v=getPath(d,f.k);
+    if(f.type==="chips")setPath(s,f.k,arr(v).map(str).filter(x=>f.options.includes(x)));
+    else if(f.type==="check")setPath(s,f.k,v===true);
+    else setPath(s,f.k,str(v));
+  });
+  Object.entries(LISTS).forEach(([name,def])=>{
+    if(!Array.isArray(d[name]))return;
+    s[name]=d[name].map(x=>{
+      x=obj(typeof x==="string"?{[Object.keys(def.keys)[0]]:x}:x);
+      const it={id:/^[\w-]{1,60}$/.test(str(x.id))?str(x.id):uid(name[0])};
+      Object.entries(def.keys).forEach(([k,v0])=>it[k]=typeof v0==="boolean"?x[k]===true:(x[k]==null?v0:str(x[k])));
+      return it;
+    });
+  });
+  s.people.forEach(p=>{if(!GROUPS[p.group])p.group="design"});
+  s.milestones.forEach(m=>{if(!STATUS.includes(m.status))m.status="Not started"});
+  s.includeChecks=d.includeChecks!==false;
+  s.printMode=PRINT_MODES.some(m=>m[0]===d.printMode)?d.printMode:"full";
+  return s;
+}
+const isProject = d => d && typeof d==="object" && (d.app==="project-scoping" || (d.details && Array.isArray(d.people)));
+function loadSaved(){
+  try{const data=JSON.parse(localStorage.getItem(STORAGE_KEY));if(isProject(data))return normalise(data)}catch(err){}
+  return blank();
+}
+function saveLocal(){
+  const el=$("autosave");
+  try{
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(state));
+    if(el){el.textContent="✓ Autosaved in this browser · "+new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});el.classList.remove("warn")}
+  }catch(err){
+    if(el){el.textContent="⚠ Autosave is off in this browser. Use Save to file.";el.classList.add("warn")}
+  }
+}
+let state = loadSaved();
+const stripIds = p => JSON.stringify(p,(k,v)=>k==="id"||k==="printMode"||k==="includeChecks"?undefined:v);
+const blankSnapshot = stripIds(blank());
+const hasContent = () => stripIds(state)!==blankSnapshot;
+
+// ---------- Derived information ----------
+const itemFilled = (name,x) => Object.keys(LISTS[name].keys).some(k=>k!=="group"&&k!=="status"&&k!=="kind"&&k!=="review"&&has(x[k]));
+const filledItems = name => state[name].filter(x=>itemFilled(name,x));
+const fieldFilled = (s,f) => {const v=getPath(s,f.k);return f.type==="chips"?v.length>0:f.type==="check"?v===true:has(v)};
+function todayISO(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`}
+const daysBetween = (a,b) => Math.round((new Date(b+"T00:00")-new Date(a+"T00:00"))/864e5);
+function fmtDate(s){if(!/^\d{4}-\d{2}-\d{2}$/.test(s||""))return s||"";const d=new Date(s+"T00:00");return isNaN(d)?s:d.toLocaleDateString("en-NZ",{day:"numeric",month:"short",year:"numeric"})}
+function stageProgress(n){
+  let done=0,total=0;
+  SECTIONS.filter(s=>s.stage===n).forEach(s=>{
+    (s.fields||[]).forEach(f=>{if(f.type==="select")return;total++;if(fieldFilled(state,f))done++});
+    if(s.list){total++;if(filledItems(s.list).length)done++}
+  });
+  return{done,total};
+}
+function checks(){
+  const s=state,out=[];
+  const add=(cls,text,go)=>out.push({cls,text,go});
+  const named=g=>s.people.filter(p=>p.group===g&&has(p.name));
+  if(!has(s.details.title))add("","Give the project a title to start.","sec-details");
+  if(!has(s.details.lead))add("bad","No project lead is named. Projects go better with one person responsible for deadlines and communication.","sec-details");
+  if(!named("teaching").length)add("warn","No teaching team members are listed. Make sure the people who'll do the work are at the scoping meeting.","sec-people");
+  if(!named("design").length)add("warn","No design team members are listed.","sec-people");
+  if(!has(s.details.decider))add("warn","Name who signs off decisions, and check they're available when needed.","sec-details");
+  if(!has(s.vision.problem))add("warn","The problem isn't defined yet. Agree the problem before the scope.","sec-vision");
+  if(!has(s.vision.success))add("warn","Describe what a successful project looks like. It becomes your objectives at wrap-up.","sec-vision");
+  const pw=words(s.vision.pitch);
+  if(!pw)add("","Write an elevator pitch for anyone who joins the project later.","sec-vision");
+  else if(pw>60)add("warn",`The elevator pitch is ${pw} words. Aim for 50 or fewer.`,"sec-vision");
+  if(!has(s.spec.inScope)&&!has(s.spec.outScope))add("warn","Scope boundaries aren't set. Agree what's in and out of scope.","sec-spec");
+  else if(!has(s.spec.outScope))add("warn","Agree what's out of scope, to guard against scope creep.","sec-spec");
+  if(!has(s.rel.workload))add("","Check the teaching team's workload and availability.","sec-rel");
+  const ms=filledItems("milestones"),today=todayISO();
+  if(!ms.length)add("warn","No milestones yet. Agree an action plan with dates and owners.","sec-plan");
+  else{
+    const gaps=ms.filter(m=>!has(m.due)||!has(m.owner)).length;
+    if(gaps)add("warn",`${gaps} milestone${gaps===1?" has":"s have"} no date or owner.`,"sec-plan");
+    const late=ms.filter(m=>has(m.due)&&m.due<today&&m.status!=="Done").length;
+    if(late)add("bad",`${late} milestone${late===1?" is":"s are"} overdue.`,"sec-plan");
+    if(!ms.some(m=>m.review))add("","Mark a milestone as a review point, such as a midway scope check-in.","sec-plan");
+  }
+  if(!s.comms.channels.length)add("warn","Agree the communication channels you'll use.","sec-comms");
+  if(!has(s.comms.owner))add("","Decide who owns the folders and chats when the project ends.","sec-comms");
+  const ch=filledItems("changes");
+  if(has(s.details.first)&&s.details.first<=today&&!has(s.close.closed)){
+    const last=ch.map(c=>c.date).filter(has).sort().pop()||s.details.first,wk=Math.floor(daysBetween(last,today)/7);
+    if(wk>=8)add("",`It's been ${wk} weeks since the ${ch.length?"last scope check-in":"first meeting"}. Time to revisit the scope?`,"sec-review");
+  }
+  const ended=has(s.close.closed)||(has(s.details.end)&&s.details.end<today);
+  if(ended){
+    const left=SECTIONS.find(x=>x.id==="wrap").fields.filter(f=>!getPath(s,f.k)).length;
+    if(left)add("warn",`${left} wrap-up task${left===1?" is":"s are"} still to do.`,"sec-wrap");
+    if(!has(s.close.outcomes))add("warn","Record the project outcomes for the wrap-up.","sec-close");
+  }
+  if(!out.some(c=>c.cls==="bad"||c.cls==="warn"))add("good",ended?"✓ The project is scoped, planned and wrapped up.":"✓ The project has a lead, a defined problem and vision, clear boundaries and a dated action plan.");
+  return out;
+}
+
+// ---------- Rendering ----------
+const fid = k => "f_"+k.replace(/\./g,"_");
+const moveBtns = (list,i,label) => `<button class="icon-btn" data-act="up" data-list="${list}" data-i="${i}" title="Move up" aria-label="Move ${label} up">↑</button><button class="icon-btn" data-act="down" data-list="${list}" data-i="${i}" title="Move down" aria-label="Move ${label} down">↓</button><button class="icon-btn" data-act="remove" data-list="${list}" data-i="${i}" title="Remove" aria-label="Remove ${label}">Remove</button>`;
+function control(f,path,value,id){
+  const ph=f.ph?` placeholder="${esc(f.ph)}"`:"",dl=f.list?` list="peopleList"`:"";
+  const lab=`<label for="${id}">${esc(f.label)}</label>`;
+  switch(f.type){
+    case "date":return lab+`<input type="date" id="${id}" data-path="${path}" value="${esc(value)}">`;
+    case "textarea":return lab+`<textarea id="${id}" data-path="${path}"${ph}>${esc(value)}</textarea>`;
+    case "short":return lab+`<textarea class="short" id="${id}" data-path="${path}"${ph}>${esc(value)}</textarea>`;
+    case "pitch":return lab+`<textarea class="short" id="${id}" data-path="${path}"${ph}>${esc(value)}</textarea><div class="pitch-meta"><span class="badge" id="pitchCount"></span><span>Aim for 50 words or fewer.</span></div>`;
+    case "select":{const opts=f.options.map(o=>Array.isArray(o)?o:[o,o||"Choose…"]);return lab+`<select id="${id}" data-path="${path}">${opts.map(([v,t])=>`<option value="${esc(v)}"${v===value?" selected":""}>${esc(t)}</option>`).join("")}</select>`}
+    case "chips":return `<span class="flabel" id="${id}">${esc(f.label)}</span><div class="chips" role="group" aria-labelledby="${id}">${f.options.map(o=>`<label class="chip${value.includes(o)?" on":""}"><input type="checkbox" data-multi="${path}" value="${esc(o)}"${value.includes(o)?" checked":""}>${esc(o)}</label>`).join("")}</div>`;
+    case "check":return `<label class="check-row${value?" on":""}"><input type="checkbox" id="${id}" data-path="${path}"${value?" checked":""}><span>${esc(f.label)}</span></label>`;
+    default:return lab+`<input id="${id}" data-path="${path}" value="${esc(value)}"${ph}${dl} autocomplete="off">`;
+  }
+}
+const fieldHTML = f => `<div class="field span-${f.span||6}">${control(f,f.k,getPath(state,f.k),fid(f.k))}</div>`;
+function listHTML(name){
+  const def=LISTS[name],L=state[name];
+  if(def.compact)return `<div class="row-list">${L.map((x,i)=>`<div class="row"><span class="tag">${i+1}</span><input aria-label="Agenda item ${i+1}" data-path="${name}.${i}.text" value="${esc(x.text)}" placeholder="${esc(def.ph)}"><div class="item-actions">${moveBtns(name,i,"item "+(i+1))}</div></div>`).join("")}</div>`;
+  if(!L.length)return `<div class="empty-box">Nothing added yet.</div>`;
+  return L.map((x,i)=>`<div class="item" data-item="${name}.${i}"><div class="item-top"><span class="item-title">${esc(def.title(x,i))}</span><div class="item-actions">${moveBtns(name,i,def.title(x,i))}</div></div>
+    <div class="grid">${def.fields.map(f=>`<div class="field span-${f.span}">${control(f,`${name}.${i}.${f.k}`,x[f.k],`l_${name}_${i}_${f.k}`)}</div>`).join("")}</div></div>`).join("");
+}
+function renderList(name){
+  const box=$("list-"+name);if(!box)return;
+  box.innerHTML=listHTML(name);
+  if(name==="questions")renderQbank();
+}
+function renderForm(){
+  let html="";
+  STAGES.forEach(st=>{
+    html+=`<div class="stage-head" id="stage-${st.n}"><span class="stage-no">${st.n}</span><div><h2>${st.name}</h2><p>${st.when}</p></div></div>`;
+    SECTIONS.filter(s=>s.stage===st.n).forEach(s=>{
+      const help=s.help?` <button type="button" class="abc-help" data-help="${s.help}">${esc(s.helpText||"Help")}</button>`:"";
+      const addBtn=s.list?`<button class="btn btn-light btn-small" data-act="add" data-list="${s.list}">${LISTS[s.list].add}</button>`:"";
+      const listBlock=s.list?(s.listTitle?`<div class="sub-head"><div><h3>${esc(s.listTitle)}</h3>${s.listHint?`<p class="hint">${esc(s.listHint)}</p>`:""}</div>${addBtn}</div>`:"")+`<div class="item-list" id="list-${s.list}"></div>`:"";
+      const ref=s.ref?`<div class="ref" id="successRef" style="margin-bottom:14px"></div>`:"";
+      const fields=s.fields?`<div class="grid">${s.fields.map(fieldHTML).join("")}</div>`:"";
+      const body=s.listFirst?listBlock+(fields?`<div class="sub-head"><div><h3>Also plan</h3></div></div>`+fields:""):fields+listBlock;
+      html+=`<section class="panel" id="sec-${s.id}"><div class="panel-head"><div><h2>${esc(s.title)}</h2><p class="hint">${esc(s.hint)}${help}</p></div>${s.list&&!s.listTitle?addBtn:""}</div>${ref}${body}</section>`;
+    });
+  });
+  $("form").innerHTML=html;
+  Object.keys(LISTS).forEach(renderList);
+  $("stages").innerHTML=STAGES.map(st=>`<a class="stage-card" href="#stage-${st.n}"><strong>${st.n} · ${st.name}</strong>${st.when}<div class="mini-bar"><span id="bar-${st.n}"></span></div></a>`).join("");
+  $("printModes").innerHTML=PRINT_MODES.map(([v,t,d])=>`<label class="${state.printMode===v?"on":""}"><input type="radio" name="printMode" value="${v}"${state.printMode===v?" checked":""}><span>${t}<small>${d}</small></span></label>`).join("");
+  $("includeChecks").checked=state.includeChecks;
+  updateSummary();
+}
+function renderQbank(){
+  const asked=new Set(state.questions.map(q=>q.q.trim().toLowerCase()));
+  $("qbank").innerHTML=QBANK.map(([cat,qs],ci)=>`<section class="abc-type help-card${ci===0?" span-all":""}"><h3 class="q-cat">${esc(cat)}</h3>${qs.map(q=>{const on=asked.has(q.toLowerCase());return `<div class="q-row"><span>${esc(q)}</span><button type="button" class="icon-btn${on?" added":""}" data-addq="${esc(q)}"${on?" disabled":""}>${on?"✓ Added":"+ Add"}</button></div>`}).join("")}</section>`).join("");
+}
+function updatePeopleList(){
+  const names=[...new Set(state.people.map(p=>p.name.trim()).filter(Boolean))];
+  $("peopleList").innerHTML=names.map(n=>`<option value="${esc(n)}">`).join("");
+}
+function updateSummary(){
+  $("progress").innerHTML=STAGES.map(st=>{const p=stageProgress(st.n);const pct=p.total?Math.round(100*p.done/p.total):0;const bar=$("bar-"+st.n);if(bar)bar.style.width=pct+"%";return `<div class="stat"><span>${st.n} · ${st.name}</span><strong>${p.done} of ${p.total}</strong></div>`}).join("");
+  $("checks").innerHTML=checks().map(c=>`<li class="${c.cls}"${c.go?` data-go="${c.go}" title="Go to this section"`:""}>${esc(c.text)}</li>`).join("");
+  const pc=$("pitchCount");if(pc){const n=words(state.vision.pitch);pc.textContent=`${n} word${n===1?"":"s"}`;pc.className="badge "+(!n?"":n<=50?"ok":n<=60?"under":"over")}
+  const ref=$("successRef");if(ref){const v=state.vision.success;ref.className="ref"+(has(v)?"":" empty");ref.innerHTML=`<b>Success vision from stage 2 (your objectives)</b>`+(has(v)?esc(v):"Not written yet. Add it under Shared vision in stage 2.")}
+  updatePeopleList();
+  saveLocal();
+}
+
+// ---------- Editing ----------
+function onEdit(e){
+  const t=e.target;
+  if(t.dataset.multi){
+    if(e.type!=="change")return;
+    const a=getPath(state,t.dataset.multi);const i=a.indexOf(t.value);
+    if(t.checked&&i<0)a.push(t.value);if(!t.checked&&i>=0)a.splice(i,1);
+    t.closest(".chip").classList.toggle("on",t.checked);
+    updateSummary();return;
+  }
+  const path=t.dataset.path;if(!path)return;
+  if(t.type==="checkbox"){if(e.type!=="change")return;setPath(state,path,t.checked);t.closest(".check-row")?.classList.toggle("on",t.checked)}
+  else setPath(state,path,t.value);
+  // Keep a list item's heading in step with what's typed, without re-rendering the list.
+  const item=t.closest("[data-item]");
+  if(item){const [name,i]=item.dataset.item.split(".");const def=LISTS[name];item.querySelector(".item-title").textContent=def.title(state[name][i],Number(i))}
+  updateSummary();
+}
+$("form").addEventListener("input",onEdit);
+$("form").addEventListener("change",onEdit);
+$("form").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-act]");if(!b)return;
+  const name=b.dataset.list,list=state[name],i=Number(b.dataset.i),act=b.dataset.act;
+  if(act==="add")list.push(newItem(name));
+  if(act==="remove"){
+    if(itemFilled(name,list[i])&&!confirm("Remove this item and everything in it?"))return;
+    list.splice(i,1);
+  }
+  if(act==="up"&&i>0)[list[i-1],list[i]]=[list[i],list[i-1]];
+  if(act==="down"&&i<list.length-1)[list[i+1],list[i]]=[list[i],list[i+1]];
+  renderList(name);updateSummary();
+  if(act==="add"){const el=document.querySelector(`[data-path^="${name}.${list.length-1}."]:not(select)`);if(el)el.focus()}
+});
+$("qbank").addEventListener("click",e=>{
+  const b=e.target.closest("[data-addq]");if(!b)return;
+  const empty=state.questions.findIndex(q=>!has(q.q)&&!has(q.notes));
+  if(empty>=0)state.questions[empty].q=b.dataset.addq;else state.questions.push(newItem("questions",{q:b.dataset.addq}));
+  renderList("questions");updateSummary();
+});
+$("checks").addEventListener("click",e=>{const li=e.target.closest("[data-go]");if(li)$(li.dataset.go)?.scrollIntoView({behavior:"smooth",block:"start"})});
+$("printModes").addEventListener("change",e=>{state.printMode=e.target.value;$("printModes").querySelectorAll("label").forEach(l=>l.classList.toggle("on",l.querySelector("input").checked));saveLocal()});
+$("includeChecks").addEventListener("change",()=>{state.includeChecks=$("includeChecks").checked;saveLocal()});
+
+// ---------- Files ----------
+function download(){
+  const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob),a=document.createElement("a");
+  const safe=(state.details.title||"project-scope").trim().replace(/[^\p{L}\p{N}_-]+/gu,"-").replace(/^-|-$/g,"").slice(0,80);
+  a.href=url;a.download=`${safe||"project-scope"}.json`;a.click();URL.revokeObjectURL(url);toast(`Saved as ${a.download}. Check your Downloads folder.`);
+}
+$("downloadBtn").onclick=download;
+$("uploadBtn").onclick=()=>$("fileInput").click();
+$("fileInput").onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;
+  e.target.value="";
+  let next;
+  try{const data=JSON.parse(await file.text());if(!isProject(data))throw Error("Not a project file");next=normalise(data)}
+  catch(err){alert("Couldn't open this file. Please choose a .json project file saved from this tool.");return}
+  if(hasContent()&&!confirm(`Open "${file.name}"? This replaces the project you're working on. Use Save to file first if you want to keep it.`))return;
+  state=next;renderForm();window.scrollTo(0,0);toast("Saved project opened.");
+};
+$("newBtn").onclick=()=>{if(!hasContent()||confirm("Start a new project? This clears the current project from this browser. Use Save to file first if you want to keep it.")){state=blank();renderForm();window.scrollTo(0,0)}};
+
+// ---------- Printout ----------
+const escPrint = s => esc(s).replace(/\n/g,"<br>");
+function valueHTML(f,v){
+  if(f.type==="chips")return esc(v.join(", "));
+  if(f.type==="date")return esc(fmtDate(v));
+  if(f.type==="select")return esc(v);
+  return escPrint(v);
+}
+function table(headers,rows,widths){
+  const cols=widths?`<colgroup>${widths.map(w=>`<col style="width:${w}">`).join("")}</colgroup>`:"";
+  return `<table class="doc-table">${cols}${headers?`<thead><tr>${headers.map(h=>`<th>${h}</th>`).join("")}</tr></thead>`:""}<tbody>${rows.join("")}</tbody></table>`;
+}
+function kvTable(fields,s,isBlank){
+  const rows=[];
+  // Date and short text fields sit two to a row so the record stays compact.
+  const shortT=f=>["date","select","text",undefined].includes(f.type)&&(f.span||6)<=3;
+  // The title is already the printout's heading, so it only gets a row on the paper form.
+  const fs=fields.filter(f=>f.type!=="check"&&(isBlank||(fieldFilled(s,f)&&f.k!=="details.title")));
+  for(let i=0;i<fs.length;i++){
+    const f=fs[i],n=fs[i+1];
+    const cell=f=>isBlank?`<td class="blank" style="--bh:${(f.bh||1.6)}em">${f.type==="chips"?`<span class="prompt">${esc(f.options.join(" · "))}</span>`:f.q?`<span class="prompt">${esc(f.q)}</span>`:""}</td>`:`<td>${valueHTML(f,getPath(s,f.k))}</td>`;
+    if(shortT(f)&&n&&shortT(n)){rows.push(`<tr><th>${esc(f.label)}</th>${cell(f)}<th>${esc(n.label)}</th>${cell(n)}</tr>`);i++}
+    else rows.push(`<tr><th>${esc(f.label)}</th>${cell(f).replace("<td","<td colspan=\"3\"")}</tr>`);
+  }
+  return rows.length?table(null,rows,["21%","29%","21%","29%"]):"";
+}
+function ticks(fields,s,isBlank){
+  const fs=fields.filter(f=>f.type==="check");if(!fs.length)return "";
+  return `<div class="tick-grid">${fs.map(f=>`<div class="tick"><span class="box">${!isBlank&&getPath(s,f.k)?"✓":""}</span><span>${esc(f.label)}</span></div>`).join("")}</div>`;
+}
+function listPrint(name,s,isBlank){
+  const def=LISTS[name],L=isBlank?Array.from({length:def.blankRows},()=>({})):s[name].filter(x=>itemFilled(name,x));
+  if(!L.length)return "";
+  const v=(x,k)=>isBlank?"":escPrint(x[k]||"");
+  const h=isBlank?' class="blank" style="--bh:2.2em"':"";
+  switch(name){
+    case "agenda":return isBlank?table(null,L.map((x,i)=>`<tr><th style="width:2.5em">${i+1}</th><td${h}></td></tr>`),["6%","94%"]):`<ol class="agenda">${L.map(x=>`<li>${esc(x.text)}</li>`).join("")}</ol>`;
+    case "people":return table(["Name","Group","Role on the project","Strengths and contribution"],L.map(x=>`<tr><td${h}>${v(x,"name")}</td><td>${isBlank?"":esc(GROUPS[x.group]||"")}</td><td>${v(x,"role")}</td><td>${v(x,"strengths")}</td></tr>`),["20%","16%","24%","40%"]);
+    case "questions":return table(["Question","Notes from the meeting"],L.map(x=>`<tr><td${isBlank?' class="blank" style="--bh:3.2em"':""}>${v(x,"q")}</td><td>${v(x,"notes")}</td></tr>`),["40%","60%"]);
+    case "risks":return table(["Constraint or risk","How we'll manage it"],L.map(x=>`<tr><td${isBlank?' class="blank" style="--bh:2.8em"':""}>${v(x,"risk")}</td><td>${v(x,"plan")}</td></tr>`),["45%","55%"]);
+    case "milestones":return table(["Milestone or action","Due","Owner","Status"],L.map(x=>`<tr><td${h}>${v(x,"text")}${!isBlank&&x.review?` <span class="muted-print">(review point)</span>`:""}</td><td>${isBlank?"":esc(fmtDate(x.due))}</td><td>${v(x,"owner")}</td><td>${isBlank?"":esc(x.status)}</td></tr>`),["52%","15%","18%","15%"]);
+    case "changes":return table(["Date","Type","What was reviewed or changed","Agreed by","Effect"],L.map(x=>`<tr><td${isBlank?' class="blank" style="--bh:3em"':""}>${isBlank?"":esc(fmtDate(x.date))}</td><td>${isBlank?"":esc(x.kind)}</td><td>${v(x,"what")}</td><td>${v(x,"agreed")}</td><td>${v(x,"impact")}</td></tr>`),["13%","15%","32%","15%","25%"]);
+  }
+  return "";
+}
+function sectionPrint(sec,s,isBlank,mode){
+  let fields=sec.fields||[];
+  if(mode==="summary"&&sec.id==="vision")fields=fields.filter(f=>f.k!=="vision.pitch");
+  if(mode==="full"&&sec.id==="vision")fields=fields.filter(f=>f.k!=="vision.pitch"||isBlank);
+  const kv=kvTable(fields,s,isBlank),tk=ticks(fields,s,isBlank),li=sec.list?listPrint(sec.list,s,isBlank):"";
+  if(!kv&&!tk&&!li)return "";
+  const liBlock=li?(sec.listTitle?`<p class="lead"><strong>${esc(sec.listTitle)}</strong></p>`:"")+li:"";
+  const body=sec.listFirst?liBlock+kv+tk:kv+tk+liBlock;
+  return `<div class="sec keep"><div class="section-heading">${esc(sec.title)}</div>${body}</div>`;
+}
+function headHTML(kicker,s,isBlank){
+  const d=s.details;
+  const dates=[d.start,d.end].some(has)?`${esc(fmtDate(d.start)||"…")} to ${esc(fmtDate(d.end)||"…")}`:"";
+  const right=isBlank?`<div class="doc-time">Date<strong>____________________</strong></div>`:`<div class="doc-time">${esc(d.type)}${dates?`<strong>${dates}</strong>`:""}</div>`;
+  return `<div class="doc-head"><div><p class="doc-kicker">${esc(kicker)}</p><h1 class="doc-title">${isBlank?"Project: ______________________________":esc(d.title||"Untitled project")}</h1></div>${right}</div>`;
+}
+function buildPrint(mode){
+  const isBlank=mode==="blank",s=isBlank?blank():state;
+  if(mode==="wrapup")return buildWrapup(s);
+  const ids=mode==="summary"?["details","people","vision","spec","roles","plan","comms"]:SECTIONS.map(x=>x.id);
+  const kicker=mode==="summary"?"Learning design project · Scoping summary":isBlank?"Learning design project · Meeting guide":"Learning design project · Project record";
+  let out=headHTML(kicker,s,isBlank);
+  if(!isBlank&&has(s.vision.pitch))out+=`<div class="pitch">${escPrint(s.vision.pitch)}</div>`;
+  STAGES.forEach(st=>{
+    const secs=SECTIONS.filter(x=>x.stage===st.n&&ids.includes(x.id)).map(x=>sectionPrint(x,s,isBlank,mode)).filter(Boolean);
+    if(!secs.length)return;
+    out+=(mode==="summary"?"":`<p class="stage-label">Stage ${st.n} · ${st.name} · ${st.when}</p>`)+secs.join("");
+  });
+  if(mode==="full"&&s.includeChecks)out+=`<div class="sec keep"><div class="section-heading">Project health</div><ul class="check-list">${checks().map(c=>`<li>${esc(c.text)}</li>`).join("")}</ul></div>`;
+  return out;
+}
+function buildWrapup(s){
+  const team=Object.entries(GROUPS).map(([g,label])=>{const ps=s.people.filter(p=>p.group===g&&has(p.name));return ps.length?`<strong>${label}:</strong> ${ps.map(p=>esc(p.name)+(has(p.role)?` (${esc(p.role)})`:"")).join("; ")}`:""}).filter(Boolean).join("<br>");
+  const ms=s.milestones.filter(x=>itemFilled("milestones",x)),done=ms.filter(m=>m.status==="Done").length;
+  const row=(l,v,raw)=>has(raw??v)?`<tr><th>${l}</th><td>${v}</td></tr>`:"";
+  const rows=[
+    row("Programme and courses",esc(s.details.courses),s.details.courses),
+    row("Dates",`${esc(fmtDate(s.details.start)||"…")} to ${esc(fmtDate(s.close.closed)||fmtDate(s.details.end)||"…")}`,s.details.start||s.close.closed||s.details.end),
+    row("Project team",team,team),
+    row("Objectives",escPrint(s.vision.success),s.vision.success),
+    row("Outcomes",escPrint(s.close.outcomes),s.close.outcomes),
+    row("Milestones",`${done} of ${ms.length} complete`,ms.length?"y":""),
+    row("Evaluation plan",escPrint(s.close.evalPlan),s.close.evalPlan),
+    row("Feedback from partners",escPrint(s.close.feedback),s.close.feedback),
+    row("Future opportunities",escPrint(s.close.future),s.close.future),
+    row("Contact for further work",escPrint(s.close.contact),s.close.contact)
+  ].filter(Boolean);
+  return headHTML("Learning design project · Wrap-up",s,false)
+    +(has(s.vision.pitch)?`<div class="pitch">${escPrint(s.vision.pitch)}</div>`:"")
+    +(rows.length?table(null,rows,["24%","76%"]):`<p class="muted-print">Nothing to show yet. Fill in the Close stage first.</p>`);
+}
+const MM=96/25.4, PAGE_H=(297-12-14)*MM; // printable height of A4 portrait in CSS px
+function printDoc(){
+  const root=$("printRoot"),mode=state.printMode;
+  root.classList.add("measuring");
+  const setFont=pt=>root.style.setProperty("--pf",pt+"pt");
+  root.innerHTML=buildPrint(mode);
+  // Use the largest text size at which the printout fits on one page; longer records use 9.5pt (9pt for the paper form) and flow across pages.
+  const fits=pt=>{setFont(pt);return root.scrollHeight<=PAGE_H*0.97};
+  const sizes=mode==="wrapup"?[11,10.5,10,9.5,9,8.5,8,7.5]:[10.5,10,9.5,9];
+  setFont(sizes.find(fits)||(mode==="wrapup"?7.5:mode==="blank"?9:9.5));
+  // Keep short sections whole; let longer ones flow across pages (rows are never split) so pages aren't left half empty.
+  root.querySelectorAll(".sec").forEach(s=>{if(s.offsetHeight>PAGE_H*0.45)s.classList.remove("keep")});
+  root.classList.remove("measuring");
+  const cssStr=v=>'"'+String(v||"").replace(/[\\"]/g,"\\$&").replace(/[\n\r]/g," ")+'"';
+  const label={full:"Project record",summary:"Scoping summary",wrapup:"Wrap-up",blank:"Meeting guide"}[mode];
+  let st=$("printPageStyle");if(!st){st=document.createElement("style");st.id="printPageStyle";document.head.appendChild(st)}
+  st.textContent=`@page{@bottom-left{content:${cssStr([mode==="blank"?"":state.details.title,label].filter(Boolean).join(" · "))};font:7pt Arial,sans-serif;color:#667680}@bottom-right{content:"Page " counter(page) " of " counter(pages);font:7pt Arial,sans-serif;color:#667680}}`;
+}
+function doPrint(){printDoc();window.print()}
+window.addEventListener("beforeprint",printDoc);
+$("printBtn").onclick=doPrint;
+$("printBtn2").onclick=doPrint;
+
+// Help pop-ups: any element with data-help="<dialog id>" opens that dialog.
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-help]");if(!b)return;
+  const d=$(b.dataset.help);if(!d)return;
+  if(d.showModal)d.showModal();else d.setAttribute("open","");
+});
+document.querySelectorAll("dialog.abc-dialog").forEach(d=>d.addEventListener("click",e=>{if(e.target===d||e.target.closest("[data-close]"))d.close()}));
+// If the tool is open in another tab, both tabs autosave to the same place, so warn.
+window.addEventListener("storage",e=>{if(e.key!==STORAGE_KEY)return;const el=$("autosave");el.textContent="⚠ Changed in another tab. The last tab you type in is the one kept.";el.classList.add("warn")});
+renderForm();
+</script>
+</body>
+</html>

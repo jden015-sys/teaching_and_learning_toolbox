@@ -1,0 +1,795 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson Planner · University</title>
+<style>
+:root{--ink:#172b3a;--muted:#637381;--line:#d8e0e6;--paper:#fff;--bg:#f3f6f8;--blue:#174d6b;--blue2:#e8f1f6;--accent:#287a65;--danger:#a33b3b;--shadow:0 8px 28px rgba(20,43,58,.08)}
+*{box-sizing:border-box}
+html{scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.topbar{background:#102f43;color:#fff;padding:16px max(22px,calc((100vw - 1320px)/2));display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{font-weight:750;letter-spacing:.01em;font-size:18px}.brand small{display:block;color:#c1d3dd;font-size:12px;font-weight:450;margin-top:2px}
+.top-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:flex-end}
+.topbar{position:sticky;top:0;z-index:10}
+.autosave{font-size:12px;color:#c1d3dd;white-space:nowrap}.autosave.warn{color:#ffd59a}
+.btn-group{display:flex}.btn-group .btn{border-radius:0;margin-left:-1px}.btn-group .btn:first-child{border-radius:7px 0 0 7px;margin-left:0}.btn-group .btn:last-child{border-radius:0 7px 7px 0}
+.howto{margin:0 0 10px;font-size:13px}.howto dt{font-weight:700;margin-top:9px}.howto dd{margin:2px 0 0;color:var(--muted)}
+.shell{max-width:1320px;margin:28px auto;padding:0 22px;display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:22px;align-items:start}
+main{min-width:0}.intro{margin:0 0 18px}.intro h1{font-size:26px;margin:0 0 5px;letter-spacing:-.025em}.intro p{margin:0;color:var(--muted)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:21px;margin-bottom:16px;box-shadow:0 2px 8px rgba(20,43,58,.025)}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.panel h2{font-size:17px;margin:0}.hint{color:var(--muted);font-size:12px;margin:4px 0 0}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.field{min-width:0}.field label{display:block;font-size:12px;font-weight:700;color:#4c606e;margin:0 0 5px}
+.field input,.field textarea,.field select{width:100%;border:1px solid #cbd6de;border-radius:7px;padding:9px 10px;background:#fff;color:var(--ink);outline:none}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:#397c9e;box-shadow:0 0 0 3px #e1eff5}
+.field textarea{min-height:72px;resize:vertical}
+.span-2{grid-column:span 2}.span-3{grid-column:span 3}.span-4{grid-column:span 4}.span-6{grid-column:span 6}
+.item-list{display:grid;gap:10px}
+.item{border:1px solid var(--line);border-radius:9px;padding:13px;background:#fcfdfe}
+.item-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.item-title{font-size:13px;font-weight:750;color:#345264}
+.item-actions{display:flex;gap:5px}
+.icon-btn{border:1px solid var(--line);background:#fff;border-radius:6px;padding:5px 8px;color:#526775;font-size:12px}
+.icon-btn:hover{background:#eef4f7}
+.btn{border:1px solid transparent;border-radius:7px;padding:9px 13px;font-weight:650;font-size:13px}
+.btn-primary{background:#1b5878;color:#fff}.btn-primary:hover{background:#12435e}
+.btn-light{background:#fff;border-color:#cbd6de;color:#244356}.btn-light:hover{background:#f1f6f8}
+.btn-danger{background:#fff;border-color:#e5caca;color:var(--danger)}
+.btn-small{padding:7px 10px;font-size:12px}
+.add-row{margin-top:10px}
+.side{position:sticky;top:96px}.side .panel{padding:18px}
+.side h3{font-size:14px;margin:0 0 10px}.side p{font-size:13px;color:var(--muted);margin:0 0 12px}
+.side .btn{width:100%;margin:4px 0}
+.stat{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:9px 0;font-size:13px}.stat strong{font-variant-numeric:tabular-nums}
+.abc-key{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.key{font-size:11px;padding:6px 8px;border-radius:5px;font-weight:650}
+.Acq{background:#e4edf8}.Inv{background:#e9e2f5}.Prac{background:#e0f0e7}.Disc{background:#fff0d9}.Collab{background:#f8e1e7}.Prod{background:#dff0f0}
+.note{font-size:12px;color:var(--muted);line-height:1.5}
+.abc-help{background:none;border:0;padding:0;color:#1b5878;font-size:12px;font-weight:650;text-decoration:underline;cursor:pointer}
+.label-row{display:flex;justify-content:space-between;align-items:baseline;gap:6px}.label-row label{margin-bottom:5px}
+.abc-dialog{width:min(880px,calc(100vw - 32px));max-height:calc(100vh - 40px);border:0;border-radius:14px;padding:0;color:var(--ink);box-shadow:0 18px 60px rgba(10,30,45,.3)}
+.abc-dialog-body{padding:22px}
+.abc-dialog::backdrop{background:rgba(16,47,67,.45)}
+.abc-dialog-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:14px}
+.abc-dialog h2{margin:0 0 6px;font-size:20px}.abc-dialog-head p{margin:0;color:var(--muted);font-size:13px}
+.abc-types{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.abc-type{border-radius:10px;padding:13px 15px}.abc-type h3{margin:0 0 6px;font-size:15px}.abc-type p{margin:0 0 8px;font-size:13px}
+.abc-type ul{margin:0;padding-left:18px;font-size:13px}.abc-type li{margin-bottom:3px}
+.abc-label{font-size:11px!important;font-weight:750;text-transform:uppercase;letter-spacing:.04em;color:#4c606e;margin:0 0 4px!important}
+.abc-foot{margin:14px 0 0}
+.help-card{background:#f5f8fa;border:1px solid var(--line)}.span-all{grid-column:1/-1}
+.help-table{width:100%;border-collapse:collapse;font-size:13px;background:#fff}
+.help-table th,.help-table td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}.help-table th{background:#eaf0f3;font-size:12px}
+.hint .abc-help{margin-left:6px}
+@media(max-width:700px){.abc-types{grid-template-columns:1fr}}
+.graph-wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:start}
+.graph-box{position:relative}.graph-box svg{width:100%;height:auto;display:block}
+.graph-box .ring{fill:none;stroke:#d8e0e6;stroke-width:1}.graph-box .spoke{stroke:#d8e0e6;stroke-width:1}
+.graph-box .ring-lbl{font-size:10px;fill:#637381}.graph-box .ax-lbl{font-size:12.5px;font-weight:650;fill:#172b3a}
+.graph-box .area{fill:rgba(23,77,107,.22);stroke:#174d6b;stroke-width:2;stroke-linejoin:round}
+.graph-box .dot{fill:#174d6b;stroke:#fff;stroke-width:2}.graph-box .hit{fill:transparent;cursor:default}
+.graph-tip{position:absolute;pointer-events:none;background:#102f43;color:#fff;font-size:12px;line-height:1.35;padding:6px 9px;border-radius:6px;white-space:nowrap;transform:translate(-50%,-115%);box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.graph-tip.hidden{display:none}
+.graph-table td.n{text-align:right;font-variant-numeric:tabular-nums}.graph-table th.n{text-align:right}
+.graph-empty{padding:30px 16px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:10px}
+@media(max-width:700px){.graph-wrap{grid-template-columns:1fr}}
+.time-status{margin-top:10px;border-radius:8px;padding:9px 11px;font-size:13px;line-height:1.4;background:#eef2f5;color:#4c606e}
+.time-status strong{display:block;font-size:14px}
+.time-bar{height:6px;border-radius:3px;background:rgba(0,0,0,.08);margin-top:7px;overflow:hidden}.time-bar span{display:block;height:100%;background:currentColor;border-radius:3px}
+.time-badge{font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px;white-space:nowrap;background:#eef2f5;color:#4c606e}
+.panel-head .head-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.ok{background:#e3f2ec!important;color:#1f6b55!important}.under{background:#fff3d6!important;color:#8a5a00!important}.over{background:#fbe5e5!important;color:#a33b3b!important}
+.field-note{font-size:11.5px;margin:4px 0 0;color:var(--muted)}.field-note.bad{color:#a33b3b}
+.ideas-controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.chips{display:flex;gap:5px;flex-wrap:wrap}
+.chip{border:1px solid #cbd6de;background:#fff;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:650;color:#244356}
+.chip.on{background:#174d6b;border-color:#174d6b;color:#fff}
+.ideas-controls label{font-size:12px;color:#4c606e;display:inline-flex;gap:5px;align-items:center}
+.badge{display:inline-block;font-size:10.5px;font-weight:750;border-radius:4px;padding:1px 6px;letter-spacing:.02em}
+.b-V{background:#e3f2ec;color:#1f6b55;border:1px solid #b8dccd}.b-A{background:#fbe5e5;color:#a33b3b;border:1px solid #e9b8b8}
+.bank-type{border-radius:11px;padding:14px 16px;margin-bottom:12px}
+.bank-type h3{margin:0 0 4px;font-size:15px}.bank-type>p{margin:0 0 10px;font-size:13px}
+.bank-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bank-list{list-style:none;margin:0;padding:0;font-size:13px}
+.bank-list li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 6px;border-radius:6px;background:rgba(255,255,255,.55);margin-bottom:3px}
+.bank-list li span.t{flex:1}.bank-list li small{color:#5b6c78}
+.bank-list .add{border:1px solid #cbd6de;background:#fff;border-radius:5px;font-size:11px;font-weight:700;padding:2px 7px;color:#1b5878;white-space:nowrap}
+.bank-list .add:hover{background:#eef4f7}
+.bank-more{margin-top:10px}.bank-more .bank-list{columns:2;column-gap:12px}.bank-more .bank-list li{break-inside:avoid}
+.label-row .links{display:flex;gap:8px}
+@media(max-width:700px){.bank-cols{grid-template-columns:1fr}.bank-more .bank-list{columns:1}}
+.hidden{display:none!important}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#173d52;color:white;padding:10px 15px;border-radius:8px;box-shadow:var(--shadow);font-size:13px;z-index:20}
+@media(max-width:900px){.shell{grid-template-columns:1fr}.side{position:static}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.span-2,.span-3,.span-4{grid-column:span 2}.span-6{grid-column:span 2}}
+@media(max-width:560px){.topbar{align-items:flex-start;flex-direction:column;position:static}.top-actions{justify-content:flex-start}.shell{padding:0 12px;margin:18px auto}.panel{padding:15px}.grid{grid-template-columns:1fr}.span-2,.span-3,.span-4,.span-6{grid-column:span 1}}
+/* Print document. Styles are scoped to #printRoot and also apply on screen (off-screen) so the layout can be measured before printing. */
+#printRoot{display:none;font:var(--pf,9pt)/1.28 Arial,Helvetica,sans-serif;color:#172b3a;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#printRoot.measuring{display:block;position:absolute;left:-99999px;top:0;width:273mm;background:#fff}
+#printRoot *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#printRoot .doc-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2em;margin:0 0 .7em;border-bottom:2px solid #163d55;padding-bottom:.4em}
+#printRoot .doc-title{font-size:2em;font-weight:700;margin:0;color:#163d55;line-height:1.15}
+#printRoot .doc-kicker{font-size:.85em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#536572;margin:0 0 .2em}
+#printRoot .doc-time{font-size:.95em;color:#536572;white-space:nowrap;text-align:right}
+#printRoot .doc-time strong{display:block;font-size:1.5em;color:#163d55}
+#printRoot .time-flag{display:inline-block;margin-top:.2em;font-size:.9em;font-weight:700;padding:.1em .6em;border-radius:1em}
+#printRoot .doc-table{width:100%;border-collapse:collapse;table-layout:fixed;margin:0 0 .6em}
+#printRoot .doc-table th,#printRoot .doc-table td{border:1px solid #8b98a1;padding:.45em .6em;vertical-align:top;overflow-wrap:anywhere;text-align:left}
+#printRoot .doc-table thead th{background:#e6eef2;font-weight:700;font-size:.92em}
+#printRoot .doc-table tbody th{background:#f3f6f8}
+#printRoot .sec{margin-top:.75em}
+#printRoot .sec.keep{break-inside:avoid;page-break-inside:avoid}
+#printRoot .section-heading{font-size:1.12em;font-weight:700;color:#173f58;margin:0 0 .35em;border-bottom:1px solid #9eabb3;padding-bottom:.2em;break-after:avoid;page-break-after:avoid}
+#printRoot .lead{font-size:.9em;color:#445762;margin:0 0 .35em;break-after:avoid}
+#printRoot .small{font-size:.88em;color:#445762}
+#printRoot .two-col{display:grid;grid-template-columns:1.25fr 1fr;gap:0 1.4em;align-items:start}
+#printRoot .two-col>div>.sec:first-child{margin-top:.75em}
+#printRoot .doc-table .num{width:2.4em;text-align:center}
+#printRoot .doc-table .abc-cell{font-weight:700;text-align:center}
+#printRoot .doc-table .time-cell{text-align:right;white-space:nowrap}
+#printRoot .abc-Acq{background:#e4edf8}#printRoot .abc-Inv{background:#e9e2f5}#printRoot .abc-Prac{background:#e0f0e7}#printRoot .abc-Disc{background:#fff0d9}#printRoot .abc-Collab{background:#f8e1e7}#printRoot .abc-Prod{background:#dff0f0}
+#printRoot .key{display:inline-block;padding:.1em .45em;border-radius:3px;margin-right:.3em;font-weight:700}
+#printRoot tr{break-inside:avoid;page-break-inside:avoid}
+#printRoot thead{display:table-header-group}
+#printRoot .reflection-table td{height:5.5em}
+#printRoot .muted-print{color:#6d7880;font-style:italic}
+@page{size:A4 landscape;margin:10mm 12mm 13mm}
+@media print{
+  body{background:#fff}
+  .topbar,.shell,.toast,.abc-dialog{display:none!important}
+  #printRoot{display:block!important}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">Lesson Planner <small>University teaching and learning</small></div>
+  <div class="top-actions">
+    <span class="autosave" id="autosave" role="status" title="Your plan is saved automatically in this browser as you type.">✓ Autosaved in this browser</span>
+    <div class="btn-group" role="group" aria-label="Plan file">
+      <button class="btn btn-light" id="newBtn" title="Clear the form and start a new plan">New plan</button>
+      <button class="btn btn-light" id="uploadBtn" title="Open a .json plan file you saved earlier">Open saved file</button>
+      <button class="btn btn-light" id="downloadBtn" title="Download this plan as a .json file you can reopen later">Save to file</button>
+    </div>
+    <button class="btn btn-primary" id="printBtn" title="Open the formatted A4 printout. Choose Save as PDF in the print dialog for a PDF.">Print or save PDF</button>
+    <input type="file" id="fileInput" accept=".json,application/json" class="hidden">
+  </div>
+</header>
+
+<div class="shell">
+<main>
+  <div class="intro"><h1>Build a lesson plan</h1><p>Enter your session details below. The print layout is generated automatically, including activity rows and page breaks.</p></div>
+
+  <section class="panel">
+    <div class="panel-head"><div><h2>1. Lesson details</h2><p class="hint">Identify the course, session and teaching group.</p></div></div>
+    <div class="grid">
+      <div class="field span-2"><label for="course">Course</label><input id="course" placeholder="Course code or name"></div>
+      <div class="field span-2"><label for="week">Week / session</label><input id="week" placeholder="e.g. Week 3 / Session 1"></div>
+      <div class="field span-2"><label for="topic">Lesson topic</label><input id="topic" placeholder="Topic or session title"></div>
+      <div class="field span-2"><label for="duration">Duration</label><input id="duration" placeholder="e.g. 120 minutes or 2 hours"><p class="field-note" id="durationNote"></p></div>
+      <div class="field span-2"><label for="group">Group</label><input id="group" placeholder="Year / stage, number of students"></div>
+      <div class="field span-2"><label for="teachers">Teacher(s)</label><input id="teachers" placeholder="Name(s)"></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><div><h2>2. Learning outcomes</h2><p class="hint">At the end of the session, students will be able to: <button type="button" class="abc-help" data-help="outcomesDialog">How to write good outcomes</button></p></div><button class="btn btn-light btn-small" id="addOutcome">+ Add outcome</button></div>
+    <div class="item-list" id="outcomes"></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><div><h2>3. Resources and room layout</h2><p class="hint">List the resources required and describe the room arrangement.</p></div></div>
+    <div class="grid">
+      <div class="field span-3"><label for="resources">Resources required</label><textarea id="resources" placeholder="e.g. AV projector, laptops, handouts"></textarea></div>
+      <div class="field span-3"><label for="room">Room layout</label><textarea id="room" placeholder="e.g. Desks in groups of 4–5"></textarea></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><div><h2>4. Evaluation</h2><p class="hint">How will you check whether students have met the learning outcomes? <button type="button" class="abc-help" data-help="evaluationDialog">Ideas and examples</button></p></div><button class="btn btn-light btn-small" id="addEvaluation">+ Add method</button></div>
+    <div class="item-list" id="evaluations"></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><div><h2>5. Session plan</h2><p class="hint">Add activities in teaching order. Activity time is used to calculate the total session time. <button type="button" class="abc-help" data-help="abcGraphDialog">Learning types graph</button></p></div><div class="head-actions"><span class="time-badge hidden" id="sessionTimeBadge"></span><button class="btn btn-light btn-small" id="addActivity">+ Add activity</button></div></div>
+    <div class="item-list" id="activities"></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><div><h2>6. Reflection after the session</h2><p class="hint">Optional. Complete after teaching, or leave blank. <button type="button" class="abc-help" data-help="reflectionDialog">Reflection prompts</button></p></div><label style="font-size:12px;color:#526775"><input type="checkbox" id="includeReflection" checked> Include in printout</label></div>
+    <div class="grid">
+      <div class="field span-2"><label for="worked">What worked</label><textarea id="worked" placeholder="What worked well?"></textarea></div>
+      <div class="field span-2"><label for="change">What to change next time</label><textarea id="change" placeholder="What would you change?"></textarea></div>
+      <div class="field span-2"><label for="followup">Follow-up actions</label><textarea id="followup" placeholder="Actions or follow-up for students"></textarea></div>
+    </div>
+  </section>
+</main>
+
+<aside class="side">
+  <section class="panel">
+    <h3>Plan summary</h3>
+    <p>Your print document updates from the information entered here.</p>
+    <div class="stat"><span>Learning outcomes</span><strong id="outcomeCount">0</strong></div>
+    <div class="stat"><span>Evaluation methods</span><strong id="evaluationCount">0</strong></div>
+    <div class="stat"><span>Activities</span><strong id="activityCount">0</strong></div>
+    <div class="stat"><span>Planned time</span><strong id="totalTime">0 min</strong></div>
+    <div class="stat"><span>Session duration</span><strong id="sessionDuration">—</strong></div>
+    <div id="timeStatus" class="time-status" role="status"></div>
+  </section>
+  <section class="panel">
+    <h3>Saving, opening and printing</h3>
+    <p>Everything is in the bar at the top of the page.</p>
+    <dl class="howto">
+      <dt>Autosave</dt><dd>Your plan saves in this browser as you type. Come back on the same computer and browser and it will still be here.</dd>
+      <dt>Save to file</dt><dd>Downloads your plan as a .json file. Keep it, email it, or use it on another computer.</dd>
+      <dt>Open saved file</dt><dd>Loads a .json file you saved earlier so you can keep editing.</dd>
+      <dt>Print or save PDF</dt><dd>Opens the formatted A4 printout. For a PDF, choose "Save as PDF" in the print dialog. A PDF can't be reopened for editing, so use Save to file as well.</dd>
+    </dl>
+    <p class="note">Nothing is sent to a server.</p>
+  </section>
+  <section class="panel">
+    <h3>ABC learning types</h3>
+    <p>Choose a type for each activity. The corresponding colour appears in the printed plan.</p>
+    <button class="btn btn-light" id="abcInfoBtn" type="button" data-help="abcDialog">What are the ABC types?</button>
+    <button class="btn btn-light" id="abcGraphBtn" type="button" data-help="abcGraphDialog">Show learning types graph</button>
+    <button class="btn btn-light" id="abcIdeasBtn" type="button">Activity ideas for each type</button>
+    <div class="abc-key">
+      <div class="key Acq">Acq · Acquisition</div><div class="key Inv">Inv · Investigation</div>
+      <div class="key Prac">Prac · Practice</div><div class="key Disc">Disc · Discussion</div>
+      <div class="key Collab">Collab · Collaboration</div><div class="key Prod">Prod · Production</div>
+    </div>
+  </section>
+</aside>
+</div>
+
+<div id="printRoot" aria-hidden="true"></div>
+<dialog id="abcDialog" class="abc-dialog" aria-labelledby="abcDialogTitle"><div class="abc-dialog-body">
+  <div class="abc-dialog-head">
+    <div><h2 id="abcDialogTitle">The six ABC learning types</h2>
+    <p>Based on Diana Laurillard's six learning types (<em>Teaching as a Design Science</em>, 2012), as used in the ABC Learning Design method from UCL. Most good sessions mix several types, and a single activity can involve more than one. Pick the type that best describes what students are mainly doing.</p></div>
+    <button type="button" class="icon-btn abc-close" data-close aria-label="Close">✕</button>
+  </div>
+  <div class="abc-types">
+    <section class="abc-type Acq"><h3>Acq · Acquisition</h3>
+      <p>Students take in information that someone else has organised: listening, reading or watching. It is the most familiar type, and works best when it is short and followed by something active.</p>
+      <p class="abc-label">University examples</p>
+      <ul><li>A 15-minute mini-lecture introducing the stages of the nursing process.</li>
+      <li>Reading a set journal article on formative assessment before class.</li>
+      <li>Watching a recorded demonstration of a laboratory technique.</li></ul></section>
+    <section class="abc-type Inv"><h3>Inv · Investigation</h3>
+      <p>Students explore, compare and critique sources for themselves, and decide what to look for. They are actively searching and evaluating, not just receiving.</p>
+      <p class="abc-label">University examples</p>
+      <ul><li>Comparing how two newspapers reported the same historical event.</li>
+      <li>Searching databases for peer-reviewed evidence on a teaching strategy or clinical intervention.</li>
+      <li>Exploring a public dataset, such as census or climate data, to spot trends before a discussion.</li></ul></section>
+    <section class="abc-type Prac"><h3>Prac · Practice</h3>
+      <p>Students apply what they have learned to a task and get feedback that helps them improve, from the tutor, peers, the system or the result itself.</p>
+      <p class="abc-label">University examples</p>
+      <ul><li>Working through statistics problems, then checking answers against worked solutions.</li>
+      <li>Practising a clinical or practical skill in a simulation lab, with tutor feedback.</li>
+      <li>Weekly online quizzes with instant feedback on each answer.</li></ul></section>
+    <section class="abc-type Disc"><h3>Disc · Discussion</h3>
+      <p>Students put their ideas into words and respond to the ideas and questions of the teacher and their peers. The learning comes from the back-and-forth.</p>
+      <p class="abc-label">University examples</p>
+      <ul><li>A seminar debate on whether homework should be abolished in primary schools.</li>
+      <li>Think-pair-share on the ethical issues in a case study.</li>
+      <li>An online forum where students challenge each other's interpretations of a set text.</li></ul></section>
+    <section class="abc-type Collab"><h3>Collab · Collaboration</h3>
+      <p>Students work together to produce something shared. It combines discussion, practice and production, and the output belongs to the group.</p>
+      <p class="abc-label">University examples</p>
+      <ul><li>Student teachers co-planning a lesson for a real class.</li>
+      <li>Groups co-writing a shared document that analyses an engineering failure.</li>
+      <li>A team designing and running a small research project, each owning one part.</li></ul></section>
+    <section class="abc-type Prod"><h3>Prod · Production</h3>
+      <p>Students create something that shows their current understanding. It consolidates learning and gives the teacher evidence of what students know.</p>
+      <p class="abc-label">University examples</p>
+      <ul><li>Writing a 1,000-word essay or report that argues a position.</li>
+      <li>Recording a 3-minute video explaining a concept to a non-specialist audience.</li>
+      <li>Writing a one-minute paper at the end of class on the key idea and one open question.</li></ul></section>
+  </div>
+  <p class="note abc-foot">Tip: if a session plan is mostly Acquisition, try adding a Practice or Discussion activity after each block of content.</p>
+</div></dialog>
+<dialog id="abcGraphDialog" class="abc-dialog" aria-labelledby="abcGraphDialogTitle"><div class="abc-dialog-body">
+  <div class="abc-dialog-head">
+    <div><h2 id="abcGraphDialogTitle">Learning types in this session</h2>
+    <p id="abcGraphIntro">How the session is spread across the six ABC learning types, based on the activities in section 5.</p></div>
+    <button type="button" class="icon-btn abc-close" data-close aria-label="Close">✕</button>
+  </div>
+  <div id="abcGraphBody"></div>
+  <p class="note abc-foot">Each activity counts towards its one chosen ABC type. A balanced session usually shows a wider shape; a sharp spike towards one type (often Acquisition) suggests adding a more active task. Graph style adapted from the ABC Learning Design learning type activities graph (UCL; shared by @tuitzi).</p>
+</div></dialog>
+<dialog id="ideasDialog" class="abc-dialog" aria-labelledby="ideasDialogTitle"><div class="abc-dialog-body">
+  <div class="abc-dialog-head">
+    <div><h2 id="ideasDialogTitle">Activity ideas for each learning type</h2>
+    <p id="ideasIntro">Conventional and digital ideas for each type. <span class="badge b-V">V</span> means students' learning is visible; <span class="badge b-A">A</span> means it can be assessed (formative or summative).</p></div>
+    <button type="button" class="icon-btn abc-close" data-close aria-label="Close">✕</button>
+  </div>
+  <div class="ideas-controls"><div class="chips" id="ideasChips"></div><label><input type="checkbox" id="ideasV"> Visible</label><label><input type="checkbox" id="ideasA"> Can be assessed</label></div>
+  <div id="ideasBody"></div>
+  <p class="note abc-foot">Adapted from the ABC Learning Design learning type cards and additional activities list by Clive Young and Nataša Perović, UCL (2015), <a href="https://abc-ld.org" target="_blank" rel="noopener">abc-ld.org</a>, CC BY-NC-SA 4.0. Learning types: Laurillard (2012).</p>
+</div></dialog>
+<dialog id="outcomesDialog"class="abc-dialog" aria-labelledby="outcomesDialogTitle"><div class="abc-dialog-body">
+  <div class="abc-dialog-head">
+    <div><h2 id="outcomesDialogTitle">Writing session learning outcomes</h2>
+    <p>A learning outcome says what students will be able to <strong>do</strong> by the end of the session, in a way you could observe or check. Start with "Students will be able to…", then use one clear action verb, the content, and the context if it helps. Two to four outcomes is usually right for a one- or two-hour session.</p></div>
+    <button type="button" class="icon-btn abc-close" data-close aria-label="Close">✕</button>
+  </div>
+  <div class="abc-types">
+    <section class="abc-type help-card span-all"><h3>Pick a verb at the right level (Bloom's revised taxonomy)</h3>
+      <table class="help-table"><thead><tr><th>Level</th><th>What students do</th><th>Useful verbs</th></tr></thead><tbody>
+      <tr><td>Remember</td><td>Recall facts and terms</td><td>define, list, identify, label</td></tr>
+      <tr><td>Understand</td><td>Explain ideas in their own words</td><td>explain, summarise, classify, describe</td></tr>
+      <tr><td>Apply</td><td>Use a method in a new situation</td><td>calculate, use, apply, prepare</td></tr>
+      <tr><td>Analyse</td><td>Break things down and find relationships</td><td>compare, differentiate, examine, interpret</td></tr>
+      <tr><td>Evaluate</td><td>Make and justify a judgement</td><td>assess, critique, justify, recommend</td></tr>
+      <tr><td>Create</td><td>Put ideas together into something new</td><td>design, develop, propose, formulate</td></tr>
+      </tbody></table>
+      <p style="margin-top:8px">Avoid verbs you can't observe, such as <em>understand</em>, <em>know</em>, <em>appreciate</em>, <em>be aware of</em> or <em>learn about</em>. Higher levels are not always better: early sessions often need Remember and Apply before students can Evaluate.</p></section>
+    <section class="abc-type help-card span-all"><h3>Weak and stronger examples</h3>
+      <table class="help-table"><thead><tr><th>Weak</th><th>Stronger</th></tr></thead><tbody>
+      <tr><td>Understand photosynthesis.</td><td>Explain how light intensity affects the rate of photosynthesis, using data from today's experiment.</td></tr>
+      <tr><td>Know about Piaget's theory.</td><td>Apply Piaget's stages of cognitive development to explain how two children of different ages solve the same task.</td></tr>
+      <tr><td>Appreciate ethical issues in research.</td><td>Evaluate a research proposal against ethics guidelines and recommend changes.</td></tr>
+      <tr><td>Learn how to plan a lesson.</td><td>Write a lesson plan whose outcomes, activities and checks are aligned.</td></tr>
+      </tbody></table></section>
+    <section class="abc-type help-card"><h3>CLO and PLO</h3>
+      <p><strong>CLO</strong> is a course learning outcome, from your course outline. <strong>PLO</strong> is a programme learning outcome, which is part of the degree's graduate profile.</p>
+      <p>Each session outcome should be a step towards at least one CLO, and each CLO maps to one or more PLOs. Copy the numbers exactly as they appear in your course outline, because numbering differs between programmes.</p></section>
+    <section class="abc-type help-card"><h3>Line it up (constructive alignment)</h3>
+      <p>John Biggs' idea of constructive alignment is that outcomes, activities and evaluation should all match. If an outcome says <em>evaluate</em>, students need an activity where they practise evaluating, and your evaluation check should ask them to evaluate.</p>
+      <p>A quick test: for each outcome, can you point to the activity in the session plan that builds it and the method in the Evaluation section that checks it?</p></section>
+  </div>
+</div></dialog>
+<dialog id="evaluationDialog" class="abc-dialog" aria-labelledby="evaluationDialogTitle"><div class="abc-dialog-body">
+  <div class="abc-dialog-head">
+    <div><h2 id="evaluationDialogTitle">Evaluating learning in the session</h2>
+    <p>Here, evaluation means how you'll check, during or at the end of the session, whether students have met the learning outcomes. It is usually quick, low-stakes and ungraded (formative). The aim is to find out what students can do now, so you can respond in this session or the next.</p></div>
+    <button type="button" class="icon-btn abc-close" data-close aria-label="Close">✕</button>
+  </div>
+  <div class="abc-types">
+    <section class="abc-type help-card"><h3>Quick checks during class</h3>
+      <ul><li><strong>Polls or quiz questions</strong> (Mentimeter, Kahoot, a quiz on your learning platform or a show of hands). Choose wrong answers that reveal common misunderstandings.</li>
+      <li><strong>Cold-calling or random calling</strong> on a case question, after giving think time.</li>
+      <li><strong>Think-pair-share report-backs</strong>, where pairs share one answer with the room.</li>
+      <li><strong>Circulating during group work</strong> with a short checklist of what you're listening for.</li></ul></section>
+    <section class="abc-type help-card"><h3>Checks at the end</h3>
+      <ul><li><strong>Exit ticket:</strong> one or two short questions answered on paper or online before leaving.</li>
+      <li><strong>One-minute paper:</strong> "What was the most important idea today, and what is still unclear?"</li>
+      <li><strong>Reviewing what students produced:</strong> for example, read three group posters or a sample of draft reports.</li>
+      <li><strong>Short online quiz</strong> due before the next session.</li></ul></section>
+    <section class="abc-type help-card span-all"><h3>Match each check to an outcome</h3>
+      <table class="help-table"><thead><tr><th>Outcome</th><th>Evaluation method</th></tr></thead><tbody>
+      <tr><td>Calculate the mean and standard deviation of a small dataset.</td><td>Exit ticket with one short dataset to analyse. Check how many are correct and open the next session with a worked example if many are wrong.</td></tr>
+      <tr><td>Compare two theories of learning.</td><td>Each group posts a short comparison table to the course page. Review two in class and give feedback.</td></tr>
+      <tr><td>Evaluate a research proposal against ethics guidelines.</td><td>Poll on which proposal raises the biggest ethical concern, then cold-call two students to justify their answer.</td></tr>
+      </tbody></table>
+      <p style="margin-top:8px">A good entry says <strong>what</strong> you'll use, <strong>when</strong>, and <strong>what you'll do with the result</strong>.</p></section>
+  </div>
+</div></dialog>
+<dialog id="methodDialog" class="abc-dialog" aria-labelledby="methodDialogTitle"><div class="abc-dialog-body">
+  <div class="abc-dialog-head">
+    <div><h2 id="methodDialogTitle">Teaching method and student activity</h2>
+    <p>Each activity has two sides. <strong>Teaching method</strong> is what you, the teacher, do: your approach and role. <strong>Student activity</strong> is what students actually do while that is happening. The printed plan joins them with an arrow (method → activity), so each pair should read as one step.</p></div>
+    <button type="button" class="icon-btn abc-close" data-close aria-label="Close">✕</button>
+  </div>
+  <div class="abc-types">
+    <section class="abc-type help-card span-all"><h3>Paired examples</h3>
+      <table class="help-table"><thead><tr><th>Teaching method</th><th>Student activity</th><th>ABC type</th></tr></thead><tbody>
+      <tr><td>Tutor demonstrates how to code an interview transcript.</td><td>Students code a second transcript on their own, then compare with a partner.</td><td>Prac</td></tr>
+      <tr><td>Mini-lecture on three theories of motivation.</td><td>Students take notes, then summarise each theory in one sentence.</td><td>Acq</td></tr>
+      <tr><td>Facilitated discussion of a case study with a contested decision.</td><td>Groups of four identify the key issue and argue for a way forward.</td><td>Disc</td></tr>
+      <tr><td>Tutor sets a research question and gives database links.</td><td>Students find two sources and compare their findings.</td><td>Inv</td></tr>
+      <tr><td>Tutor circulates and gives feedback on drafts.</td><td>Teams build one shared project plan, each owning a section.</td><td>Collab</td></tr>
+      <tr><td>Tutor sets a five-minute writing task.</td><td>Students write a one-paragraph explanation for a non-specialist audience.</td><td>Prod</td></tr>
+      </tbody></table></section>
+    <section class="abc-type help-card span-all"><h3>Tips</h3>
+      <ul><li>Write the student activity as something you could see students doing. "Engage with the content" is too vague, while "List three risks and rank them" is clear.</li>
+      <li>The <strong>student activity</strong>, not the teaching method, usually decides the ABC type.</li>
+      <li>If the student activity is just "listen", that's Acquisition. That's fine in short blocks, but follow it with something active.</li></ul></section>
+  </div>
+</div></dialog>
+<dialog id="reflectionDialog" class="abc-dialog" aria-labelledby="reflectionDialogTitle"><div class="abc-dialog-body">
+  <div class="abc-dialog-head">
+    <div><h2 id="reflectionDialogTitle">Reflecting after the session</h2>
+    <p>A few minutes of notes straight after teaching, ideally within 24 hours, makes it much easier to improve the session next time. Short bullet points are fine. Include evidence where you can, for example "18 of 25 exit tickets correct".</p></div>
+    <button type="button" class="icon-btn abc-close" data-close aria-label="Close">✕</button>
+  </div>
+  <div class="abc-types">
+    <section class="abc-type help-card"><h3>What worked</h3>
+      <ul><li>Which activity had the most engagement, and why?</li>
+      <li>Where did your evaluation show students met the outcomes?</li>
+      <li>What would you keep exactly as it is?</li></ul></section>
+    <section class="abc-type help-card"><h3>What to change next time</h3>
+      <ul><li>Where did students get stuck or go quiet?</li>
+      <li>Was the planned time realistic? Which activity ran long or short?</li>
+      <li>Which outcome was least well met, and what would help?</li></ul></section>
+    <section class="abc-type help-card"><h3>Follow-up actions</h3>
+      <ul><li>Anything to clarify at the start of the next session.</li>
+      <li>Resources to post or fix on the course page.</li>
+      <li>Students or groups to follow up with.</li>
+      <li>Changes to make to this plan before you teach it again.</li></ul></section>
+    <section class="abc-type help-card"><h3>Two models that can help</h3>
+      <p><strong>Gibbs' reflective cycle:</strong> describe what happened, how you felt, evaluate and analyse it, draw conclusions and make an action plan. The three boxes here roughly cover evaluation, conclusions and the action plan.</p>
+      <p><strong>Brookfield's four lenses:</strong> look at the session through students' eyes (their feedback), colleagues' eyes (peer observation), the research literature, and your own experience.</p></section>
+  </div>
+</div></dialog>
+<div id="toast" class="toast hidden" role="status"></div>
+
+<script>
+// ABC activity bank. Adapted from the ABC Learning Design learning type cards and additional activities list
+// by Clive Young and Nataša Perović, UCL (2015), CC BY-NC-SA 4.0, https://abc-ld.org. Learning types: Laurillard (2012).
+// conv = conventional methods, digital = digital technology. In "more": v = visible learning, a = can be assessed
+// (formative or summative), m = usual mode ("f" face to face, "o" online).
+const ABC_BANK={
+  Acq:{def:"Learning through acquisition is what learners are doing when they are listening to a lecture or podcast, reading from books or websites, and watching demos or videos.",
+    conv:["Listening to teacher presentations face-to-face, lectures","Reading books, papers","Watching demonstrations, master classes"],
+    digital:["Reading multimedia, websites, digital documents and resources","Listening to podcasts, webcasts","Watching animations, videos"],
+    more:[{t:"Guided readings",h:"library resources",m:"o"},{t:"Open educational resources (OER)",h:"external",m:"o"},{t:"Podcast",h:"visible if students make it",v:1,m:"o"},{t:"Webinars",h:"virtual classroom",v:1,m:"o"},{t:"Q&A forum where teachers answer student questions",h:"forum",v:1,m:"o"},{t:"Video lectures",h:"webcast",m:"o"},{t:"Online videos",h:"e.g. YouTube",m:"o"},{t:"Field or lab observations",h:"media, blog or wiki",v:1,m:"f"},{t:"Formative MCQs with automatic feedback",h:"quiz",v:1,m:"o"},{t:"Portfolios",h:"e-portfolio",v:1,m:"o"}]},
+  Inv:{def:"Learning through investigation guides the learner to explore, compare and critique the texts, documents and resources that reflect the concepts and ideas being taught.",
+    conv:["Using text-based study guides","Analysing the ideas and information in a range of materials and resources","Using conventional methods to collect and analyse data","Comparing texts","Searching and evaluating information and ideas"],
+    digital:["Using online advice and guidance","Analysing the ideas and information in a range of digital resources","Using digital tools to collect and analyse data","Comparing digital texts","Using digital tools for searching and evaluating information and ideas"],
+    more:[{t:"Web search",h:"forum, wiki",v:1,m:"o"},{t:"Open educational resources (OER)",h:"external",m:"o"},{t:"Literature reviews and critiques",h:"forum, blog, wiki",v:1,m:"o"},{t:"Field or lab observations",h:"media, blog or wiki",v:1,m:"f"},{t:"Action research",v:1,m:"f"},{t:"Authentic research or data analysis, written up as a paper",v:1,m:"o"},{t:"Lead a group project",v:1,m:"f"}]},
+  Prac:{def:"Learning through practice enables the learner to adapt their actions to the task goal, and use the feedback to improve their next action. Feedback may come from self-reflection, from peers, from the teacher, or from the activity itself, if it shows them how to improve the result of their action in relation to the goal.",
+    conv:["Using models","Practising exercises","Doing practice-based projects","Labs","Field trips","Face-to-face role-play activities"],
+    digital:["Using models","Simulations","Microworlds","Virtual labs and field trips","Online role-play activities"],
+    more:[{t:"Formative MCQs with automatic feedback",h:"quiz",v:1,a:1,m:"o"},{t:"Online role play",h:"forum, virtual classroom",m:"o"},{t:"Reflective tasks, group or individual",h:"forum",v:1,a:1,m:"o"},{t:"Case studies",h:"forum, lesson",v:1,a:1,m:"o"},{t:"Rapid-fire exam questions",h:"forum",v:1,a:1,m:"o"},{t:"Advanced role play: you are the consultant",v:1,m:"f"}]},
+  Disc:{def:"Learning through discussion requires the learner to articulate their ideas and questions, and to challenge and respond to the ideas and questions from the teacher, and/or from their peers.",
+    conv:["Tutorials","Seminars","Discussion groups","Class discussions"],
+    digital:["Online tutorials","Online seminars","Email discussions","Online discussion groups","Discussion forums","Web conferencing, live or asynchronous"],
+    more:[{t:"Interview an expert",h:"forum, chat",v:1,m:"o"},{t:"Webinars",h:"virtual classroom",v:1,m:"o"},{t:"Model answers or examples of previous work",h:"forum",m:"o"},{t:"Analyse chat text",h:"in course or uploaded",v:1,m:"o"},{t:"Job or professional reflections",h:"blog",v:1,a:1,m:"o"},{t:"Group discussions on the topic, problem or reading",h:"chat, blog, wiki",v:1,a:1,m:"o"},{t:"Take part in social networking",h:"external",v:1,m:"o"},{t:"Reflective tasks, group or individual",h:"forum",v:1,a:1,m:"o"},{t:"Special interest groups share on a topic",h:"forum",v:1,m:"o"},{t:"Lead a group project",v:1,a:1,m:"f"}]},
+  Collab:{def:"Learning through collaboration embraces mainly discussion, practice, and production. Building on investigations and acquisition it is about taking part in the process of knowledge building itself.",
+    conv:["Small group project","Discussing others' outputs","Building a joint output"],
+    digital:["Small group projects using online forums, wikis, chat rooms, etc.","Discussing others' outputs online","Building a joint digital output"],
+    more:[{t:"Collaborative wiki: what do we know about …?",h:"wiki",v:1,a:1,m:"o"},{t:"Develop a shared resource library",h:"database, glossary, wiki",v:1,m:"o"},{t:"Take part in social networking",h:"external",v:1,m:"o"},{t:"Special interest groups share on a topic",h:"forum",v:1,m:"o"},{t:"Mentor other learners",v:1,m:"f"}]},
+  Prod:{def:"Learning through production is the way the teacher motivates the learner to consolidate what they have learned by articulating their current conceptual understanding and how they used it in practice.",
+    conv:["Statements","Essays","Reports","Accounts","Designs","Performances","Artefacts","Animations","Models","Videos"],
+    digital:["Producing and storing digital documents","Representations of designs","Performances, artefacts","Animations","Models","Resources","Slideshows","Photos","Videos","Blogs","E-portfolios"],
+    more:[{t:"Interview an expert",h:"video, forum, chat",v:1,a:1,m:"o"},{t:"Literature reviews and critiques",h:"forum, blog, wiki",v:1,a:1,m:"o"},{t:"Formative MCQs with automatic feedback",h:"quiz",v:1,a:1,m:"o"},{t:"Develop a shared resource library",h:"database, glossary, wiki",v:1,a:1,m:"o"},{t:"Show or demonstrate learning",h:"displays, posters, presentations",v:1,a:1,m:"f"},{t:"Portfolios",h:"e-portfolio",v:1,a:1,m:"o"},{t:"Case studies",h:"forum, lesson",v:1,a:1,m:"o"},{t:"Summarisation tasks",h:"upload texts, individual or group",v:1,a:1,m:"o"},{t:"Rapid-fire exam questions",h:"forum",v:1,a:1,m:"o"},{t:"Concept mapping",v:1,m:"o"},{t:"Create a video of a performance",h:"media",v:1,a:1,m:"o"},{t:"Audio commentary on a performance",h:"media",v:1,a:1,m:"o"},{t:"Online or virtual classroom viva",v:1,a:1,m:"o"},{t:"Make and give a presentation",v:1,a:1,m:"f"},{t:"Video blog",v:1,a:1,m:"o"},{t:"Write a report",v:1,a:1,m:"o"},{t:"Make an analysis",v:1,a:1,m:"o"},{t:"Advanced role play: you are the consultant",v:1,m:"f"},{t:"Action plan for the workplace",v:1,a:1,m:"o"},{t:"Action plan for further study",v:1,a:1,m:"o"},{t:"Authentic research or data analysis, written up as a paper",v:1,a:1,m:"o"},{t:"Prepare a professional briefing",v:1,a:1,m:"o"},{t:"Create or make a case study",v:1,a:1,m:"o"},{t:"Create a podcast",h:"media",v:1,a:1,m:"o"},{t:"Work assignment",h:"blog or report",v:1,a:1,m:"o"},{t:"Interview professional colleagues",v:1,a:1,m:"f"},{t:"Lead a group project",v:1,a:1,m:"f"}]}
+};
+const ABC = ["Acq","Inv","Prac","Disc","Collab","Prod"];
+const ABC_NAMES = {Acq:"Acquisition",Inv:"Investigation",Prac:"Practice",Disc:"Discussion",Collab:"Collaboration",Prod:"Production"};
+const blank = () => ({course:"",week:"",topic:"",duration:"",group:"",teachers:"",resources:"",room:"",outcomes:[],evaluations:[],activities:[{content:"",method:"",activity:"",abc:"Acq",resources:"",time:""}],reflection:{worked:"",change:"",followup:""},includeReflection:true});
+const STORAGE_KEY = "lessonPlanner.plan.v1";
+// Turn anything loaded from a file or the browser into a well-formed plan, so bad data can't break the page.
+function normalise(data){
+  const str=v=>v==null?"":typeof v==="object"?"":String(v);
+  const obj=v=>v&&typeof v==="object"&&!Array.isArray(v)?v:{};
+  const d=obj(data),b=blank(),r=obj(d.reflection);
+  const list=(arr,fields)=>(Array.isArray(arr)?arr:[]).map(x=>{const o=obj(typeof x==="string"?{text:x}:x),out={};fields.forEach(f=>out[f]=str(o[f]));return out});
+  const p={};
+  ["course","week","topic","duration","group","teachers","resources","room"].forEach(k=>p[k]=str(d[k]));
+  p.outcomes=list(d.outcomes,["text","clo","plo"]);
+  p.evaluations=list(d.evaluations,["text"]);
+  p.activities=list(d.activities,["content","method","activity","abc","resources","time"]).map(a=>({...a,abc:ABC.includes(a.abc)?a.abc:"Acq"}));
+  p.reflection={worked:str(r.worked),change:str(r.change),followup:str(r.followup)};
+  p.includeReflection=d.includeReflection!==false;
+  return p;
+}
+function loadSaved(){
+  try{const data=JSON.parse(localStorage.getItem(STORAGE_KEY));if(data&&Array.isArray(data.activities))return normalise(data)}catch(err){}
+  return blank();
+}
+function saveLocal(){
+  const el=document.getElementById("autosave");
+  try{
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(plan));
+    if(el){el.textContent="✓ Autosaved in this browser · "+new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});el.classList.remove("warn")}
+  }catch(err){
+    if(el){el.textContent="⚠ Autosave is off in this browser. Use Save to file.";el.classList.add("warn")}
+  }
+}
+let plan = loadSaved();
+const $ = id => document.getElementById(id);
+const esc = value => String(value ?? "").replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const val = id => $(id).value;
+let toastTimer;
+function toast(message){$("toast").textContent=message;$("toast").classList.remove("hidden");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.add("hidden"),3200)}
+function setFields(){
+  ["course","week","topic","duration","group","teachers","resources","room"].forEach(k=>$(k).value=plan[k]||"");
+  $("worked").value=plan.reflection.worked||"";$("change").value=plan.reflection.change||"";$("followup").value=plan.reflection.followup||"";
+  $("includeReflection").checked=plan.includeReflection!==false;
+  renderAll();
+}
+function syncFields(){
+  ["course","week","topic","duration","group","teachers","resources","room"].forEach(k=>plan[k]=val(k));
+  plan.reflection={worked:val("worked"),change:val("change"),followup:val("followup")};
+  plan.includeReflection=$("includeReflection").checked;
+  updateSummary();
+}
+function field(label,key,value,placeholder="",type="text"){
+  return `<div class="field"><label>${label}</label><input data-key="${key}" value="${esc(value)}" placeholder="${esc(placeholder)}" type="${type}"></div>`;
+}
+function textarea(label,key,value,placeholder=""){
+  return `<div class="field"><label>${label}</label><textarea aria-label="${esc(label)}" data-key="${key}" placeholder="${esc(placeholder)}">${esc(value)}</textarea></div>`;
+}
+function renderOutcomes(){
+  $("outcomes").innerHTML=plan.outcomes.map((o,i)=>`<div class="item" data-index="${i}">
+    <div class="item-top"><span class="item-title">Outcome ${i+1}</span><div class="item-actions"><button class="icon-btn" data-action="up" title="Move up" aria-label="Move up">↑</button><button class="icon-btn" data-action="down" title="Move down" aria-label="Move down">↓</button><button class="icon-btn" data-action="remove" title="Remove">Remove</button></div></div>
+    <div class="grid"><div class="field span-4"><label>Session learning outcome</label><textarea aria-label="Outcome ${i+1}" data-key="text" placeholder="Students will be able to...">${esc(o.text)}</textarea></div><div class="field span-1"><label>CLO</label><input aria-label="Outcome ${i+1} CLO" data-key="clo" value="${esc(o.clo)}" placeholder="CLO 1"></div><div class="field span-1"><label>PLO</label><input aria-label="Outcome ${i+1} PLO" data-key="plo" value="${esc(o.plo)}" placeholder="PLO 1.1"></div></div></div>`).join("");
+}
+function renderEvaluations(){
+  $("evaluations").innerHTML=plan.evaluations.map((e,i)=>`<div class="item" data-index="${i}"><div class="item-top"><span class="item-title">Evaluation ${i+1}</span><div class="item-actions"><button class="icon-btn" data-action="up" title="Move up" aria-label="Move up">↑</button><button class="icon-btn" data-action="down" title="Move down" aria-label="Move down">↓</button><button class="icon-btn" data-action="remove">Remove</button></div></div><div class="field"><label>Evaluation method</label><textarea aria-label="Evaluation method ${i+1}" data-key="text" placeholder="Describe how learning will be evaluated">${esc(e.text)}</textarea></div></div>`).join("");
+}
+function renderActivities(){
+  $("activities").innerHTML=plan.activities.map((a,i)=>`<div class="item" data-index="${i}">
+    <div class="item-top"><span class="item-title">Activity ${i+1}</span><div class="item-actions"><button class="icon-btn" data-action="up" title="Move up" aria-label="Move up">↑</button><button class="icon-btn" data-action="down" title="Move down" aria-label="Move down">↓</button><button class="icon-btn" data-action="duplicate" title="Duplicate">Duplicate</button><button class="icon-btn" data-action="remove" title="Remove">Remove</button></div></div>
+    <div class="grid">
+      ${textarea("Content","content",a.content,"e.g. Introduction to key concepts").replace('class="field"','class="field span-2"')}
+      ${textarea("Teaching method","method",a.method,"e.g. Tutor led").replace('class="field"','class="field span-2"').replace('<label>Teaching method</label>','<div class="label-row"><label>Teaching method</label><button type="button" class="abc-help" data-help="methodDialog">Method vs activity?</button></div>')}
+      ${textarea("Student activity","activity",a.activity,"What students do").replace('class="field"','class="field span-2"')}
+      <div class="field span-2"><div class="label-row"><label>ABC type</label><span class="links"><button type="button" class="abc-help" data-ideas="${i}" title="Activity ideas for this learning type">Ideas</button><button type="button" class="abc-help" data-help="abcDialog">What's this?</button></span></div><select aria-label="Activity ${i+1} ABC type" data-key="abc">${ABC.map(x=>`<option ${a.abc===x?"selected":""} value="${x}">${x} · ${ABC_NAMES[x]}</option>`).join("")}</select></div>
+      <div class="field span-2"><label>Resources</label><input aria-label="Activity ${i+1} resources" data-key="resources" value="${esc(a.resources)}" placeholder="Resources used"></div>
+      <div class="field span-2"><label>Time (minutes)</label><input aria-label="Activity ${i+1} time in minutes" data-key="time" type="number" min="0" step="1" value="${esc(a.time)}" placeholder="e.g. 10"></div>
+    </div></div>`).join("");
+}
+// Read a duration such as "120", "120 minutes", "2 hours", "1.5 hrs", "1h 30m" or "1:30" as minutes.
+function parseMinutes(text){
+  const t=String(text||"").toLowerCase().trim();if(!t)return null;
+  let m=t.match(/^(\d+):(\d{1,2})$/);if(m)return Number(m[1])*60+Number(m[2]);
+  if(/^\d+(\.\d+)?$/.test(t))return Math.round(Number(t));
+  const h=t.match(/(\d+(?:\.\d+)?)\s*-?\s*(h|hr|hrs|hour|hours)(?![a-z])/);
+  let mn=t.match(/(\d+(?:\.\d+)?)\s*-?\s*(m|min|mins|minute|minutes)(?![a-z])/);
+  if(h&&!mn)mn=t.slice(h.index+h[0].length).match(/^\D{0,6}?(\d{1,2})\s*$/); // "1h30", "1 hr 30"
+  if(!h&&!mn)return undefined;
+  return Math.round((h?Number(h[1])*60:0)+(mn?Number(mn[1]):0));
+}
+function fmtMins(n){if(n<60)return n+" min";const h=Math.floor(n/60),m=n%60;return h+" h"+(m?" "+m+" min":"")}
+function timeCheck(total,duration){
+  const mins=parseMinutes(duration);
+  if(mins===null)return{state:"",mins:null,title:"No session duration yet",detail:"Enter a duration in section 1 to check it against the activity times.",badge:""};
+  if(mins===undefined)return{state:"unreadable",mins:null,title:"Can't read the duration",detail:"Use a format like 120 minutes or 2 hours in section 1.",badge:""};
+  const diff=total-mins;
+  if(diff===0)return{state:"ok",mins,title:"✓ Times match",detail:`Activities add up to exactly ${fmtMins(mins)}.`,badge:`✓ ${total} of ${mins} min`};
+  if(diff>0)return{state:"over",mins,title:`Over by ${fmtMins(diff)}`,detail:`Activities add up to ${fmtMins(total)}, but the session is ${fmtMins(mins)}.`,badge:`Over by ${diff} min`};
+  return{state:"under",mins,title:`Under by ${fmtMins(-diff)}`,detail:`Activities add up to ${fmtMins(total)} of the ${fmtMins(mins)} session.`,badge:`${-diff} min unplanned`};
+}
+const minutesOf=a=>Math.max(0,Number(a.time)||0);
+const totalMinutes=acts=>Math.round(acts.reduce((s,a)=>s+minutesOf(a),0)*10)/10;
+function renderAll(){renderOutcomes();renderEvaluations();renderActivities();updateSummary()}
+function updateSummary(){
+  $("outcomeCount").textContent=plan.outcomes.length;$("evaluationCount").textContent=plan.evaluations.length;$("activityCount").textContent=plan.activities.length;
+  const total=totalMinutes(plan.activities);
+  const tc=timeCheck(total,plan.duration);
+  $("totalTime").textContent=`${total} min`;$("sessionDuration").textContent=tc.mins!=null?fmtMins(tc.mins):(plan.duration||"—");
+  const st=$("timeStatus");st.className="time-status "+tc.state;
+  st.innerHTML=`<strong>${esc(tc.title)}</strong>${esc(tc.detail)}${tc.mins?`<div class="time-bar"><span style="width:${Math.min(100,Math.round(total/tc.mins*100))}%"></span></div>`:""}`;
+  const badge=$("sessionTimeBadge");badge.className="time-badge "+tc.state+(tc.mins!=null?"":" hidden");badge.textContent=tc.badge;
+  const dn=$("durationNote");
+  dn.className="field-note"+(tc.state==="unreadable"?" bad":"");
+  dn.textContent=tc.state==="unreadable"?"Couldn't read this as a length of time. Try \"120 minutes\", \"2 hours\" or \"1h 30m\".":tc.mins!=null&&!/^\s*\d+\s*(m|min|mins|minutes?)?\s*$/i.test(plan.duration)?`Read as ${tc.mins} minutes.`:"";
+  saveLocal();
+}
+function addItem(key,obj){plan[key].push(obj);renderAll()}
+function handleList(container,key){
+  $(container).addEventListener("input",e=>{
+    const item=e.target.closest(".item");if(!item||!e.target.dataset.key)return;
+    plan[key][Number(item.dataset.index)][e.target.dataset.key]=e.target.value;updateSummary();
+  });
+  $(container).addEventListener("change",e=>{
+    const item=e.target.closest(".item");if(!item||!e.target.dataset.key)return;
+    plan[key][Number(item.dataset.index)][e.target.dataset.key]=e.target.value;updateSummary();
+  });
+  $(container).addEventListener("click",e=>{
+    const b=e.target.closest("button[data-action]");if(!b)return;
+    const item=b.closest(".item"),i=Number(item.dataset.index),action=b.dataset.action;
+    if(action==="remove")plan[key].splice(i,1);
+    if(action==="up"&&i>0)[plan[key][i-1],plan[key][i]]=[plan[key][i],plan[key][i-1]];
+    if(action==="down"&&i<plan[key].length-1)[plan[key][i+1],plan[key][i]]=[plan[key][i],plan[key][i+1]];
+    if(action==="duplicate")plan[key].splice(i+1,0,{...plan[key][i]});
+    renderAll();
+  });
+}
+handleList("outcomes","outcomes");handleList("evaluations","evaluations");handleList("activities","activities");
+$("addOutcome").onclick=()=>addItem("outcomes",{text:"",clo:"",plo:""});
+$("addEvaluation").onclick=()=>addItem("evaluations",{text:""});
+$("addActivity").onclick=()=>addItem("activities",{content:"",method:"",activity:"",abc:"Acq",resources:"",time:""});
+document.querySelectorAll("#course,#week,#topic,#duration,#group,#teachers,#resources,#room,#worked,#change,#followup,#includeReflection").forEach(el=>{el.addEventListener("input",syncFields);el.addEventListener("change",syncFields)});
+
+function collect(){syncFields();return JSON.parse(JSON.stringify(plan))}
+function download(){
+  const data=collect(),blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob),a=document.createElement("a");
+  const safe=(data.course||"lesson-plan").trim().replace(/[^\p{L}\p{N}_-]+/gu,"-").replace(/^-|-$/g,"");
+  a.href=url;a.download=`${safe||"lesson-plan"}.json`;a.click();URL.revokeObjectURL(url);toast(`Saved as ${a.download}. Check your Downloads folder.`);
+}
+$("downloadBtn").onclick=download;
+$("uploadBtn").onclick=()=>$("fileInput").click();
+$("fileInput").onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;
+  e.target.value="";
+  let next;
+  try{const data=JSON.parse(await file.text());if(!data||!Array.isArray(data.activities))throw Error("Not a lesson plan");next=normalise(data)}
+  catch(err){alert("Couldn't open this file. Please choose a lesson plan .json file saved from this planner.");return}
+  if(planHasContent()&&!confirm(`Open "${file.name}"? This replaces the plan you're working on. Use Save to file first if you want to keep it.`))return;
+  plan=next;setFields();toast("Saved lesson plan opened.");
+};
+function planHasContent(){const b=JSON.stringify(blank());syncFields();return JSON.stringify(plan)!==b}
+$("newBtn").onclick=()=>{if(!planHasContent()||confirm("Start a new plan? This clears the current plan from this browser. Use Save to file first if you want to keep it.")){plan=blank();setFields()}};
+
+function escPrint(s){return esc(s).replace(/\n/g,"<br>")}
+function table(headers,rows,cls="",widths=null){
+  const cols=widths?`<colgroup>${widths.map(w=>`<col style="width:${w}">`).join("")}</colgroup>`:"";
+  return `<table class="doc-table ${cls}">${cols}<thead><tr>${headers.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table>`;
+}
+// Share out column widths by how much text each column holds, within sensible limits.
+function fitWidths(cols,available){
+  const weights=cols.map(c=>Math.max(c.min,Math.min(c.max,Math.pow(c.chars+20,0.75))));
+  const sum=weights.reduce((a,b)=>a+b,0);
+  return weights.map(w=>(available*w/sum).toFixed(1)+"%");
+}
+const avgLen=list=>list.length?list.reduce((s,x)=>s+String(x||"").length,0)/list.length:0;
+function buildPrint(p,layout){
+  const has=v=>String(v||"").trim()!=="";
+  // Details
+  const metaCells=[["Course",p.course],["Week / session",p.week],["Duration",p.duration],["Group",p.group],["Teacher(s)",p.teachers]];
+  const meta=table(metaCells.map(c=>c[0]),[`<tr>${metaCells.map(c=>`<td>${escPrint(c[1])}</td>`).join("")}</tr>`],"meta");
+  // Outcomes: drop CLO / PLO columns when nobody filled them in
+  const showClo=p.outcomes.some(o=>has(o.clo)),showPlo=p.outcomes.some(o=>has(o.plo));
+  const oHead=["#","Session learning outcome"].concat(showClo?["CLO"]:[],showPlo?["PLO"]:[]);
+  const oW=["2.6em","auto"].concat(showClo?["5.5em"]:[],showPlo?["5.5em"]:[]);
+  const outcomes=table(oHead,p.outcomes.length?p.outcomes.map((o,i)=>`<tr><td class="num">${i+1}</td><td>${escPrint(o.text)}</td>${showClo?`<td>${escPrint(o.clo)}</td>`:""}${showPlo?`<td>${escPrint(o.plo)}</td>`:""}</tr>`):[`<tr><td colspan="${oHead.length}" class="muted-print">No learning outcomes entered.</td></tr>`],"outcomes",oW);
+  const evals=table(["#","Evaluation method"],p.evaluations.length?p.evaluations.map((e,i)=>`<tr><td class="num">${i+1}</td><td>${escPrint(e.text)}</td></tr>`):[`<tr><td colspan="2" class="muted-print">No evaluation methods entered.</td></tr>`],"eval",["2.6em","auto"]);
+  const resources=table(["Resources required","Room layout"],[`<tr><td>${escPrint(p.resources)}</td><td>${escPrint(p.room)}</td></tr>`]);
+  // Session plan: hide the Resources column when empty, size text columns by content
+  const acts=p.activities,showRes=acts.some(a=>has(a.resources));
+  const ma=a=>[a.method,a.activity].filter(has).map(escPrint).join(" → ");
+  const textCols=[{chars:avgLen(acts.map(a=>a.content)),min:14,max:40},{chars:avgLen(acts.map(a=>(a.method||"")+(a.activity||""))),min:22,max:60}];
+  if(showRes)textCols.push({chars:avgLen(acts.map(a=>a.resources)),min:9,max:24});
+  const tw=fitWidths(textCols,84);
+  const sW=[tw[0],tw[1],"8%"].concat(showRes?[tw[2]]:[],["8%"]);
+  const sHead=["Content","Teaching method → Student activity","ABC type"].concat(showRes?["Resources"]:[],["Time"]);
+  const rows=acts.map(a=>{const t=ABC.includes(a.abc)?a.abc:"";return `<tr><td>${escPrint(a.content)}</td><td>${ma(a)}</td><td class="abc-cell ${t?"abc-"+t:""}">${escPrint(a.abc)}</td>${showRes?`<td>${escPrint(a.resources)}</td>`:""}<td class="time-cell">${has(a.time)?minutesOf(a)+" min":""}</td></tr>`});
+  const total=totalMinutes(acts);
+  rows.push(`<tr><th colspan="${sHead.length-1}" style="text-align:right">Total time</th><th class="time-cell">${total} min</th></tr>`);
+  const session=table(sHead,rows,"session-table",sW);
+  const used=[...new Set(acts.map(a=>a.abc).filter(x=>ABC.includes(x)))];
+  const abcKey=`<div class="small"><strong>ABC key:</strong> ${ABC.filter(x=>used.includes(x)).map(x=>`<span class="key abc-${x}">${x}</span>${ABC_NAMES[x]}`).join(" &nbsp; ")}</div>`;
+  const reflection=p.includeReflection?`<div class="sec keep"><div class="section-heading">Reflection after the session</div>${table(["What worked","What to change next time","Follow-up actions"],[`<tr class="reflection-table"><td>${escPrint(p.reflection.worked)}</td><td>${escPrint(p.reflection.change)}</td><td>${escPrint(p.reflection.followup)}</td></tr>`])}</div>`:"";
+  // Planned time vs duration
+  const tc=timeCheck(total,p.duration);
+  const timeBox=`<div class="doc-time">Planned activity time<strong>${total} min${tc.mins?` of ${tc.mins} min`:""}</strong>${tc.mins?`<span class="time-flag ${tc.state}">${esc(tc.state==="ok"?"✓ Matches session length":tc.title)}</span>`:""}</div>`;
+  const secO=`<div class="sec keep"><div class="section-heading">Learning outcomes</div><p class="lead">At the end of the session, students will be able to:</p>${outcomes}</div>`;
+  const secE=`<div class="sec keep"><div class="section-heading">Evaluation</div>${evals}</div>`;
+  const secR=`<div class="sec keep"><div class="section-heading">Resources and room layout</div>${resources}</div>`;
+  const middle=layout==="two-col"?`<div class="two-col"><div>${secO}</div><div>${secE}${secR}</div></div>`:secO+secR+secE;
+  return `<div class="print-page">
+    <div class="doc-head"><div><p class="doc-kicker">Lesson plan</p><h1 class="doc-title">${esc(p.topic||"Untitled lesson")}</h1></div>${timeBox}</div>
+    ${meta}${middle}
+    <div class="sec" id="pSession"><div class="section-heading">Session plan</div>${session}${abcKey}</div>
+    ${reflection}
+  </div>`;
+}
+const MM=96/25.4, PAGE_H=(210-10-13)*MM; // printable height of A4 landscape in CSS px
+function printDoc(){
+  const p=collect(),root=$("printRoot");
+  root.classList.add("measuring");
+  const measure=()=>root.scrollHeight;
+  const setFont=pt=>root.style.setProperty("--pf",pt+"pt");
+  // 1. Side-by-side outcomes and evaluation when they're short, stacked when long.
+  setFont(9);root.innerHTML=buildPrint(p,"two-col");
+  const twoCol=root.querySelector(".two-col");
+  const layout=twoCol&&twoCol.offsetHeight<PAGE_H*0.45?"two-col":"stacked";
+  if(layout==="stacked")root.innerHTML=buildPrint(p,"stacked");
+  // 2. If the plan can fit on one page, use the largest text size (10.5pt down to 7.5pt) that fits.
+  //    For longer plans, use the largest size from 9pt to 7.5pt at which the session plan fits on one page of its own;
+  //    if it can't, use 8pt so it flows across as few pages as possible.
+  const fits=pt=>{setFont(pt);return measure()<=PAGE_H*0.97};
+  const sessionFits=pt=>{setFont(pt);return $("pSession").offsetHeight<=PAGE_H*0.85};
+  const chosen=[10.5,10,9.5,9,8.5,8,7.5].find(fits)||[9,8.5,8,7.5].find(sessionFits)||8;
+  setFont(chosen);
+  // 3. Keep sections whole where they fit on a page; let long ones flow across pages.
+  root.querySelectorAll(".sec").forEach(s=>{if(s.offsetHeight>PAGE_H*0.85)s.classList.remove("keep");else if(s.id==="pSession")s.classList.add("keep")});
+  root.classList.remove("measuring");
+  // Footer on every page with course and page numbers.
+  const cssStr=v=>'"'+String(v||"").replace(/[\\"]/g,"\\$&").replace(/[\n\r]/g," ")+'"';
+  let st=$("printPageStyle");if(!st){st=document.createElement("style");st.id="printPageStyle";document.head.appendChild(st)}
+  st.textContent=`@page{@bottom-left{content:${cssStr([p.course,p.topic].filter(Boolean).join(" · ")||"Lesson plan")};font:7pt Arial,sans-serif;color:#667680}@bottom-right{content:"Page " counter(page) " of " counter(pages);font:7pt Arial,sans-serif;color:#667680}}`;
+}
+function doPrint(){printDoc();window.print()}
+window.addEventListener("beforeprint",printDoc);
+// Learning types graph: a radar chart of the share of planned time per ABC type.
+const GRAPH_ORDER=["Acq","Collab","Disc","Inv","Prac","Prod"];
+function abcStats(acts){
+  const timed=acts.filter(a=>minutesOf(a)>0),useTime=timed.length>0;
+  const amount={};GRAPH_ORDER.forEach(k=>amount[k]=0);
+  const counts={};GRAPH_ORDER.forEach(k=>counts[k]=0);
+  acts.forEach(a=>{counts[a.abc]++;if(useTime)amount[a.abc]+=minutesOf(a);else amount[a.abc]++});
+  const total=GRAPH_ORDER.reduce((s,k)=>s+amount[k],0);
+  const share={};GRAPH_ORDER.forEach(k=>share[k]=total?amount[k]/total*100:0);
+  return{useTime,amount,counts,share,total,untimed:acts.length-timed.length};
+}
+function renderAbcGraph(){
+  syncFields();
+  const acts=plan.activities,box=$("abcGraphBody");
+  if(!acts.length){box.innerHTML=`<div class="graph-empty">Add activities in section 5 to see the graph.</div>`;return}
+  const st=abcStats(acts);
+  const peak=Math.max(...GRAPH_ORDER.map(k=>st.share[k]));
+  const max=Math.max(20,Math.ceil(peak/10)*10),step=max<=50?10:20;
+  const W=460,H=400,cx=W/2,cy=H/2+6,R=135;
+  const ang=i=>-Math.PI/2+i*2*Math.PI/GRAPH_ORDER.length;
+  const pt=(i,v)=>[cx+Math.cos(ang(i))*R*v/max,cy+Math.sin(ang(i))*R*v/max];
+  const f=n=>n.toFixed(1);
+  let svg="";
+  for(let v=step;v<=max;v+=step)svg+=`<polygon class="ring" points="${GRAPH_ORDER.map((_,i)=>pt(i,v).map(f).join(",")).join(" ")}"/>`;
+  GRAPH_ORDER.forEach((_,i)=>{const[x,y]=pt(i,max);svg+=`<line class="spoke" x1="${cx}" y1="${cy}" x2="${f(x)}" y2="${f(y)}"/>`});
+  for(let v=step;v<=max;v+=step)svg+=`<text class="ring-lbl" x="${cx+4}" y="${f(cy-R*v/max-3)}">${v}%</text>`;
+  svg+=`<polygon class="area" points="${GRAPH_ORDER.map((k,i)=>pt(i,st.share[k]).map(f).join(",")).join(" ")}"/>`;
+  GRAPH_ORDER.forEach((k,i)=>{
+    const[x,y]=pt(i,max*1.13),c=Math.cos(ang(i));
+    const anchor=Math.abs(c)<.2?"middle":c>0?"start":"end";
+    svg+=`<text class="ax-lbl" x="${f(x)}" y="${f(y+4)}" text-anchor="${anchor}">${ABC_NAMES[k]}</text>`;
+  });
+  GRAPH_ORDER.forEach((k,i)=>{const[x,y]=pt(i,st.share[k]);svg+=`<circle class="dot" cx="${f(x)}" cy="${f(y)}" r="4.5"/><circle class="hit" data-k="${k}" cx="${f(x)}" cy="${f(y)}" r="14"/>`});
+  const fmtAmt=k=>st.useTime?`${st.amount[k]} min`:`${st.amount[k]} ${st.amount[k]===1?"activity":"activities"}`;
+  const rows=GRAPH_ORDER.map(k=>`<tr><td><span class="key ${k}" style="display:inline-block">${k}</span> ${ABC_NAMES[k]}</td><td class="n">${st.useTime?st.amount[k]:st.counts[k]}</td><td class="n">${Math.round(st.share[k])}%</td></tr>`).join("");
+  const basis=st.useTime
+    ?`Share of ${fmtMins(Math.round(st.total))} of planned activity time.`+(st.untimed?` ${st.untimed} ${st.untimed===1?"activity has":"activities have"} no time yet and ${st.untimed===1?"isn't":"aren't"} counted.`:"")
+    :"No activity times entered yet, so this shows the share of activities instead. Add times in section 5 for a time-based graph.";
+  box.innerHTML=`<div class="graph-wrap">
+    <div class="graph-box"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Radar graph of learning types: ${GRAPH_ORDER.map(k=>ABC_NAMES[k]+" "+Math.round(st.share[k])+"%").join(", ")}">${svg}</svg><div class="graph-tip hidden" id="graphTip"></div></div>
+    <div><p class="note" style="margin:0 0 10px">${esc(basis)}</p>
+    <table class="help-table graph-table"><thead><tr><th>Learning type</th><th class="n">${st.useTime?"Minutes":"Activities"}</th><th class="n">Share</th></tr></thead><tbody>${rows}</tbody></table></div>
+  </div>`;
+  const tip=$("graphTip"),gb=box.querySelector(".graph-box"),svgEl=gb.querySelector("svg");
+  svgEl.addEventListener("pointerover",e=>{
+    const k=e.target.dataset&&e.target.dataset.k;if(!k)return;
+    const r=svgEl.getBoundingClientRect(),g=gb.getBoundingClientRect(),sc=r.width/W;
+    tip.innerHTML=`<strong>${ABC_NAMES[k]}</strong><br>${Math.round(st.share[k])}% · ${fmtAmt(k)}`;
+    tip.style.left=(r.left-g.left+Number(e.target.getAttribute("cx"))*sc)+"px";
+    tip.style.top=(r.top-g.top+Number(e.target.getAttribute("cy"))*sc)+"px";
+    tip.classList.remove("hidden");
+  });
+  svgEl.addEventListener("pointerout",e=>{if(e.target.dataset&&e.target.dataset.k)tip.classList.add("hidden")});
+}
+// Activity ideas: suggestions for each ABC type, from the ABC Learning Design activity bank.
+let ideasType="Acq",ideasFor=null;
+const ideaItems=k=>[...ABC_BANK[k].conv.map(t=>({t,src:"conv"})),...ABC_BANK[k].digital.map(t=>({t,src:"digital"})),...ABC_BANK[k].more.map(x=>({...x,src:"more"}))];
+const ideaText=x=>x.t+(x.h&&x.src==="more"&&!/^visible if/.test(x.h)?` (${x.h})`:"");
+function renderIdeas(){
+  const v=$("ideasV").checked,a=$("ideasA").checked,k=ideasType;
+  $("ideasChips").innerHTML=ABC.map(x=>`<button type="button" class="chip ${x===k?"on":""}" data-t="${x}" aria-pressed="${x===k}">${ABC_NAMES[x]}</button>`).join("");
+  const btn=ideasFor!=null?"Use this":"";
+  const items=ideaItems(k).map((x,i)=>({x,i})).filter(o=>(!v||(o.x.src==="more"&&o.x.v))&&(!a||(o.x.src==="more"&&o.x.a)));
+  const li=o=>`<li><span class="t">${esc(o.x.t)}${o.x.h?` <small>· ${esc(o.x.h)}</small>`:""}</span>${o.x.src==="more"?(o.x.v?'<span class="badge b-V" title="Visible learning">V</span>':"")+(o.x.a?'<span class="badge b-A" title="Can be assessed">A</span>':""):""}${btn?`<button type="button" class="add" data-i="${o.i}">${btn}</button>`:""}</li>`;
+  const part=src=>items.filter(o=>o.x.src===src).map(li).join("");
+  const conv=part("conv"),dig=part("digital"),more=part("more");
+  $("ideasBody").innerHTML=`<div class="bank-type ${k}"><h3>${k} · ${ABC_NAMES[k]}</h3><p>${esc(ABC_BANK[k].def)}</p>
+    ${conv||dig?`<div class="bank-cols"><div>${conv?`<p class="abc-label">Conventional</p><ul class="bank-list">${conv}</ul>`:""}</div><div>${dig?`<p class="abc-label">Digital</p><ul class="bank-list">${dig}</ul>`:""}</div></div>`:""}
+    ${more?`<div class="bank-more"><p class="abc-label">More activity ideas</p><ul class="bank-list">${more}</ul></div>`:""}
+    ${!items.length?`<p class="note">No ideas match these filters.</p>`:""}</div>`;
+}
+function openIdeas(i){
+  ideasFor=i;ideasType=i!=null&&ABC.includes(plan.activities[i].abc)?plan.activities[i].abc:ideasType;
+  $("ideasDialogTitle").textContent=i!=null?`Ideas for activity ${i+1}`:"Activity ideas for each learning type";
+  $("ideasIntro").firstChild.textContent=i!=null?"Choose an idea to add it to this activity's student activity. Picking another type here also changes the activity's ABC type. ":"Conventional and digital ideas for each type. ";
+  renderIdeas();$("ideasDialog").showModal();
+}
+$("abcIdeasBtn").onclick=()=>openIdeas(null);
+$("activities").addEventListener("click",e=>{const b=e.target.closest("[data-ideas]");if(b)openIdeas(Number(b.dataset.ideas))});
+$("ideasChips").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;ideasType=b.dataset.t;renderIdeas()});
+["ideasV","ideasA"].forEach(id=>$(id).addEventListener("input",renderIdeas));
+$("ideasBody").addEventListener("click",e=>{
+  const b=e.target.closest("button.add");if(!b||ideasFor==null)return;
+  const act=plan.activities[ideasFor];if(!act)return;
+  const text=ideaText(ideaItems(ideasType)[Number(b.dataset.i)]);
+  act.activity=act.activity.trim()?act.activity.replace(/\s+$/,"")+"\n"+text:text;act.abc=ideasType;
+  $("ideasDialog").close();renderAll();toast(`Added to activity ${ideasFor+1}.`);
+});
+// Help pop-ups: any element with data-help="<dialog id>" opens that dialog.
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-help]");if(!b)return;
+  const d=$(b.dataset.help);if(!d)return;
+  if(d.id==="abcGraphDialog")renderAbcGraph();
+  if(d.showModal)d.showModal();else d.setAttribute("open","");
+});
+document.querySelectorAll("dialog.abc-dialog").forEach(d=>d.addEventListener("click",e=>{if(e.target===d||e.target.closest("[data-close]"))d.close()}));
+$("printBtn").onclick=doPrint;
+// If the planner is open in another tab, both tabs autosave to the same place, so warn.
+window.addEventListener("storage",e=>{if(e.key!==STORAGE_KEY)return;const el=$("autosave");el.textContent="⚠ Changed in another tab. The last tab you type in is the one kept.";el.classList.add("warn")});
+setFields();
+</script>
+</body>
+</html>

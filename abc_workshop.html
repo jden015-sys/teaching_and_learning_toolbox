@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ABC Learning Design Workshop</title>
+<style>
+:root{--ink:#172b3a;--muted:#637381;--line:#d8e0e6;--paper:#fff;--bg:#f3f6f8;--blue:#174d6b;--blue2:#e8f1f6;--accent:#287a65;--danger:#a33b3b;--red:#c23b3b;--shadow:0 8px 28px rgba(20,43,58,.08)}
+*{box-sizing:border-box}
+html{scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.topbar{background:#102f43;color:#fff;padding:16px max(22px,calc((100vw - 1320px)/2));display:flex;align-items:center;justify-content:space-between;gap:18px;position:sticky;top:0;z-index:10}
+.brand{font-weight:750;letter-spacing:.01em;font-size:18px}.brand small{display:block;color:#c1d3dd;font-size:12px;font-weight:450;margin-top:2px}
+.top-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:flex-end}
+.autosave{font-size:12px;color:#c1d3dd;white-space:nowrap}.autosave.warn{color:#ffd59a}
+.btn-group{display:flex}.btn-group .btn{border-radius:0;margin-left:-1px}.btn-group .btn:first-child{border-radius:7px 0 0 7px;margin-left:0}.btn-group .btn:last-child{border-radius:0 7px 7px 0}
+.howto{margin:0 0 10px;font-size:13px}.howto dt{font-weight:700;margin-top:9px}.howto dd{margin:2px 0 0;color:var(--muted)}
+.shell{max-width:1320px;margin:28px auto;padding:0 22px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;align-items:start}
+main{min-width:0}.intro{margin:0 0 18px}.intro h1{font-size:26px;margin:0 0 5px;letter-spacing:-.025em}.intro p{margin:0;color:var(--muted)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:21px;margin-bottom:16px;box-shadow:0 2px 8px rgba(20,43,58,.025)}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.panel h2{font-size:17px;margin:0}.hint{color:var(--muted);font-size:12px;margin:4px 0 0}
+.hint .abc-help{margin-left:6px}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.field{min-width:0}.field label,.flabel{display:block;font-size:12px;font-weight:700;color:#4c606e;margin:0 0 5px}
+.field input,.field textarea,.field select{width:100%;border:1px solid #cbd6de;border-radius:7px;padding:9px 10px;background:#fff;color:var(--ink);outline:none}
+input:focus,textarea:focus,select:focus{border-color:#397c9e!important;box-shadow:0 0 0 3px #e1eff5;outline:none}
+.field textarea{min-height:72px;resize:vertical}
+.span-2{grid-column:span 2}.span-3{grid-column:span 3}.span-4{grid-column:span 4}.span-6{grid-column:span 6}
+.label-row{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+.icon-btn{border:1px solid var(--line);background:#fff;border-radius:6px;padding:5px 8px;color:#526775;font-size:12px}
+.icon-btn:hover{background:#eef4f7}
+.btn{border:1px solid transparent;border-radius:7px;padding:9px 13px;font-weight:650;font-size:13px}
+.btn-primary{background:#1b5878;color:#fff}.btn-primary:hover{background:#12435e}
+.btn-light{background:#fff;border-color:#cbd6de;color:#244356}.btn-light:hover{background:#f1f6f8}
+.btn-small{padding:7px 10px;font-size:12px;white-space:nowrap}
+.side{position:sticky;top:96px}.side .panel{padding:18px}
+.side h3{font-size:14px;margin:0 0 10px}.side p{font-size:13px;color:var(--muted);margin:0 0 12px}
+.side .btn{width:100%;margin:4px 0}
+.stat{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:9px 0;font-size:13px}.stat strong{font-variant-numeric:tabular-nums}
+.key{font-size:11px;padding:6px 8px;border-radius:5px;font-weight:650}
+.Acq{background:#e4edf8}.Inv{background:#e9e2f5}.Prac{background:#e0f0e7}.Disc{background:#fff0d9}.Collab{background:#f8e1e7}.Prod{background:#dff0f0}
+.bd-Acq{border-color:#9db8dc!important}.bd-Inv{border-color:#b9a6dc!important}.bd-Prac{border-color:#98cbae!important}.bd-Disc{border-color:#e9c27f!important}.bd-Collab{border-color:#e2a3b4!important}.bd-Prod{border-color:#8fcaca!important}
+.note{font-size:12px;color:var(--muted);line-height:1.5}
+.abc-help{background:none;border:0;padding:0;color:#1b5878;font-size:12px;font-weight:650;text-decoration:underline;cursor:pointer}
+.abc-dialog{width:min(900px,calc(100vw - 32px));max-height:calc(100vh - 40px);border:0;border-radius:14px;padding:0;color:var(--ink);box-shadow:0 18px 60px rgba(10,30,45,.3)}
+.abc-dialog-body{padding:22px}
+.abc-dialog::backdrop{background:rgba(16,47,67,.45)}
+.abc-dialog-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:14px}
+.abc-dialog h2{margin:0 0 6px;font-size:20px}.abc-dialog-head p{margin:0;color:var(--muted);font-size:13px}
+.abc-types{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.abc-type{border-radius:10px;padding:13px 15px}.abc-type h3{margin:0 0 6px;font-size:15px}.abc-type p{margin:0 0 8px;font-size:13px}
+.abc-type ul,.abc-type ol{margin:0;padding-left:18px;font-size:13px}.abc-type li{margin-bottom:3px}
+.abc-label{font-size:11px!important;font-weight:750;text-transform:uppercase;letter-spacing:.04em;color:#4c606e;margin:0 0 4px!important}
+.abc-foot{margin:14px 0 0}
+.help-card{background:#f5f8fa;border:1px solid var(--line)}.span-all{grid-column:1/-1}
+@media(max-width:700px){.abc-types{grid-template-columns:1fr}}
+.hidden{display:none!important}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#173d52;color:white;padding:10px 15px;border-radius:8px;box-shadow:var(--shadow);font-size:13px;z-index:20}
+/* Tweet */
+.tweet-meta{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-top:4px}.tweet-meta .over{color:var(--danger);font-weight:700}
+/* Shape */
+.shape-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;align-items:start}
+.sliders{display:grid;gap:8px}
+.slider-row{display:grid;grid-template-columns:120px minmax(0,1fr) 62px;align-items:center;gap:10px;border-radius:8px;padding:6px 10px}
+.slider-row label{font-size:13px;font-weight:650}
+.slider-row input{width:100%;accent-color:var(--red)}
+.slider-row output{font-size:12px;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums;color:#4c606e}
+.graph-box{position:relative}.graph-box svg{width:100%;height:auto;display:block}
+.graph-tip{position:absolute;pointer-events:none;background:#102f43;color:#fff;font-size:12px;line-height:1.35;padding:6px 9px;border-radius:6px;white-space:nowrap;transform:translate(-50%,-115%);box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:#4c606e;justify-content:center;margin-top:4px}
+.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{display:inline-block;width:18px;height:0;border-top:3px solid}
+.compare{margin-top:12px;font-size:13px;background:#f5f8fa;border:1px solid var(--line);border-radius:9px;padding:10px 12px}
+.compare ul{margin:4px 0 0;padding-left:18px}
+.blend{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
+.blend-ends{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:#4c606e;margin-bottom:2px}
+.blend input[type=range]{width:100%;accent-color:var(--red);margin:4px 0}
+.blend-track{position:relative;height:26px;border-radius:13px;background:linear-gradient(90deg,#f1e6cf,#dce9f3);margin-top:4px}
+.blend-mark{position:absolute;top:50%;width:16px;height:16px;border-radius:50%;transform:translate(-50%,-50%);border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.blend-mark.red{background:var(--red)}.blend-mark.blue{background:var(--blue)}
+.blend-read{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12.5px;margin-top:6px;color:#4c606e}
+.blend-read strong{color:var(--ink)}
+/* Storyboard */
+.palette{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.palette .pcard{border:1px solid;border-radius:8px;padding:7px 11px;font-size:12.5px;font-weight:700;cursor:grab;user-select:none;color:#2a3d4a}
+.palette .pcard:active{cursor:grabbing}
+.palette .note{margin-left:4px}
+.board{display:flex;gap:12px;overflow-x:auto;padding-bottom:10px;align-items:stretch}
+.week{flex:0 0 232px;background:#f5f8fa;border:1px solid var(--line);border-radius:11px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.week-head{display:flex;gap:6px;align-items:center}
+.week-head input{flex:1;min-width:0;border:1px solid #cbd6de;border-radius:7px;padding:6px 8px;font-weight:700;font-size:13px;background:#fff}
+.week-head .icon-btn{padding:4px 7px}
+.drop{min-height:86px;display:flex;flex-direction:column;gap:8px;border-radius:8px;padding:2px;flex:1}
+.drop.over{background:#e4f0f6;outline:2px dashed #6ea3bf}
+.drop-empty{font-size:12px;color:var(--muted);text-align:center;padding:20px 8px;border:1px dashed #c3ced6;border-radius:8px}
+.card{border:1px solid;border-radius:9px;padding:7px 8px 8px;box-shadow:0 1px 3px rgba(20,43,58,.08)}
+.card.dragging{opacity:.45}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:4px;cursor:grab;margin-bottom:5px}
+.card-top strong{font-size:12px;letter-spacing:.01em}
+.card-btns{display:flex;gap:2px}
+.card-btns button{border:0;background:rgba(255,255,255,.6);border-radius:4px;padding:1px 5px;font-size:11px;color:#40525e;line-height:1.5}
+.card-btns button:hover{background:#fff}
+.card textarea{width:100%;border:1px solid rgba(0,0,0,.12);border-radius:6px;padding:5px 7px;font-size:12.5px;min-height:46px;resize:vertical;background:rgba(255,255,255,.85)}
+.card-row{display:flex;gap:5px;margin-top:5px;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid rgba(0,0,0,.15);border-radius:6px;overflow:hidden;background:rgba(255,255,255,.7)}
+.seg button{border:0;background:none;font-size:11px;padding:3px 7px;color:#40525e}
+.seg button.on{background:#174d6b;color:#fff}
+.card select{font-size:11px;border:1px solid rgba(0,0,0,.15);border-radius:6px;padding:2px 3px;background:rgba(255,255,255,.85);max-width:100%}
+.card .abc-help{font-size:11px;margin-left:auto}
+.add-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.add-cards button{border:1px solid;border-radius:6px;font-size:11px;font-weight:650;padding:4px 2px;color:#2a3d4a}
+.week textarea.wnotes{width:100%;border:1px solid #cbd6de;border-radius:7px;padding:6px 8px;font-size:12px;min-height:44px;resize:vertical;background:#fff}
+.add-week{flex:0 0 120px;border:2px dashed #c3ced6;border-radius:11px;background:none;color:#40525e;font-weight:650;font-size:13px}
+.add-week:hover{background:#eef4f7}
+.badge{display:inline-block;font-size:10.5px;font-weight:750;border-radius:4px;padding:1px 6px;letter-spacing:.02em}
+.b-F{background:#fff3d6;color:#8a5a00;border:1px solid #edd394}.b-S{background:#fbe5e5;color:#a33b3b;border:1px solid #e9b8b8}
+.b-V{background:#e3f2ec;color:#1f6b55;border:1px solid #b8dccd}.b-A{background:#fbe5e5;color:#a33b3b;border:1px solid #e9b8b8}
+/* Activity bank */
+.bank-controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.chips{display:flex;gap:5px;flex-wrap:wrap}
+.chip{border:1px solid #cbd6de;background:#fff;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:650;color:#244356}
+.chip.on{background:#174d6b;border-color:#174d6b;color:#fff}
+.bank-controls input[type=search]{border:1px solid #cbd6de;border-radius:7px;padding:7px 10px;min-width:200px;flex:1}
+.bank-controls label{font-size:12px;color:#4c606e;display:inline-flex;gap:5px;align-items:center}
+.bank-controls select{border:1px solid #cbd6de;border-radius:7px;padding:6px 8px;font-size:12.5px}
+.bank-type{border-radius:11px;padding:14px 16px;margin-bottom:12px}
+.bank-type h3{margin:0 0 4px;font-size:15px}.bank-type>p{margin:0 0 10px;font-size:13px}
+.bank-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bank-list{list-style:none;margin:0;padding:0;font-size:13px}
+.bank-list li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 6px;border-radius:6px;background:rgba(255,255,255,.55);margin-bottom:3px}
+.bank-list li span.t{flex:1}.bank-list li small{color:#5b6c78}
+.bank-list .add{border:1px solid #cbd6de;background:#fff;border-radius:5px;font-size:11px;font-weight:700;padding:2px 7px;color:#1b5878;white-space:nowrap}
+.bank-list .add:hover{background:#eef4f7}
+.bank-more{margin-top:10px}
+.bank-more .bank-list{columns:2;column-gap:12px}.bank-more .bank-list li{break-inside:avoid}
+.bank-empty{padding:24px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:10px}
+.credit{font-size:12px;color:var(--muted);line-height:1.5}
+.credit a{color:#1b5878}
+@media(max-width:1000px){.shape-wrap{grid-template-columns:1fr}}
+@media(max-width:900px){.shell{grid-template-columns:1fr}.side{position:static}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.span-2,.span-3,.span-4,.span-6{grid-column:span 2}.bank-cols{grid-template-columns:1fr}.bank-more .bank-list{columns:1}}
+@media(max-width:560px){.topbar{align-items:flex-start;flex-direction:column;position:static}.top-actions{justify-content:flex-start}.shell{padding:0 12px;margin:18px auto}.panel{padding:15px}.grid{grid-template-columns:1fr}.span-2,.span-3,.span-4,.span-6{grid-column:span 1}.slider-row{grid-template-columns:96px 1fr 38px}}
+/* Print document */
+#printRoot{display:none;font:9pt/1.3 Arial,Helvetica,sans-serif;color:#172b3a;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#printRoot *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#printRoot .page{break-after:page;page-break-after:always}
+#printRoot .page:last-child{break-after:auto;page-break-after:auto}
+#printRoot .doc-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2em;margin:0 0 .7em;border-bottom:2px solid #163d55;padding-bottom:.4em}
+#printRoot .doc-title{font-size:2em;font-weight:700;margin:0;color:#163d55;line-height:1.15}
+#printRoot .doc-kicker{font-size:.85em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#536572;margin:0 0 .2em}
+#printRoot .doc-right{font-size:.95em;color:#536572;text-align:right;white-space:nowrap}
+#printRoot .doc-table{width:100%;border-collapse:collapse;table-layout:fixed;margin:0 0 .6em}
+#printRoot .doc-table th,#printRoot .doc-table td{border:1px solid #8b98a1;padding:.45em .6em;vertical-align:top;overflow-wrap:anywhere;text-align:left}
+#printRoot .doc-table thead th{background:#e6eef2;font-weight:700;font-size:.92em}
+#printRoot .doc-table td.n,#printRoot .doc-table th.n{text-align:right;font-variant-numeric:tabular-nums}
+#printRoot .section-heading{font-size:1.12em;font-weight:700;color:#173f58;margin:.7em 0 .35em;border-bottom:1px solid #9eabb3;padding-bottom:.2em;break-after:avoid}
+#printRoot .tweet{border:1px solid #8b98a1;border-radius:4px;padding:.6em .8em;font-size:1.15em;min-height:3.2em}
+#printRoot .tweet small{display:block;color:#6d7880;font-size:.75em;margin-top:.3em}
+#printRoot .shape{display:grid;grid-template-columns:1.1fr 1fr;gap:1.5em;align-items:start;break-inside:avoid}
+#printRoot .shape svg{width:100%;max-height:105mm;display:block}
+#printRoot .key{display:inline-block;padding:.1em .45em;border-radius:3px;margin-right:.3em;font-weight:700;font-size:1em}
+#printRoot .legend-p{font-size:.9em;color:#445762;margin:.3em 0}
+#printRoot .legend-p i{display:inline-block;width:1.8em;border-top:2.5pt solid;vertical-align:middle;margin:0 .4em 0 .8em}
+#printRoot .blendbar{position:relative;height:1.6em;border-radius:.8em;background:linear-gradient(90deg,#f1e6cf,#dce9f3);border:1px solid #b8c4cc;margin:.3em 0}
+#printRoot .blendbar b{position:absolute;top:50%;width:1.1em;height:1.1em;border-radius:50%;transform:translate(-50%,-50%);border:2px solid #fff}
+#printRoot .ends{display:flex;justify-content:space-between;font-size:.85em;font-weight:700;color:#536572}
+#printRoot .sb td{font-size:.95em}
+#printRoot .sb tr{break-inside:avoid}
+#printRoot .sb thead{display:table-header-group}
+#printRoot .act{display:flex;gap:.5em;align-items:baseline;padding:.25em .4em;border-radius:3px;margin-bottom:.25em}
+#printRoot .act .tp{font-weight:700;min-width:3.6em}
+#printRoot .act .tx{flex:1}
+#printRoot .act .md{color:#536572;font-size:.88em;white-space:nowrap}
+#printRoot .badge{font-size:.8em;padding:0 .4em}
+#printRoot .abc-Acq{background:#e4edf8}#printRoot .abc-Inv{background:#e9e2f5}#printRoot .abc-Prac{background:#e0f0e7}#printRoot .abc-Disc{background:#fff0d9}#printRoot .abc-Collab{background:#f8e1e7}#printRoot .abc-Prod{background:#dff0f0}
+#printRoot .small{font-size:.86em;color:#445762}
+#printRoot .muted-print{color:#6d7880;font-style:italic}
+#printRoot .credit-p{font-size:.78em;color:#667680;margin-top:.8em;border-top:1px solid #c9d2d8;padding-top:.4em}
+@page{size:A4 landscape;margin:10mm 12mm 13mm}
+@media print{
+  body{background:#fff}
+  .topbar,.shell,.toast,.abc-dialog{display:none!important}
+  #printRoot{display:block!important}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">ABC Learning Design Workshop <small>Tweet and shape · Storyboard · Activity bank</small></div>
+  <div class="top-actions">
+    <span class="autosave" id="autosave" role="status" title="Your design is saved automatically in this browser as you type.">✓ Autosaved in this browser</span>
+    <div class="btn-group" role="group" aria-label="Design file">
+      <button class="btn btn-light" id="newBtn" title="Clear the form and start a new course design">New design</button>
+      <button class="btn btn-light" id="uploadBtn" title="Open a .json design file you saved earlier">Open saved file</button>
+      <button class="btn btn-light" id="downloadBtn" title="Download this design as a .json file you can reopen later">Save to file</button>
+    </div>
+    <button class="btn btn-primary" id="printBtn" title="Open the formatted A4 printout. Choose Save as PDF in the print dialog for a PDF.">Print or save PDF</button>
+    <input type="file" id="fileInput" accept=".json,application/json" class="hidden">
+  </div>
+</header>
+
+<div class="shell">
+<main>
+  <div class="intro"><h1>Design a course with ABC</h1><p>Describe the course, sketch the shape you want, then build a week-by-week storyboard from learning type cards. The graph shows how close the storyboard is to the shape you planned. <button type="button" class="abc-help" data-help="aboutDialog">How the workshop works</button></p></div>
+
+  <section class="panel">
+    <div class="panel-head"><div><h2>1. Tweet: the course in a sentence</h2><p class="hint">Describe the course as briefly as a tweet: what it is for and what students will be able to do. <button type="button" class="abc-help" data-help="tweetDialog">Tips and examples</button></p></div></div>
+    <div class="grid">
+      <div class="field span-2"><label for="programme">Programme</label><input id="programme" placeholder="e.g. Bachelor of Nursing"></div>
+      <div class="field span-2"><label for="course">Course</label><input id="course" placeholder="Course code and name"></div>
+      <div class="field span-2"><label for="status">New course or review</label><select id="status"><option value="new">New course</option><option value="review">Course review</option></select></div>
+      <div class="field span-4"><label for="team">Academics and design team</label><input id="team" placeholder="Names"></div>
+      <div class="field span-2"><label for="date">Workshop date</label><input id="date" type="date"></div>
+      <div class="field span-6"><label for="tweet">Course summary (tweet length)</label><textarea id="tweet" maxlength="400" placeholder="e.g. Hands-on introduction to research methods for nurses: find, judge and use evidence to improve patient care."></textarea><div class="tweet-meta"><span>Aim for one or two sentences that a student would understand.</span><span id="tweetCount">0 / 280</span></div></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><div><h2>2. Shape: the mix of learning types</h2><p class="hint">Set how much of each type you want (red). The storyboard below draws the blue shape for you. <button type="button" class="abc-help" data-help="typesDialog">The six learning types</button></p></div><button class="btn btn-light btn-small" id="clearTarget" type="button">Clear red shape</button></div>
+    <div class="shape-wrap">
+      <div>
+        <p class="flabel" style="margin-bottom:8px">How you envisage the course (red)</p>
+        <div class="sliders" id="sliders"></div>
+        <p class="note" style="margin:8px 0 0">0 is none of this type, 5 is a lot. Only the balance between types matters.</p>
+      </div>
+      <div>
+        <div class="graph-box" id="graphBox"></div>
+        <div class="legend"><span><i style="border-color:var(--red);border-top-style:dashed"></i>Envisaged (red)</span><span><i style="border-color:var(--blue)"></i>Storyboard (blue)</span></div>
+        <div class="compare" id="compare"></div>
+      </div>
+    </div>
+    <div class="blend">
+      <div class="label-row"><p class="flabel">Face to face or online</p><button type="button" class="abc-help" data-help="blendDialog">What does this mean?</button></div>
+      <div class="blend-ends"><span>Face to face</span><span>Online</span></div>
+      <input type="range" id="blendTarget" min="0" max="100" step="5" aria-label="Where you want the course to be, from face to face to online">
+      <div class="blend-track" id="blendTrack" aria-hidden="true"></div>
+      <div class="blend-read"><span id="blendRed"></span><span id="blendBlue"></span></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><div><h2>3. Storyboard</h2><p class="hint">Drag learning type cards onto the weeks or topics, or use the buttons under each column. Then say what students do, whether it is face to face or online, and whether it is assessed. <button type="button" class="abc-help" data-help="assessDialog">Assessment marks</button></p></div><button class="btn btn-light btn-small" id="addWeek" type="button">+ Add week</button></div>
+    <div class="palette" id="palette"></div>
+    <div class="board" id="board"></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><div><h2>4. Activity bank</h2><p class="hint">Ideas for each learning type, with conventional and digital examples. <span class="badge b-V">V</span> means students' learning is visible; <span class="badge b-A">A</span> means it can be assessed (formative or summative).</p></div></div>
+    <div class="bank-controls">
+      <div class="chips" id="bankChips"></div>
+      <input type="search" id="bankSearch" placeholder="Search activities" aria-label="Search activities">
+      <label><input type="checkbox" id="bankV"> Visible</label>
+      <label><input type="checkbox" id="bankA"> Can be assessed</label>
+      <label>Add to <select id="bankWeek" aria-label="Week to add activities to"></select></label>
+    </div>
+    <div id="bank"></div>
+  </section>
+</main>
+
+<aside class="side">
+  <section class="panel">
+    <h3>Design summary</h3>
+    <div class="stat"><span>Weeks or topics</span><strong id="sWeeks">0</strong></div>
+    <div class="stat"><span>Learning type cards</span><strong id="sCards">0</strong></div>
+    <div class="stat"><span>Face to face / online</span><strong id="sMode">0 / 0</strong></div>
+    <div class="stat"><span>Formative / summative</span><strong id="sAssess">0 / 0</strong></div>
+    <div class="stat"><span>Cards with no activity yet</span><strong id="sEmpty">0</strong></div>
+  </section>
+  <section class="panel">
+    <h3>Saving, opening and printing</h3>
+    <p>Everything is in the bar at the top of the page.</p>
+    <dl class="howto">
+      <dt>Autosave</dt><dd>Your design saves in this browser as you type. Come back on the same computer and browser and it will still be here.</dd>
+      <dt>Save to file</dt><dd>Downloads your design as a .json file. Keep it, share it with your team, or use it on another computer.</dd>
+      <dt>Open saved file</dt><dd>Loads a .json file you saved earlier so you can keep editing.</dd>
+      <dt>Print or save PDF</dt><dd>Opens the A4 printout: tweet and shape on the first page, storyboard after. For a PDF, choose "Save as PDF" in the print dialog.</dd>
+    </dl>
+    <p class="note">Nothing is sent to a server.</p>
+  </section>
+  <section class="panel">
+    <h3>ABC learning types</h3>
+    <button class="btn btn-light" type="button" data-help="typesDialog">What are the six types?</button>
+    <button class="btn btn-light" type="button" data-help="aboutDialog">How the workshop works</button>
+    <p class="credit" style="margin-top:10px">Based on the <a href="https://abc-ld.org" target="_blank" rel="noopener">ABC Learning Design</a> method by Clive Young and Nataša Perović, UCL (2015), shared under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>. Learning types from Laurillard, <em>Teaching as a Design Science</em> (2012). This adapted tool is shared under the same licence, for non-commercial use.</p>
+  </section>
+</aside>
+</div>
+
+<div id="printRoot" aria-hidden="true"></div>
+
+<dialog id="aboutDialog" class="abc-dialog" aria-labelledby="aboutTitle"><div class="abc-dialog-body">
+  <div class="abc-dialog-head">
+    <div><h2 id="aboutTitle">How the ABC workshop works</h2>
+    <p>ABC (Arena Blended Connected) Learning Design is a fast, hands-on way for a course team to plan a course together. A full workshop takes about 90 minutes and works best with two or three people around a table or a shared screen.</p></div>
+    <button type="button" class="icon-btn" data-close aria-label="Close">✕</button>
+  </div>
+  <div class="abc-types">
+    <section class="abc-type help-card"><h3>1. Tweet and shape (about 15 min)</h3>
+      <ul><li>Write a tweet-length summary of the course. If the team can't agree on it, that's worth talking through first.</li>
+      <li>Set the red shape: how much of each learning type you imagine the course has.</li>
+      <li>Mark where you want to be between face to face and online.</li></ul></section>
+    <section class="abc-type help-card"><h3>2. Storyboard (about 30 min)</h3>
+      <ul><li>Name the weeks or topics along the top.</li>
+      <li>Place learning type cards in each week, in the order students meet them.</li>
+      <li>Watch the blue shape grow. It is worked out from your cards.</li></ul></section>
+    <section class="abc-type help-card"><h3>3. Activities and assessment (about 30 min)</h3>
+      <ul><li>For each card, write what students actually do. The activity bank has conventional and digital ideas for each type.</li>
+      <li>Mark each card face to face or online.</li>
+      <li>Mark activities that are formatively or summatively assessed, and check they build towards the summative tasks.</li></ul></section>
+    <section class="abc-type help-card"><h3>4. Review and next steps (about 15 min)</h3>
+      <ul><li>Compare the blue shape with the red one. Is the difference what you intended?</li>
+      <li>Check the face to face and online balance against where you wanted to be.</li>
+      <li>Use the notes under each week for actions, then print the storyboard for the team.</li></ul></section>
+    <section class="abc-type help-card span-all"><h3>Credits and licence</h3>
+      <p>The ABC Learning Design method, learning type cards, tweet and shape worksheet and additional activities list are by Clive Young and Nataša Perović, UCL Digital Education (2015), available at <a href="https://abc-ld.org" target="_blank" rel="noopener">abc-ld.org</a> under CC BY-NC-SA 4.0. The six learning types are from Diana Laurillard, <em>Teaching as a Design Science</em> (2012). The storyboard worksheet was adapted by UCL from Viewpoints Curriculum Design, Ulster University. This tool adapts those materials for non-commercial use and is shared under the same licence. It is not made or endorsed by UCL.</p></section>
+  </div>
+</div></dialog>
+
+<dialog id="typesDialog" class="abc-dialog" aria-labelledby="typesTitle"><div class="abc-dialog-body">
+  <div class="abc-dialog-head">
+    <div><h2 id="typesTitle">The six learning types</h2>
+    <p>From Laurillard's <em>Teaching as a Design Science</em> (2012), as used on the ABC Learning Design cards (Young and Perović, UCL, 2015). Each card lists conventional and digital ways to do it. A single activity often mixes types: choose the one that best describes what students mainly do.</p></div>
+    <button type="button" class="icon-btn" data-close aria-label="Close">✕</button>
+  </div>
+  <div class="abc-types" id="typesBody"></div>
+</div></dialog>
+
+<dialog id="tweetDialog" class="abc-dialog" aria-labelledby="tweetTitle"><div class="abc-dialog-body">
+  <div class="abc-dialog-head">
+    <div><h2 id="tweetTitle">Writing the course tweet</h2>
+    <p>A short summary keeps the team focused on what matters, and often becomes the opening line of the course description.</p></div>
+    <button type="button" class="icon-btn" data-close aria-label="Close">✕</button>
+  </div>
+  <div class="abc-types">
+    <section class="abc-type help-card"><h3>What to include</h3>
+      <ul><li>Who the course is for.</li><li>What students will be able to do by the end.</li><li>What makes it distinctive: the approach, a project, a setting.</li></ul></section>
+    <section class="abc-type help-card"><h3>Keep it short</h3>
+      <ul><li>Aim for 280 characters or fewer.</li><li>Write for students, not for a committee.</li><li>Leave out the content list. That goes in the storyboard.</li></ul></section>
+    <section class="abc-type help-card span-all"><h3>Examples</h3>
+      <ul><li>"Learn to read, judge and use research evidence in nursing practice, through real clinical questions and a team evidence review."</li>
+      <li>"Build and test a working app in a small team, using user research and weekly feedback to shape each release."</li>
+      <li>"Explore how cities shape health, through fieldwork in your own neighbourhood and a policy brief for local government."</li></ul></section>
+  </div>
+</div></dialog>
+
+<dialog id="blendDialog" class="abc-dialog" aria-labelledby="blendTitle"><div class="abc-dialog-body">
+  <div class="abc-dialog-head">
+    <div><h2 id="blendTitle">Face to face or online</h2>
+    <p>The scale shows how the course is delivered, from fully face to face on the left to fully online on the right. Most courses are somewhere in between.</p></div>
+    <button type="button" class="icon-btn" data-close aria-label="Close">✕</button>
+  </div>
+  <div class="abc-types">
+    <section class="abc-type help-card"><h3>Red: where you want to be</h3><p>Set it with the slider at the start of the workshop. It reflects your plans, your students and any rules for the programme.</p></section>
+    <section class="abc-type help-card"><h3>Blue: where the storyboard is</h3><p>Worked out from the cards: the share of cards you have marked online. It appears once there are cards on the storyboard.</p></section>
+    <section class="abc-type help-card span-all"><h3>Things to check</h3>
+      <ul><li>Online activities still need a clear purpose and feedback, not just files to read.</li>
+      <li>Face to face time is precious. Use it for Discussion, Practice and Collaboration rather than only Acquisition.</li>
+      <li>If students study at a distance, check that every week has something they can do online.</li></ul></section>
+  </div>
+</div></dialog>
+
+<dialog id="assessDialog" class="abc-dialog" aria-labelledby="assessTitle"><div class="abc-dialog-body">
+  <div class="abc-dialog-head">
+    <div><h2 id="assessTitle">Visible learning and assessment</h2>
+    <p>In an ABC workshop, the team marks which activities are assessed once the storyboard is in place.</p></div>
+    <button type="button" class="icon-btn" data-close aria-label="Close">✕</button>
+  </div>
+  <div class="abc-types">
+    <section class="abc-type help-card"><h3><span class="badge b-F">Formative</span></h3><p>Assessment for learning: low or no stakes, with feedback students can use to improve before a summative task. Quizzes, draft submissions and peer review are common examples.</p></section>
+    <section class="abc-type help-card"><h3><span class="badge b-S">Summative</span></h3><p>Assessment of learning: graded tasks that count towards the final result, such as an essay, exam, portfolio or presentation.</p></section>
+    <section class="abc-type help-card"><h3><span class="badge b-V">V</span> Visible learning</h3><p>In the activity bank, V marks activities where students' learning shows: the teacher and peers can see progress and respond to it.</p></section>
+    <section class="abc-type help-card"><h3><span class="badge b-A">A</span> Can be assessed</h3><p>A marks activities that produce something that can be assessed, either formatively or summatively.</p></section>
+    <section class="abc-type help-card span-all"><h3>Things to check</h3>
+      <ul><li>Does each summative task have at least one formative task before it?</li>
+      <li>Are the summative tasks spread through the course, or bunched at the end?</li>
+      <li>Do the assessed activities match the learning outcomes?</li></ul></section>
+  </div>
+</div></dialog>
+
+<dialog id="pickDialog" class="abc-dialog" aria-labelledby="pickTitle"><div class="abc-dialog-body">
+  <div class="abc-dialog-head">
+    <div><h2 id="pickTitle">Activity ideas</h2>
+    <p id="pickIntro">Choose an activity for this card. You can edit the wording afterwards.</p></div>
+    <button type="button" class="icon-btn" data-close aria-label="Close">✕</button>
+  </div>
+  <div id="pickBody"></div>
+</div></dialog>
+
+<div id="toast" class="toast hidden" role="status"></div>
+<script>
+// ABC activity bank. Adapted from the ABC Learning Design learning type cards and additional activities list
+// by Clive Young and Nataša Perović, UCL (2015), CC BY-NC-SA 4.0, https://abc-ld.org. Learning types: Laurillard (2012).
+// conv = conventional methods, digital = digital technology. In "more": v = visible learning, a = can be assessed
+// (formative or summative), m = usual mode ("f" face to face, "o" online).
+const ABC_BANK={
+  Acq:{def:"Learning through acquisition is what learners are doing when they are listening to a lecture or podcast, reading from books or websites, and watching demos or videos.",
+    conv:["Listening to teacher presentations face-to-face, lectures","Reading books, papers","Watching demonstrations, master classes"],
+    digital:["Reading multimedia, websites, digital documents and resources","Listening to podcasts, webcasts","Watching animations, videos"],
+    more:[{t:"Guided readings",h:"library resources",m:"o"},{t:"Open educational resources (OER)",h:"external",m:"o"},{t:"Podcast",h:"visible if students make it",v:1,m:"o"},{t:"Webinars",h:"virtual classroom",v:1,m:"o"},{t:"Q&A forum where teachers answer student questions",h:"forum",v:1,m:"o"},{t:"Video lectures",h:"webcast",m:"o"},{t:"Online videos",h:"e.g. YouTube",m:"o"},{t:"Field or lab observations",h:"media, blog or wiki",v:1,m:"f"},{t:"Formative MCQs with automatic feedback",h:"quiz",v:1,m:"o"},{t:"Portfolios",h:"e-portfolio",v:1,m:"o"}]},
+  Inv:{def:"Learning through investigation guides the learner to explore, compare and critique the texts, documents and resources that reflect the concepts and ideas being taught.",
+    conv:["Using text-based study guides","Analysing the ideas and information in a range of materials and resources","Using conventional methods to collect and analyse data","Comparing texts","Searching and evaluating information and ideas"],
+    digital:["Using online advice and guidance","Analysing the ideas and information in a range of digital resources","Using digital tools to collect and analyse data","Comparing digital texts","Using digital tools for searching and evaluating information and ideas"],
+    more:[{t:"Web search",h:"forum, wiki",v:1,m:"o"},{t:"Open educational resources (OER)",h:"external",m:"o"},{t:"Literature reviews and critiques",h:"forum, blog, wiki",v:1,m:"o"},{t:"Field or lab observations",h:"media, blog or wiki",v:1,m:"f"},{t:"Action research",v:1,m:"f"},{t:"Authentic research or data analysis, written up as a paper",v:1,m:"o"},{t:"Lead a group project",v:1,m:"f"}]},
+  Prac:{def:"Learning through practice enables the learner to adapt their actions to the task goal, and use the feedback to improve their next action. Feedback may come from self-reflection, from peers, from the teacher, or from the activity itself, if it shows them how to improve the result of their action in relation to the goal.",
+    conv:["Using models","Practising exercises","Doing practice-based projects","Labs","Field trips","Face-to-face role-play activities"],
+    digital:["Using models","Simulations","Microworlds","Virtual labs and field trips","Online role-play activities"],
+    more:[{t:"Formative MCQs with automatic feedback",h:"quiz",v:1,a:1,m:"o"},{t:"Online role play",h:"forum, virtual classroom",m:"o"},{t:"Reflective tasks, group or individual",h:"forum",v:1,a:1,m:"o"},{t:"Case studies",h:"forum, lesson",v:1,a:1,m:"o"},{t:"Rapid-fire exam questions",h:"forum",v:1,a:1,m:"o"},{t:"Advanced role play: you are the consultant",v:1,m:"f"}]},
+  Disc:{def:"Learning through discussion requires the learner to articulate their ideas and questions, and to challenge and respond to the ideas and questions from the teacher, and/or from their peers.",
+    conv:["Tutorials","Seminars","Discussion groups","Class discussions"],
+    digital:["Online tutorials","Online seminars","Email discussions","Online discussion groups","Discussion forums","Web conferencing, live or asynchronous"],
+    more:[{t:"Interview an expert",h:"forum, chat",v:1,m:"o"},{t:"Webinars",h:"virtual classroom",v:1,m:"o"},{t:"Model answers or examples of previous work",h:"forum",m:"o"},{t:"Analyse chat text",h:"in course or uploaded",v:1,m:"o"},{t:"Job or professional reflections",h:"blog",v:1,a:1,m:"o"},{t:"Group discussions on the topic, problem or reading",h:"chat, blog, wiki",v:1,a:1,m:"o"},{t:"Take part in social networking",h:"external",v:1,m:"o"},{t:"Reflective tasks, group or individual",h:"forum",v:1,a:1,m:"o"},{t:"Special interest groups share on a topic",h:"forum",v:1,m:"o"},{t:"Lead a group project",v:1,a:1,m:"f"}]},
+  Collab:{def:"Learning through collaboration embraces mainly discussion, practice, and production. Building on investigations and acquisition it is about taking part in the process of knowledge building itself.",
+    conv:["Small group project","Discussing others' outputs","Building a joint output"],
+    digital:["Small group projects using online forums, wikis, chat rooms, etc.","Discussing others' outputs online","Building a joint digital output"],
+    more:[{t:"Collaborative wiki: what do we know about …?",h:"wiki",v:1,a:1,m:"o"},{t:"Develop a shared resource library",h:"database, glossary, wiki",v:1,m:"o"},{t:"Take part in social networking",h:"external",v:1,m:"o"},{t:"Special interest groups share on a topic",h:"forum",v:1,m:"o"},{t:"Mentor other learners",v:1,m:"f"}]},
+  Prod:{def:"Learning through production is the way the teacher motivates the learner to consolidate what they have learned by articulating their current conceptual understanding and how they used it in practice.",
+    conv:["Statements","Essays","Reports","Accounts","Designs","Performances","Artefacts","Animations","Models","Videos"],
+    digital:["Producing and storing digital documents","Representations of designs","Performances, artefacts","Animations","Models","Resources","Slideshows","Photos","Videos","Blogs","E-portfolios"],
+    more:[{t:"Interview an expert",h:"video, forum, chat",v:1,a:1,m:"o"},{t:"Literature reviews and critiques",h:"forum, blog, wiki",v:1,a:1,m:"o"},{t:"Formative MCQs with automatic feedback",h:"quiz",v:1,a:1,m:"o"},{t:"Develop a shared resource library",h:"database, glossary, wiki",v:1,a:1,m:"o"},{t:"Show or demonstrate learning",h:"displays, posters, presentations",v:1,a:1,m:"f"},{t:"Portfolios",h:"e-portfolio",v:1,a:1,m:"o"},{t:"Case studies",h:"forum, lesson",v:1,a:1,m:"o"},{t:"Summarisation tasks",h:"upload texts, individual or group",v:1,a:1,m:"o"},{t:"Rapid-fire exam questions",h:"forum",v:1,a:1,m:"o"},{t:"Concept mapping",v:1,m:"o"},{t:"Create a video of a performance",h:"media",v:1,a:1,m:"o"},{t:"Audio commentary on a performance",h:"media",v:1,a:1,m:"o"},{t:"Online or virtual classroom viva",v:1,a:1,m:"o"},{t:"Make and give a presentation",v:1,a:1,m:"f"},{t:"Video blog",v:1,a:1,m:"o"},{t:"Write a report",v:1,a:1,m:"o"},{t:"Make an analysis",v:1,a:1,m:"o"},{t:"Advanced role play: you are the consultant",v:1,m:"f"},{t:"Action plan for the workplace",v:1,a:1,m:"o"},{t:"Action plan for further study",v:1,a:1,m:"o"},{t:"Authentic research or data analysis, written up as a paper",v:1,a:1,m:"o"},{t:"Prepare a professional briefing",v:1,a:1,m:"o"},{t:"Create or make a case study",v:1,a:1,m:"o"},{t:"Create a podcast",h:"media",v:1,a:1,m:"o"},{t:"Work assignment",h:"blog or report",v:1,a:1,m:"o"},{t:"Interview professional colleagues",v:1,a:1,m:"f"},{t:"Lead a group project",v:1,a:1,m:"f"}]}
+};
+const ABC=["Acq","Inv","Prac","Disc","Collab","Prod"];
+const ABC_NAMES={Acq:"Acquisition",Inv:"Investigation",Prac:"Practice",Disc:"Discussion",Collab:"Collaboration",Prod:"Production"};
+const GRAPH_ORDER=["Acq","Collab","Disc","Inv","Prac","Prod"];
+const STORAGE_KEY="abcWorkshop.design.v1";
+const zeroTarget=()=>Object.fromEntries(ABC.map(k=>[k,0]));
+const blankWeeks=()=>[1,2,3,4,5,6].map(n=>({label:"Week "+n,notes:"",cards:[]}));
+const blank=()=>({programme:"",course:"",status:"new",team:"",date:"",tweet:"",target:zeroTarget(),blendTarget:null,weeks:blankWeeks()});
+// Turn anything loaded from a file or the browser into a well-formed design, so bad data can't break the page.
+function normalise(data){
+  const str=v=>v==null?"":typeof v==="object"?"":String(v);
+  const obj=v=>v&&typeof v==="object"&&!Array.isArray(v)?v:{};
+  const num=(v,lo,hi)=>{const n=Number(v);return Number.isFinite(n)?Math.min(hi,Math.max(lo,Math.round(n))):null};
+  const d=obj(data),p={};
+  ["programme","course","team","date","tweet"].forEach(k=>p[k]=str(d[k]));
+  p.status=d.status==="review"?"review":"new";
+  const t=obj(d.target);p.target=Object.fromEntries(ABC.map(k=>[k,num(t[k],0,5)||0]));
+  p.blendTarget=d.blendTarget==null||d.blendTarget===""?null:num(d.blendTarget,0,100);
+  p.weeks=(Array.isArray(d.weeks)?d.weeks:[]).map((w,i)=>{const o=obj(w);return{label:str(o.label)||("Week "+(i+1)),notes:str(o.notes),
+    cards:(Array.isArray(o.cards)?o.cards:[]).map(c=>obj(c)).filter(c=>ABC.includes(c.type)).map(c=>({type:c.type,activity:str(c.activity),mode:c.mode==="online"?"online":"f2f",assess:["F","S"].includes(c.assess)?c.assess:""}))}});
+  if(!p.weeks.length)p.weeks=blankWeeks();
+  return p;
+}
+function loadSaved(){
+  try{const data=JSON.parse(localStorage.getItem(STORAGE_KEY));if(data&&Array.isArray(data.weeks))return normalise(data)}catch(err){}
+  return blank();
+}
+let design=loadSaved();
+const $=id=>document.getElementById(id);
+const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let toastTimer;
+function toast(message){$("toast").textContent=message;$("toast").classList.remove("hidden");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.add("hidden"),3200)}
+function saveLocal(){
+  const el=$("autosave");
+  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(design));el.textContent="✓ Autosaved in this browser · "+new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});el.classList.remove("warn")}
+  catch(err){el.textContent="⚠ Autosave is off in this browser. Use Save to file.";el.classList.add("warn")}
+}
+const FIELDS=["programme","course","status","team","date","tweet"];
+function setFields(){FIELDS.forEach(k=>$(k).value=design[k]||"");if(!$("status").value)$("status").value="new";renderAll()}
+FIELDS.forEach(k=>{const h=()=>{design[k]=$(k).value;if(k==="tweet")updateTweet();changed(false)};$(k).addEventListener("input",h);$(k).addEventListener("change",h)});
+function updateTweet(){const n=[...design.tweet].length,el=$("tweetCount");el.textContent=n+" / 280";el.className=n>280?"over":""}
+
+// ----- Stats -----
+const allCards=d=>d.weeks.flatMap(w=>w.cards);
+function storyShare(d){
+  const cards=allCards(d),n=cards.length,share={};
+  ABC.forEach(k=>share[k]=n?cards.filter(c=>c.type===k).length/n*100:0);
+  return{n,share,counts:Object.fromEntries(ABC.map(k=>[k,cards.filter(c=>c.type===k).length])),online:n?cards.filter(c=>c.mode==="online").length/n*100:null};
+}
+function targetShare(d){
+  const sum=ABC.reduce((s,k)=>s+d.target[k],0),share={};
+  ABC.forEach(k=>share[k]=sum?d.target[k]/sum*100:0);
+  return{set:sum>0,share};
+}
+
+// ----- Radar graph: red envisaged shape, blue storyboard shape -----
+function radarSVG(series,opt={}){
+  const W=opt.W||460,H=opt.H||400,R=opt.R||135,cx=W/2,cy=H/2+6;
+  const peak=Math.max(0,...series.flatMap(s=>GRAPH_ORDER.map(k=>s.share[k])));
+  const max=Math.max(20,Math.ceil(peak/10)*10),step=max<=50?10:20;
+  const ang=i=>-Math.PI/2+i*2*Math.PI/GRAPH_ORDER.length;
+  const pt=(i,v)=>[cx+Math.cos(ang(i))*R*v/max,cy+Math.sin(ang(i))*R*v/max];
+  const f=n=>n.toFixed(1);
+  let svg="";
+  for(let v=step;v<=max;v+=step)svg+=`<polygon fill="none" stroke="#d8e0e6" points="${GRAPH_ORDER.map((_,i)=>pt(i,v).map(f).join(",")).join(" ")}"/>`;
+  GRAPH_ORDER.forEach((_,i)=>{const[x,y]=pt(i,max);svg+=`<line stroke="#d8e0e6" x1="${cx}" y1="${cy}" x2="${f(x)}" y2="${f(y)}"/>`});
+  for(let v=step;v<=max;v+=step)svg+=`<text font-size="10" fill="#637381" x="${cx+4}" y="${f(cy-R*v/max-3)}">${v}%</text>`;
+  series.forEach(s=>{svg+=`<polygon fill="${s.fill}" stroke="${s.color}" stroke-width="2.2" stroke-linejoin="round" ${s.dash?'stroke-dasharray="6 4"':""} points="${GRAPH_ORDER.map((k,i)=>pt(i,s.share[k]).map(f).join(",")).join(" ")}"/>`});
+  GRAPH_ORDER.forEach((k,i)=>{
+    const[x,y]=pt(i,max*1.13),c=Math.cos(ang(i));
+    svg+=`<text font-size="12.5" font-weight="650" fill="#172b3a" x="${f(x)}" y="${f(y+4)}" text-anchor="${Math.abs(c)<.2?"middle":c>0?"start":"end"}">${ABC_NAMES[k]}</text>`;
+  });
+  series.forEach(s=>GRAPH_ORDER.forEach((k,i)=>{const[x,y]=pt(i,s.share[k]);svg+=`<circle fill="${s.color}" stroke="#fff" stroke-width="2" cx="${f(x)}" cy="${f(y)}" r="4"/>`;if(opt.interactive)svg+=`<circle fill="transparent" data-k="${k}" data-s="${s.name}" cx="${f(x)}" cy="${f(y)}" r="12"/>`}));
+  return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(opt.label||"Learning types graph")}">${svg}</svg>`;
+}
+const RED={name:"Envisaged",color:"#c23b3b",fill:"rgba(194,59,59,.10)",dash:true},BLUE={name:"Storyboard",color:"#174d6b",fill:"rgba(23,77,107,.20)"};
+function graphSeries(d){const t=targetShare(d),s=storyShare(d),out=[];if(t.set)out.push({...RED,share:t.share});if(s.n)out.push({...BLUE,share:s.share});return out}
+function renderShape(){
+  const t=targetShare(design),s=storyShare(design),series=graphSeries(design);
+  const box=$("graphBox");
+  const label="Learning types graph. "+series.map(x=>x.name+": "+GRAPH_ORDER.map(k=>ABC_NAMES[k]+" "+Math.round(x.share[k])+"%").join(", ")).join(". ");
+  box.innerHTML=radarSVG(series,{interactive:true,label})+`<div class="graph-tip hidden" id="graphTip"></div>`;
+  ABC.forEach(k=>{const o=$("out-"+k);if(o)o.textContent=design.target[k]+(t.set?` · ${Math.round(t.share[k])}%`:"")});
+  // Compare the two shapes
+  const cmp=$("compare");
+  if(!t.set&&!s.n)cmp.innerHTML="Set the red shape with the sliders, then add cards to the storyboard to see the blue shape.";
+  else if(!t.set)cmp.innerHTML="The blue shape comes from your storyboard. Set the red shape with the sliders to compare it with what you planned.";
+  else if(!s.n)cmp.innerHTML="Add cards to the storyboard to draw the blue shape.";
+  else{
+    const diffs=ABC.map(k=>({k,d:s.share[k]-t.share[k]})).filter(x=>Math.abs(x.d)>=10).sort((a,b)=>Math.abs(b.d)-Math.abs(a.d));
+    cmp.innerHTML=diffs.length?`<strong>Where the storyboard differs from the plan</strong><ul>${diffs.map(x=>`<li>${ABC_NAMES[x.k]}: ${x.d>0?"more":"less"} than planned (${Math.round(s.share[x.k])}% against ${Math.round(t.share[x.k])}%)</li>`).join("")}</ul>`:"<strong>✓ Close to the plan.</strong> No learning type is more than 10 points away from the red shape.";
+  }
+  // Blend
+  const bt=design.blendTarget,on=s.online;
+  $("blendTarget").value=bt==null?50:bt;$("blendTarget").style.opacity=bt==null?.45:1;
+  $("blendTrack").innerHTML=(bt!=null?`<span class="blend-mark red" style="left:${bt}%" title="Envisaged"></span>`:"")+(on!=null?`<span class="blend-mark blue" style="left:${on}%" title="Storyboard"></span>`:"");
+  $("blendRed").innerHTML=bt==null?"Red: move the slider to set where you want to be":`<span style="color:var(--red)">●</span> Envisaged: <strong>${blendWords(bt)}</strong>`;
+  $("blendBlue").innerHTML=on==null?"Blue: appears when the storyboard has cards":`<span style="color:var(--blue)">●</span> Storyboard: <strong>${blendWords(on)}</strong>`;
+}
+function blendWords(v){v=Math.round(v);return v===0?"all face to face":v===100?"all online":`${100-v}% face to face, ${v}% online`}
+$("graphBox").addEventListener("pointerover",e=>{
+  const k=e.target.dataset&&e.target.dataset.k;if(!k)return;
+  const svg=$("graphBox").querySelector("svg"),r=svg.getBoundingClientRect(),g=$("graphBox").getBoundingClientRect(),sc=r.width/460;
+  const s=e.target.dataset.s,st=storyShare(design),t=targetShare(design);
+  const tip=$("graphTip");
+  tip.innerHTML=`<strong>${ABC_NAMES[k]}</strong><br>${s}: ${Math.round(s==="Storyboard"?st.share[k]:t.share[k])}%${s==="Storyboard"?` · ${st.counts[k]} card${st.counts[k]===1?"":"s"}`:""}`;
+  tip.style.left=(r.left-g.left+Number(e.target.getAttribute("cx"))*sc)+"px";tip.style.top=(r.top-g.top+Number(e.target.getAttribute("cy"))*sc)+"px";tip.classList.remove("hidden");
+});
+$("graphBox").addEventListener("pointerout",e=>{if(e.target.dataset&&e.target.dataset.k)$("graphTip").classList.add("hidden")});
+function renderSliders(){
+  $("sliders").innerHTML=ABC.map(k=>`<div class="slider-row ${k}"><label for="sl-${k}">${ABC_NAMES[k]}</label><input type="range" id="sl-${k}" data-k="${k}" min="0" max="5" step="1" value="${design.target[k]}"><output id="out-${k}">${design.target[k]}</output></div>`).join("");
+}
+$("sliders").addEventListener("input",e=>{const k=e.target.dataset.k;if(!k)return;design.target[k]=Number(e.target.value);changed(false);renderShape()});
+$("clearTarget").onclick=()=>{design.target=zeroTarget();design.blendTarget=null;renderSliders();renderShape();changed(false)};
+$("blendTarget").addEventListener("input",e=>{design.blendTarget=Number(e.target.value);renderShape();changed(false)});
+
+// ----- Storyboard -----
+function renderPalette(){
+  $("palette").innerHTML=ABC.map(k=>`<div class="pcard ${k} bd-${k}" draggable="true" data-new="${k}" title="Drag onto a week">${ABC_NAMES[k]}</div>`).join("")+`<span class="note">Drag a card onto a week</span>`;
+}
+function cardHTML(c,wi,ci){
+  return `<div class="card ${c.type} bd-${c.type}" data-w="${wi}" data-c="${ci}">
+    <div class="card-top" draggable="true" title="Drag to move"><strong>${ABC_NAMES[c.type]}</strong><span class="card-btns">
+      <button type="button" data-act="left" title="Move to previous week" aria-label="Move to previous week">◀</button><button type="button" data-act="up" title="Move up" aria-label="Move up">▲</button><button type="button" data-act="down" title="Move down" aria-label="Move down">▼</button><button type="button" data-act="right" title="Move to next week" aria-label="Move to next week">▶</button><button type="button" data-act="remove" title="Remove card" aria-label="Remove card">✕</button></span></div>
+    <textarea data-f="activity" aria-label="${ABC_NAMES[c.type]} activity, ${esc(design.weeks[wi].label)}" placeholder="What do students do?">${esc(c.activity)}</textarea>
+    <div class="card-row"><span class="seg" role="group" aria-label="Mode"><button type="button" data-mode="f2f" class="${c.mode==="f2f"?"on":""}" aria-pressed="${c.mode==="f2f"}">Face to face</button><button type="button" data-mode="online" class="${c.mode==="online"?"on":""}" aria-pressed="${c.mode==="online"}">Online</button></span></div>
+    <div class="card-row"><select data-f="assess" aria-label="Assessment"><option value="" ${!c.assess?"selected":""}>Not assessed</option><option value="F" ${c.assess==="F"?"selected":""}>Formative</option><option value="S" ${c.assess==="S"?"selected":""}>Summative</option></select><button type="button" class="abc-help" data-act="ideas">Ideas</button></div>
+  </div>`;
+}
+function renderBoard(){
+  $("board").innerHTML=design.weeks.map((w,wi)=>`<div class="week" data-w="${wi}">
+    <div class="week-head"><input data-wf="label" value="${esc(w.label)}" placeholder="Week or topic" aria-label="Week ${wi+1} name"><button type="button" class="icon-btn" data-wact="wleft" title="Move week left" aria-label="Move week left">◀</button><button type="button" class="icon-btn" data-wact="wright" title="Move week right" aria-label="Move week right">▶</button><button type="button" class="icon-btn" data-wact="wremove" title="Remove week" aria-label="Remove week">✕</button></div>
+    <div class="drop" data-w="${wi}">${w.cards.length?w.cards.map((c,ci)=>cardHTML(c,wi,ci)).join(""):`<div class="drop-empty">Drop cards here</div>`}</div>
+    <div class="add-cards" aria-label="Add a card to ${esc(w.label)}">${ABC.map(k=>`<button type="button" class="${k} bd-${k}" data-add="${k}" title="Add ${ABC_NAMES[k]} card">+ ${k}</button>`).join("")}</div>
+    <textarea class="wnotes" data-wf="notes" placeholder="Notes and actions" aria-label="Notes for ${esc(w.label)}">${esc(w.notes)}</textarea>
+  </div>`).join("")+`<button type="button" class="add-week" id="addWeekCol">+ Add week</button>`;
+  $("addWeekCol").onclick=addWeek;
+}
+function addWeek(){design.weeks.push({label:"Week "+(design.weeks.length+1),notes:"",cards:[]});changed();const b=$("board");b.scrollLeft=b.scrollWidth}
+$("addWeek").onclick=addWeek;
+const board=$("board");
+board.addEventListener("input",e=>{
+  const t=e.target,wk=t.closest(".week");if(!wk)return;const wi=Number(wk.dataset.w);
+  if(t.dataset.wf){design.weeks[wi][t.dataset.wf]=t.value;if(t.dataset.wf==="label")renderBankWeeks();changed(false);return}
+  const card=t.closest(".card");if(card&&t.dataset.f){design.weeks[wi].cards[Number(card.dataset.c)][t.dataset.f]=t.value;changed(false);renderSummary()}
+});
+board.addEventListener("change",e=>{const t=e.target,card=t.closest(".card");if(card&&t.dataset.f==="assess"){design.weeks[Number(card.dataset.w)].cards[Number(card.dataset.c)].assess=t.value;changed(false);renderSummary()}});
+board.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  const wk=b.closest(".week");if(!wk)return;const wi=Number(wk.dataset.w),W=design.weeks;
+  if(b.dataset.add){W[wi].cards.push({type:b.dataset.add,activity:"",mode:"f2f",assess:""});changed();focusCard(wi,W[wi].cards.length-1);return}
+  if(b.dataset.wact){
+    const a=b.dataset.wact;
+    if(a==="wremove"){if(W[wi].cards.length&&!confirm(`Remove ${W[wi].label||"this week"} and its ${W[wi].cards.length} card${W[wi].cards.length===1?"":"s"}?`))return;W.splice(wi,1)}
+    if(a==="wleft"&&wi>0)[W[wi-1],W[wi]]=[W[wi],W[wi-1]];
+    if(a==="wright"&&wi<W.length-1)[W[wi+1],W[wi]]=[W[wi],W[wi+1]];
+    changed();return;
+  }
+  const card=b.closest(".card");if(!card)return;const ci=Number(card.dataset.c),c=W[wi].cards[ci];
+  if(b.dataset.mode){c.mode=b.dataset.mode;changed();return}
+  const a=b.dataset.act;
+  if(a==="remove")W[wi].cards.splice(ci,1);
+  else if(a==="up"&&ci>0)[W[wi].cards[ci-1],W[wi].cards[ci]]=[c,W[wi].cards[ci-1]];
+  else if(a==="down"&&ci<W[wi].cards.length-1)[W[wi].cards[ci+1],W[wi].cards[ci]]=[c,W[wi].cards[ci+1]];
+  else if(a==="left"&&wi>0){W[wi].cards.splice(ci,1);W[wi-1].cards.push(c)}
+  else if(a==="right"&&wi<W.length-1){W[wi].cards.splice(ci,1);W[wi+1].cards.push(c)}
+  else if(a==="ideas"){openPick(wi,ci);return}
+  else return;
+  changed();
+});
+function focusCard(wi,ci){const el=board.querySelector(`.card[data-w="${wi}"][data-c="${ci}"] textarea`);if(el){el.focus({preventScroll:true});el.closest(".card").scrollIntoView({block:"nearest",inline:"nearest"})}}
+// Drag and drop: new cards from the palette, or existing cards between and within weeks.
+let drag=null;
+document.addEventListener("dragstart",e=>{
+  const p=e.target.closest&&e.target.closest("[data-new]");
+  if(p){drag={type:p.dataset.new};e.dataTransfer.setData("text/plain",ABC_NAMES[drag.type]);e.dataTransfer.effectAllowed="copy";return}
+  const top=e.target.closest&&e.target.closest(".card-top");
+  if(top){const card=top.closest(".card");drag={w:Number(card.dataset.w),c:Number(card.dataset.c)};e.dataTransfer.setData("text/plain","card");e.dataTransfer.effectAllowed="move";try{e.dataTransfer.setDragImage(card,20,14)}catch(err){}card.classList.add("dragging")}
+});
+document.addEventListener("dragend",()=>{drag=null;board.querySelectorAll(".over,.dragging").forEach(el=>el.classList.remove("over","dragging"))});
+function dropZone(e){return e.target.closest&&(e.target.closest(".drop")||(e.target.closest(".week")&&e.target.closest(".week").querySelector(".drop")))}
+board.addEventListener("dragover",e=>{if(!drag)return;const z=dropZone(e);if(!z)return;e.preventDefault();board.querySelectorAll(".drop.over").forEach(el=>el!==z&&el.classList.remove("over"));z.classList.add("over")});
+board.addEventListener("dragleave",e=>{const z=dropZone(e);if(z&&!z.contains(e.relatedTarget))z.classList.remove("over")});
+board.addEventListener("drop",e=>{
+  if(!drag)return;const z=dropZone(e);if(!z)return;e.preventDefault();
+  const wi=Number(z.dataset.w),cards=[...z.querySelectorAll(".card")];
+  let idx=cards.findIndex(el=>{const r=el.getBoundingClientRect();return e.clientY<r.top+r.height/2});if(idx<0)idx=cards.length;
+  const W=design.weeks;
+  if(drag.type){W[wi].cards.splice(idx,0,{type:drag.type,activity:"",mode:"f2f",assess:""});drag=null;changed();focusCard(wi,idx);return}
+  const c=W[drag.w].cards[drag.c];if(!c)return;
+  W[drag.w].cards.splice(drag.c,1);
+  if(drag.w===wi&&drag.c<idx)idx--;
+  W[wi].cards.splice(idx,0,c);drag=null;changed();
+});
+
+// ----- Activity bank -----
+let bankType="all";
+const bankItems=k=>[...ABC_BANK[k].conv.map(t=>({t,src:"conv",m:"f"})),...ABC_BANK[k].digital.map(t=>({t,src:"digital",m:"o"})),...ABC_BANK[k].more.map(x=>({...x,src:"more"}))];
+function itemText(x){return x.t+(x.h&&x.src==="more"&&!/^visible if/.test(x.h)?` (${x.h})`:"")}
+function itemLi(k,x,i,btn){
+  const flags=x.src==="more"?(x.v?`<span class="badge b-V" title="Visible learning">V</span> `:"")+(x.a?`<span class="badge b-A" title="Can be assessed">A</span>`:""):"";
+  return `<li><span class="t">${esc(x.t)}${x.h?` <small>· ${esc(x.h)}</small>`:""}</span>${flags}<button type="button" class="add" data-k="${k}" data-i="${i}">${btn}</button></li>`;
+}
+// Bank HTML for the given types. filter() decides which items show; btn is the label on each item's button.
+function bankHTML(types,filter,btn,intro=true){
+  let html="";
+  types.forEach(k=>{
+    const items=bankItems(k).map((x,i)=>({x,i})).filter(o=>filter(o.x));
+    if(!items.length)return;
+    const part=src=>items.filter(o=>o.x.src===src).map(o=>itemLi(k,o.x,o.i,btn)).join("");
+    const conv=part("conv"),dig=part("digital"),more=part("more");
+    html+=`<div class="bank-type ${k}"><h3>${ABC_NAMES[k]}</h3>${intro?`<p>${esc(ABC_BANK[k].def)}</p>`:""}
+      ${conv||dig?`<div class="bank-cols"><div>${conv?`<p class="abc-label">Conventional</p><ul class="bank-list">${conv}</ul>`:""}</div><div>${dig?`<p class="abc-label">Digital</p><ul class="bank-list">${dig}</ul>`:""}</div></div>`:""}
+      ${more?`<div class="bank-more"><p class="abc-label">More activity ideas</p><ul class="bank-list">${more}</ul></div>`:""}</div>`;
+  });
+  return html||`<div class="bank-empty">No activities match. Try clearing the search or filters.</div>`;
+}
+function renderBankChips(){$("bankChips").innerHTML=[["all","All types"],...ABC.map(k=>[k,ABC_NAMES[k]])].map(([k,n])=>`<button type="button" class="chip ${bankType===k?"on":""}" data-t="${k}" aria-pressed="${bankType===k}">${n}</button>`).join("")}
+function renderBankWeeks(){const s=$("bankWeek"),cur=s.value;s.innerHTML=design.weeks.map((w,i)=>`<option value="${i}">${esc(w.label||"Week "+(i+1))}</option>`).join("");s.value=cur&&Number(cur)<design.weeks.length?cur:"0"}
+function renderBank(){
+  const q=$("bankSearch").value.trim().toLowerCase(),v=$("bankV").checked,a=$("bankA").checked;
+  const filter=x=>(!q||(x.t+" "+(x.h||"")).toLowerCase().includes(q))&&(!v||(x.src==="more"&&x.v))&&(!a||(x.src==="more"&&x.a));
+  $("bank").innerHTML=bankHTML(bankType==="all"?ABC:[bankType],filter,"+ Add");
+}
+$("bankChips").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;bankType=b.dataset.t;renderBankChips();renderBank()});
+["bankSearch","bankV","bankA"].forEach(id=>$(id).addEventListener("input",renderBank));
+$("bank").addEventListener("click",e=>{
+  const b=e.target.closest("button.add");if(!b)return;
+  if(!design.weeks.length)addWeek();
+  const k=b.dataset.k,x=bankItems(k)[Number(b.dataset.i)],wi=Number($("bankWeek").value)||0;
+  design.weeks[wi].cards.push({type:k,activity:itemText(x),mode:x.m==="f"?"f2f":"online",assess:""});
+  changed();toast(`Added "${x.t}" to ${design.weeks[wi].label||"week "+(wi+1)}.`);
+});
+// Ideas for one card
+let pickTarget=null;
+function openPick(wi,ci){
+  pickTarget={wi,ci};const c=design.weeks[wi].cards[ci];
+  $("pickTitle").textContent=`${ABC_NAMES[c.type]} activity ideas`;
+  $("pickIntro").textContent=`Choose an activity for this card in ${design.weeks[wi].label||"week "+(wi+1)}. It replaces the card's text and sets face to face or online, and you can edit it afterwards.`;
+  $("pickBody").innerHTML=bankHTML([c.type],()=>true,"Use this");
+  $("pickDialog").showModal();
+}
+$("pickBody").addEventListener("click",e=>{
+  const b=e.target.closest("button.add");if(!b||!pickTarget)return;
+  const x=bankItems(b.dataset.k)[Number(b.dataset.i)],c=design.weeks[pickTarget.wi].cards[pickTarget.ci];if(!c)return;
+  c.activity=itemText(x);c.mode=x.m==="f"?"f2f":"online";$("pickDialog").close();changed();focusCard(pickTarget.wi,pickTarget.ci);
+});
+function renderTypesHelp(){
+  $("typesBody").innerHTML=ABC.map(k=>`<section class="abc-type ${k}"><h3>${ABC_NAMES[k]}</h3><p>${esc(ABC_BANK[k].def)}</p>
+    <p class="abc-label">Conventional</p><p>${esc(ABC_BANK[k].conv.join("; "))}</p><p class="abc-label">Digital</p><p>${esc(ABC_BANK[k].digital.join("; "))}</p></section>`).join("");
+}
+
+// ----- Summary, render, changes -----
+function renderSummary(){
+  const cards=allCards(design);
+  $("sWeeks").textContent=design.weeks.length;$("sCards").textContent=cards.length;
+  $("sMode").textContent=`${cards.filter(c=>c.mode==="f2f").length} / ${cards.filter(c=>c.mode==="online").length}`;
+  $("sAssess").textContent=`${cards.filter(c=>c.assess==="F").length} / ${cards.filter(c=>c.assess==="S").length}`;
+  $("sEmpty").textContent=cards.filter(c=>!c.activity.trim()).length;
+}
+function changed(rerender=true){if(rerender){renderBoard();renderBankWeeks();renderShape()}renderSummary();saveLocal()}
+function renderAll(){updateTweet();renderSliders();renderPalette();renderBoard();renderBankChips();renderBankWeeks();renderBank();renderShape();renderSummary();saveLocal()}
+
+// ----- Files -----
+function download(){
+  const blob=new Blob([JSON.stringify(design,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob),a=document.createElement("a");
+  const safe=(design.course||"abc-design").trim().replace(/[^\p{L}\p{N}_-]+/gu,"-").replace(/^-|-$/g,"");
+  a.href=url;a.download=`${safe||"abc-design"}-abc.json`;a.click();URL.revokeObjectURL(url);toast(`Saved as ${a.download}. Check your Downloads folder.`);
+}
+$("downloadBtn").onclick=download;
+$("uploadBtn").onclick=()=>$("fileInput").click();
+const hasContent=()=>JSON.stringify(design)!==JSON.stringify(blank());
+$("fileInput").onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;e.target.value="";
+  let next;
+  try{const data=JSON.parse(await file.text());if(!data||!Array.isArray(data.weeks))throw Error("Not an ABC design");next=normalise(data)}
+  catch(err){alert("Couldn't open this file. Please choose an ABC design .json file saved from this tool.");return}
+  if(hasContent()&&!confirm(`Open "${file.name}"? This replaces the design you're working on. Use Save to file first if you want to keep it.`))return;
+  design=next;setFields();toast("Saved design opened.");
+};
+$("newBtn").onclick=()=>{if(!hasContent()||confirm("Start a new design? This clears the current design from this browser. Use Save to file first if you want to keep it.")){design=blank();setFields()}};
+
+// ----- Printout -----
+const escPrint=s=>esc(s).replace(/\n/g,"<br>");
+function fmtDate(v){if(!/^\d{4}-\d{2}-\d{2}$/.test(v||""))return v||"";const d=new Date(v+"T00:00");return d.toLocaleDateString(undefined,{day:"numeric",month:"long",year:"numeric"})}
+function buildPrint(d){
+  const t=targetShare(d),s=storyShare(d),series=graphSeries(d);
+  const cards=allCards(d),n=[...d.tweet].length;
+  const meta=`<table class="doc-table"><thead><tr><th>Programme</th><th>Course</th><th>New or review</th><th>Academics and design team</th><th>Workshop date</th></tr></thead><tbody><tr><td>${escPrint(d.programme)}</td><td>${escPrint(d.course)}</td><td>${d.status==="review"?"Course review":"New course"}</td><td>${escPrint(d.team)}</td><td>${esc(fmtDate(d.date))}</td></tr></tbody></table>`;
+  const tweet=`<div class="section-heading">Course summary (tweet)</div><div class="tweet">${d.tweet.trim()?escPrint(d.tweet):'<span class="muted-print">No summary written yet.</span>'}<small>${n} characters</small></div>`;
+  const rows=GRAPH_ORDER.map(k=>`<tr><td><span class="key abc-${k}">${ABC_NAMES[k]}</span></td><td class="n">${t.set?Math.round(t.share[k])+"%":"–"}</td><td class="n">${s.n?Math.round(s.share[k])+"%":"–"}</td><td class="n">${s.counts[k]}</td></tr>`).join("");
+  const mark=(v,c)=>v==null?"":`<b style="left:${v}%;background:${c}"></b>`;
+  const blend=`<div class="section-heading">Face to face or online</div><div class="ends"><span>Face to face</span><span>Online</span></div><div class="blendbar">${mark(d.blendTarget,"#c23b3b")}${mark(s.online,"#174d6b")}</div>
+    <p class="legend-p"><span style="color:#c23b3b">●</span> Envisaged: ${d.blendTarget==null?"not set":blendWords(d.blendTarget)} &nbsp; <span style="color:#174d6b">●</span> Storyboard: ${s.online==null?"no cards yet":blendWords(s.online)}</p>`;
+  const page1=`<div class="page">
+    <div class="doc-head"><div><p class="doc-kicker">ABC learning design · Tweet and shape</p><h1 class="doc-title">${esc(d.course||"Untitled course")}</h1></div><div class="doc-right">${esc(d.programme)}</div></div>
+    ${meta}${tweet}
+    <div class="shape"><div><div class="section-heading">Learning types graph</div>${series.length?radarSVG(series,{label:"Learning types graph"}):'<p class="muted-print">Set the envisaged shape or add storyboard cards to draw the graph.</p>'}
+      <p class="legend-p" style="text-align:center"><i style="border-color:#c23b3b;border-top-style:dashed"></i>Envisaged at the start (red)<i style="border-color:#174d6b"></i>Storyboard at the end (blue)</p></div>
+      <div><div class="section-heading">Mix of learning types</div><table class="doc-table"><thead><tr><th>Learning type</th><th class="n">Envisaged</th><th class="n">Storyboard</th><th class="n">Cards</th></tr></thead><tbody>${rows}<tr><th>Total</th><th class="n">${t.set?"100%":"–"}</th><th class="n">${s.n?"100%":"–"}</th><th class="n">${s.n}</th></tr></tbody></table>${blend}</div></div>
+  </div>`;
+  const act=c=>`<div class="act abc-${c.type}"><span class="tp">${ABC_NAMES[c.type]}</span><span class="tx">${c.activity.trim()?escPrint(c.activity):'<span class="muted-print">Activity to be decided</span>'}</span><span class="md">${c.mode==="online"?"Online":"Face to face"}</span>${c.assess?`<span class="badge b-${c.assess}">${c.assess==="F"?"Formative":"Summative"}</span>`:""}</div>`;
+  const showNotes=d.weeks.some(w=>w.notes.trim());
+  const sbRows=d.weeks.map((w,i)=>`<tr><td><strong>${escPrint(w.label||"Week "+(i+1))}</strong></td><td>${w.cards.length?w.cards.map(act).join(""):'<span class="muted-print">No cards</span>'}</td>${showNotes?`<td>${escPrint(w.notes)}</td>`:""}</tr>`).join("");
+  const fCount=cards.filter(c=>c.assess==="F").length,sCount=cards.filter(c=>c.assess==="S").length;
+  const page2=`<div class="page">
+    <div class="doc-head"><div><p class="doc-kicker">ABC learning design · Storyboard</p><h1 class="doc-title">${esc(d.course||"Untitled course")}</h1></div><div class="doc-right">${s.n} cards · ${fCount} formative · ${sCount} summative</div></div>
+    <table class="doc-table sb"><colgroup><col style="width:14%"><col style="width:${showNotes?"60%":"86%"}">${showNotes?'<col style="width:26%">':""}</colgroup><thead><tr><th>Week or topic</th><th>Learning activities (learner timeline)</th>${showNotes?"<th>Notes</th>":""}</tr></thead><tbody>${sbRows}</tbody></table>
+    <p class="small"><strong>Key:</strong> ${ABC.map(k=>`<span class="key abc-${k}">${ABC_NAMES[k]}</span>`).join(" ")} &nbsp; <span class="badge b-F">Formative</span> <span class="badge b-S">Summative</span></p>
+    <p class="credit-p">ABC Learning Design method by Clive Young and Nataša Perović, UCL (2015), abc-ld.org, CC BY-NC-SA 4.0. Learning types: Laurillard, D. (2012). Storyboard worksheet adapted from Viewpoints Curriculum Design, Ulster University. Adapted for non-commercial use under the same licence.</p>
+  </div>`;
+  return page1+page2;
+}
+function printDoc(){
+  $("printRoot").innerHTML=buildPrint(design);
+  const cssStr=v=>'"'+String(v||"").replace(/[\\"]/g,"\\$&").replace(/[\n\r]/g," ")+'"';
+  let st=$("printPageStyle");if(!st){st=document.createElement("style");st.id="printPageStyle";document.head.appendChild(st)}
+  st.textContent=`@page{@bottom-left{content:${cssStr([design.course,"ABC learning design"].filter(Boolean).join(" · "))};font:7pt Arial,sans-serif;color:#667680}@bottom-right{content:"Page " counter(page) " of " counter(pages);font:7pt Arial,sans-serif;color:#667680}}`;
+}
+$("printBtn").onclick=()=>{printDoc();window.print()};
+window.addEventListener("beforeprint",printDoc);
+
+// Help pop-ups: any element with data-help="<dialog id>" opens that dialog.
+document.addEventListener("click",e=>{const b=e.target.closest("[data-help]");if(!b)return;const d=$(b.dataset.help);if(!d)return;if(d.showModal)d.showModal();else d.setAttribute("open","")});
+document.querySelectorAll("dialog.abc-dialog").forEach(d=>d.addEventListener("click",e=>{if(e.target===d||e.target.closest("[data-close]"))d.close()}));
+window.addEventListener("storage",e=>{if(e.key!==STORAGE_KEY)return;const el=$("autosave");el.textContent="⚠ Changed in another tab. The last tab you type in is the one kept.";el.classList.add("warn")});
+renderTypesHelp();
+setFields();
+</script>
+</body>
+</html>

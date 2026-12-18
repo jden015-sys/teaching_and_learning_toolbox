@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course Self-Assessment · University</title>
+<style>
+:root{--ink:#172b3a;--muted:#637381;--line:#d8e0e6;--paper:#fff;--bg:#f3f6f8;--blue:#174d6b;--blue2:#e8f1f6;--accent:#287a65;--danger:#a33b3b;--shadow:0 8px 28px rgba(20,43,58,.08);
+  --y-bg:#dcefe6;--y-fg:#1f6b55;--yb-bg:#eaf3d9;--yb-fg:#4a6a16;--nb-bg:#fff0d0;--nb-fg:#8a5a00;--n-bg:#fbe2e2;--n-fg:#a33b3b}
+*{box-sizing:border-box}
+html{scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.topbar{background:#102f43;color:#fff;padding:16px max(22px,calc((100vw - 1320px)/2));display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{font-weight:750;letter-spacing:.01em;font-size:18px}.brand small{display:block;color:#c1d3dd;font-size:12px;font-weight:450;margin-top:2px}
+.top-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:flex-end}
+.topbar{position:sticky;top:0;z-index:10}
+.autosave{font-size:12px;color:#c1d3dd;white-space:nowrap}.autosave.warn{color:#ffd59a}
+.btn-group{display:flex}.btn-group .btn{border-radius:0;margin-left:-1px}.btn-group .btn:first-child{border-radius:7px 0 0 7px;margin-left:0}.btn-group .btn:last-child{border-radius:0 7px 7px 0}
+.howto{margin:0 0 10px;font-size:13px}.howto dt{font-weight:700;margin-top:9px}.howto dd{margin:2px 0 0;color:var(--muted)}
+.shell{max-width:1320px;margin:28px auto;padding:0 22px;display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:22px;align-items:start}
+main{min-width:0}.intro{margin:0 0 18px}.intro h1{font-size:26px;margin:0 0 5px;letter-spacing:-.025em}.intro p{margin:0;color:var(--muted)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:21px;margin-bottom:16px;box-shadow:0 2px 8px rgba(20,43,58,.025)}
+.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}.panel h2{font-size:17px;margin:0}.hint{color:var(--muted);font-size:12px;margin:4px 0 0}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.field{min-width:0}.field label{display:block;font-size:12px;font-weight:700;color:#4c606e;margin:0 0 5px}
+.field input,.field textarea,.field select{width:100%;border:1px solid #cbd6de;border-radius:7px;padding:9px 10px;background:#fff;color:var(--ink);outline:none}
+.field input:focus,.field textarea:focus,.field select:focus,.ind-note textarea:focus{border-color:#397c9e;box-shadow:0 0 0 3px #e1eff5}
+.field textarea{min-height:72px;resize:vertical}
+.span-2{grid-column:span 2}.span-3{grid-column:span 3}.span-4{grid-column:span 4}.span-6{grid-column:span 6}
+.icon-btn{border:1px solid var(--line);background:#fff;border-radius:6px;padding:5px 8px;color:#526775;font-size:12px}
+.icon-btn:hover{background:#eef4f7}
+.btn{border:1px solid transparent;border-radius:7px;padding:9px 13px;font-weight:650;font-size:13px}
+.btn-primary{background:#1b5878;color:#fff}.btn-primary:hover{background:#12435e}
+.btn-light{background:#fff;border-color:#cbd6de;color:#244356}.btn-light:hover{background:#f1f6f8}
+.btn-small{padding:7px 10px;font-size:12px}
+.side{position:sticky;top:96px;max-height:calc(100vh - 110px);overflow:auto;padding-bottom:4px}.side .panel{padding:18px}
+.side h3{font-size:14px;margin:0 0 10px}.side p{font-size:13px;color:var(--muted);margin:0 0 12px}
+.side .btn{width:100%;margin:4px 0}
+.stat{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:9px 0;font-size:13px}.stat strong{font-variant-numeric:tabular-nums}
+.note{font-size:12px;color:var(--muted);line-height:1.5}
+.abc-help{background:none;border:0;padding:0;color:#1b5878;font-size:12px;font-weight:650;text-decoration:underline;cursor:pointer}
+.abc-dialog{width:min(880px,calc(100vw - 32px));max-height:calc(100vh - 40px);border:0;border-radius:14px;padding:0;color:var(--ink);box-shadow:0 18px 60px rgba(10,30,45,.3)}
+.abc-dialog-body{padding:22px}
+.abc-dialog::backdrop{background:rgba(16,47,67,.45)}
+.abc-dialog-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:14px}
+.abc-dialog h2{margin:0 0 6px;font-size:20px}.abc-dialog-head p{margin:0;color:var(--muted);font-size:13px}
+.abc-types{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.abc-type{border-radius:10px;padding:13px 15px}.abc-type h3{margin:0 0 6px;font-size:15px}.abc-type p{margin:0 0 8px;font-size:13px}
+.abc-type ul{margin:0;padding-left:18px;font-size:13px}.abc-type li{margin-bottom:3px}
+.abc-foot{margin:14px 0 0}
+.help-card{background:#f5f8fa;border:1px solid var(--line)}.span-all{grid-column:1/-1}
+.help-table{width:100%;border-collapse:collapse;font-size:13px;background:#fff}
+.help-table th,.help-table td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}.help-table th{background:#eaf0f3;font-size:12px}
+.help-table td.n,.help-table th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:700px){.abc-types{grid-template-columns:1fr}}
+.hidden{display:none!important}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#173d52;color:white;padding:10px 15px;border-radius:8px;box-shadow:var(--shadow);font-size:13px;z-index:20}
+/* Rating colours */
+.r-Y{background:var(--y-bg)!important;color:var(--y-fg)!important}.r-YB{background:var(--yb-bg)!important;color:var(--yb-fg)!important}
+.r-NB{background:var(--nb-bg)!important;color:var(--nb-fg)!important}.r-N{background:var(--n-bg)!important;color:var(--n-fg)!important}
+.chip{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap;background:#eef2f5;color:#4c606e}
+/* Standards */
+.domain-label{font-size:11px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:#536572;margin:26px 0 8px 2px}
+.std-kicker{font-size:12px;font-weight:750;color:#287a65;margin:0 0 3px;letter-spacing:.02em}
+.std-badge{font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px;white-space:nowrap;background:#eef2f5;color:#4c606e}
+.std-badge.done{background:#e3f2ec;color:#1f6b55}
+.crit{border:1px solid var(--line);border-radius:10px;background:#fcfdfe;margin-bottom:12px;overflow:hidden}
+.crit-head{background:#eef4f7;padding:10px 14px;font-weight:700;font-size:14px;color:#173f58;border-bottom:1px solid var(--line)}
+.crit-id,.ind-id{font-variant-numeric:tabular-nums;color:#526775;font-weight:750;margin-right:6px}
+.ind{padding:10px 14px;border-bottom:1px solid #e8edf1}
+.ind-main{display:flex;gap:14px;align-items:flex-start;justify-content:space-between}
+.ind-text{font-size:14px;flex:1;min-width:0;padding-top:4px}
+.ind-tools{margin-top:3px}
+.ind-note{margin-top:7px}
+.ind-note textarea{width:100%;min-height:54px;border:1px solid #cbd6de;border-radius:7px;padding:7px 9px;font-size:13px;resize:vertical;outline:none}
+.rate{display:flex;flex-shrink:0}
+.rate button{border:1px solid #cbd6de;background:#fff;color:#526775;font-size:12px;font-weight:650;padding:6px 9px;margin-left:-1px;min-width:64px;white-space:nowrap}
+.rate button:first-child{border-radius:7px 0 0 7px;margin-left:0}.rate button:last-child{border-radius:0 7px 7px 0}
+.rate button:hover{background:#f1f6f8}
+.rate button[aria-checked="true"]{position:relative;z-index:1;border-color:currentColor;font-weight:800}
+.rate button:focus-visible{outline:2px solid #397c9e;outline-offset:1px;z-index:2;position:relative}
+.overall-row{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:10px 14px;background:#f5f8fa}
+.overall-row .lbl{font-size:13px;font-weight:750;color:#345264}
+.suggest{display:block;font-size:12px;color:var(--muted);font-weight:450;margin-top:2px}
+.comments{margin-top:4px}
+/* Sidebar progress */
+.progress-bar{height:8px;border-radius:4px;background:#e6ecf0;overflow:hidden;display:flex;margin:4px 0 12px}
+.progress-bar span{display:block;height:100%}
+.seg-Y{background:#3f9a7b}.seg-YB{background:#9cc05a}.seg-NB{background:#e6b04a}.seg-N{background:#d06a6a}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:6px}
+.legend div{font-size:12px;border-radius:5px;padding:5px 8px;display:flex;justify-content:space-between;font-weight:650}
+.std-list{list-style:none;margin:6px 0 0;padding:0}
+.std-list li{border-top:1px solid var(--line)}
+.std-list a{display:block;padding:7px 0;color:var(--ink);text-decoration:none;font-size:12.5px}
+.std-list a:hover{color:#1b5878}
+.std-list .row{display:flex;justify-content:space-between;gap:8px}.std-list .row span:last-child{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.std-list .progress-bar{height:5px;margin:4px 0 0}
+/* Summary */
+.flag-list{margin:0;padding:0;list-style:none}
+.flag-list li{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-top:1px solid var(--line);font-size:13px}
+.flag-list li:first-child{border-top:0}
+.flag-list a{color:var(--ink)}
+.help-table a{color:#1b5878;font-weight:650}
+.empty{padding:14px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:10px;font-size:13px}
+.sub-h{font-size:13px;font-weight:750;color:#345264;margin:18px 0 8px}
+@media(max-width:900px){.shell{grid-template-columns:1fr}.side{position:static;max-height:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.span-2,.span-3,.span-4{grid-column:span 2}.span-6{grid-column:span 2}}
+@media(max-width:760px){.ind-main,.overall-row{flex-direction:column;align-items:stretch}.rate button{flex:1;min-width:0}}
+@media(max-width:560px){.topbar{align-items:flex-start;flex-direction:column;position:static}.top-actions{justify-content:flex-start}.shell{padding:0 12px;margin:18px auto}.panel{padding:15px}.grid{grid-template-columns:1fr}.span-2,.span-3,.span-4,.span-6{grid-column:span 1}}
+/* Print document */
+#printRoot{display:none;font:9pt/1.3 Arial,Helvetica,sans-serif;color:#172b3a;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#printRoot *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#printRoot .doc-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2em;margin:0 0 .7em;border-bottom:2px solid #163d55;padding-bottom:.4em}
+#printRoot .doc-title{font-size:2em;font-weight:700;margin:0;color:#163d55;line-height:1.15}
+#printRoot .doc-kicker{font-size:.85em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#536572;margin:0 0 .2em}
+#printRoot .doc-time{font-size:.95em;color:#536572;white-space:nowrap;text-align:right}
+#printRoot .doc-time strong{display:block;font-size:1.5em;color:#163d55}
+#printRoot .doc-table{width:100%;border-collapse:collapse;table-layout:fixed;margin:0 0 .6em}
+#printRoot .doc-table th,#printRoot .doc-table td{border:1px solid #8b98a1;padding:.4em .55em;vertical-align:top;overflow-wrap:anywhere;text-align:left}
+#printRoot .doc-table thead th{background:#e6eef2;font-weight:700;font-size:.92em}
+#printRoot .doc-table tbody th{background:#f3f6f8;font-weight:700}
+#printRoot .doc-table .c{text-align:center;vertical-align:middle}
+#printRoot .doc-table .n{text-align:right;font-variant-numeric:tabular-nums}
+#printRoot .doc-table .crit-row td{background:#e9f0f4;font-weight:700;color:#173f58}
+#printRoot .doc-table .ov-row td{background:#f6f8f9;font-weight:700}
+#printRoot .doc-table .tick{font-weight:700;font-size:1.05em}
+#printRoot .ind-n{font-weight:700;color:#536572;margin-right:.35em}
+#printRoot .p-note{display:block;margin-top:.2em;font-size:.92em;color:#445762;font-style:italic}
+#printRoot .sec{margin-top:.9em}
+#printRoot .keep{break-inside:avoid;page-break-inside:avoid}
+#printRoot .section-heading{font-size:1.12em;font-weight:700;color:#173f58;margin:0 0 .3em;border-bottom:1px solid #9eabb3;padding-bottom:.2em;break-after:avoid;page-break-after:avoid}
+#printRoot .section-heading small{font-weight:700;font-size:.78em;letter-spacing:.06em;text-transform:uppercase;color:#536572;margin-right:.5em}
+#printRoot .lead{font-size:.95em;color:#445762;margin:0 0 .4em;break-after:avoid;page-break-after:avoid}
+#printRoot .small{font-size:.88em;color:#445762}
+#printRoot .key{display:inline-block;padding:.05em .45em;border-radius:3px;margin-right:.25em;font-weight:700}
+#printRoot tr{break-inside:avoid;page-break-inside:avoid}
+#printRoot tbody.crit-body{break-inside:avoid;page-break-inside:avoid}
+#printRoot thead{display:table-header-group}
+#printRoot .tall td{height:4.5em}
+#printRoot .muted-print{color:#6d7880;font-style:italic}
+#printRoot .std-sec{break-before:auto}
+@page{size:A4 landscape;margin:10mm 12mm 13mm}
+@media print{
+  body{background:#fff}
+  .topbar,.shell,.toast,.abc-dialog{display:none!important}
+  #printRoot{display:block!important}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">Course Self-Assessment <small>Online course quality review</small></div>
+  <div class="top-actions">
+    <span class="autosave" id="autosave" role="status" title="Your assessment is saved automatically in this browser as you work.">✓ Autosaved in this browser</span>
+    <div class="btn-group" role="group" aria-label="Assessment file">
+      <button class="btn btn-light" id="newBtn" title="Clear the form and start a new assessment">New assessment</button>
+      <button class="btn btn-light" id="uploadBtn" title="Open a .json assessment file you saved earlier">Open saved file</button>
+      <button class="btn btn-light" id="downloadBtn" title="Download this assessment as a .json file you can reopen later">Save to file</button>
+    </div>
+    <button class="btn btn-primary" id="printBtn" title="Open the formatted A4 printout. Choose Save as PDF in the print dialog for a PDF.">Print or save PDF</button>
+    <input type="file" id="fileInput" accept=".json,application/json" class="hidden">
+  </div>
+</header>
+
+<div class="shell">
+<main>
+  <div class="intro"><h1>Check the quality of a course</h1><p>Work through the eight standards and rate each success indicator for your course's online learning environment. Your progress and a summary build as you go, and the printout is laid out for you. <button type="button" class="abc-help" data-help="scaleDialog">How to rate</button></p></div>
+
+  <section class="panel">
+    <div class="panel-head"><div><h2>Course details</h2><p class="hint">Identify the course being reviewed and who is reviewing it.</p></div></div>
+    <div class="grid">
+      <div class="field span-3"><label for="d-name">Course name</label><input id="d-name" data-detail="name" placeholder="Course code and name"></div>
+      <div class="field span-3"><label for="d-institution">Institution</label><input id="d-institution" data-detail="institution" placeholder="e.g. University name"></div>
+      <div class="field span-2"><label for="d-level">Course level</label><select id="d-level" data-detail="level"><option value="">Choose…</option><option>Undergraduate</option><option>Postgraduate</option><option>Universal</option></select></div>
+      <div class="field span-2"><label for="d-faculty">Faculty / department</label><input id="d-faculty" data-detail="faculty" placeholder="Faculty or department"></div>
+      <div class="field span-2"><label for="d-area">Course study area</label><input id="d-area" data-detail="area" placeholder="e.g. Education, Nursing"></div>
+      <div class="field span-2"><label for="d-assessor">Self-assessor name</label><input id="d-assessor" data-detail="assessor" placeholder="Name(s)"></div>
+      <div class="field span-2"><label for="d-start">Assessment start date</label><input id="d-start" data-detail="start" type="date"></div>
+      <div class="field span-2"><label for="d-end">Assessment completion date</label><input id="d-end" data-detail="end" type="date"></div>
+    </div>
+  </section>
+
+  <div id="standards"></div>
+
+  <section class="panel" id="summary">
+    <div class="panel-head"><div><h2>Summary and action plan</h2><p class="hint">The table and list update from your ratings. Add strengths and priority actions to finish the review.</p></div></div>
+    <div id="summaryTable"></div>
+    <div class="sub-h">Indicators rated No or No, but</div>
+    <div id="flagList"></div>
+    <div class="grid" style="margin-top:16px">
+      <div class="field span-3"><label for="s-strengths">Key strengths</label><textarea id="s-strengths" data-summary="strengths" placeholder="What the course does well"></textarea></div>
+      <div class="field span-3"><label for="s-actions">Priority actions</label><textarea id="s-actions" data-summary="actions" placeholder="What to improve first, who will do it, and by when"></textarea></div>
+    </div>
+  </section>
+</main>
+
+<aside class="side">
+  <section class="panel">
+    <h3>Progress</h3>
+    <div class="stat"><span>Indicators rated</span><strong id="ratedCount">0 of 0</strong></div>
+    <div class="progress-bar" id="totalBar" aria-hidden="true"></div>
+    <div class="legend" id="legend"></div>
+    <ul class="std-list" id="stdList"></ul>
+  </section>
+  <section class="panel">
+    <h3>About the ratings</h3>
+    <p>Each success indicator is rated on a four-point scale, then each criterion gets an overall rating.</p>
+    <button class="btn btn-light" type="button" data-help="scaleDialog">How to rate</button>
+    <button class="btn btn-light" type="button" data-help="frameworkDialog">The framework at a glance</button>
+  </section>
+  <section class="panel">
+    <h3>Saving, opening and printing</h3>
+    <p>Everything is in the bar at the top of the page.</p>
+    <dl class="howto">
+      <dt>Autosave</dt><dd>Your assessment saves in this browser as you work. Come back on the same computer and browser and it will still be here.</dd>
+      <dt>Save to file</dt><dd>Downloads your assessment as a .json file. Keep it, email it, or use it on another computer.</dd>
+      <dt>Open saved file</dt><dd>Loads a .json file you saved earlier so you can keep working.</dd>
+      <dt>Print or save PDF</dt><dd>Opens the formatted A4 printout. For a PDF, choose "Save as PDF" in the print dialog. A PDF can't be reopened for editing, so use Save to file as well. Printing a blank assessment gives you a paper form.</dd>
+    </dl>
+    <p class="note">Nothing is sent to a server.</p>
+  </section>
+</aside>
+</div>
+
+<div id="printRoot" aria-hidden="true"></div>
+
+<dialog id="scaleDialog" class="abc-dialog" aria-labelledby="scaleDialogTitle"><div class="abc-dialog-body">
+  <div class="abc-dialog-head">
+    <div><h2 id="scaleDialogTitle">How to rate</h2>
+    <p>Look at the course as a learner would see it, in the live online learning environment. For each success indicator, choose the rating that best matches the evidence you can find. Then give each performance criterion an overall rating.</p></div>
+    <button type="button" class="icon-btn" data-close aria-label="Close">✕</button>
+  </div>
+  <div class="abc-types">
+    <section class="abc-type help-card span-all"><h3>The rating scale</h3>
+      <table class="help-table"><thead><tr><th style="width:110px">Rating</th><th>Use it when</th><th>Example for "A welcome message is provided"</th></tr></thead><tbody>
+      <tr><td><span class="chip r-Y">Yes</span></td><td>The indicator is fully met, consistently, across the whole course.</td><td>A welcome video and text from the course coordinator are on the home page.</td></tr>
+      <tr><td><span class="chip r-YB">Yes, but</span></td><td>It is mostly met. There are small gaps or inconsistencies that are easy to fix.</td><td>There is a welcome message, but it still names last year's teaching team.</td></tr>
+      <tr><td><span class="chip r-NB">No, but</span></td><td>It is not met yet, though there is some partial evidence to build on.</td><td>There's no welcome message, but the first announcement partly does the job.</td></tr>
+      <tr><td><span class="chip r-N">No</span></td><td>There is no evidence that the indicator is met.</td><td>There's no welcome of any kind.</td></tr>
+      </tbody></table>
+      <p style="margin-top:8px">Click a rating again to clear it. Use <strong>+ Add note</strong> under an indicator to record your evidence or what needs fixing. Notes appear in the printout.</p></section>
+    <section class="abc-type help-card"><h3>Overall rating for each criterion</h3>
+      <p>Each performance criterion (such as 1.1) has an overall rating. It's your judgement, so weigh the indicators that matter most for this course.</p>
+      <p>To help, the tool suggests one: the average of the indicator ratings you've given, rounded down when it falls halfway. Click <strong>Use</strong> to accept it, or choose your own.</p></section>
+    <section class="abc-type help-card"><h3>Tips for a useful review</h3>
+      <ul><li>Review in a student view or a test student account, on more than one device.</li>
+      <li>Be specific in notes: "3 of 12 videos have no captions" is more useful than "some captions missing".</li>
+      <li>Use the standard comments for patterns across a standard, and the action plan for what to fix first.</li>
+      <li>A second reviewer, such as a colleague or learning designer, often spots things the course author can't.</li></ul></section>
+  </div>
+</div></dialog>
+<dialog id="frameworkDialog" class="abc-dialog" aria-labelledby="frameworkDialogTitle"><div class="abc-dialog-body">
+  <div class="abc-dialog-head">
+    <div><h2 id="frameworkDialogTitle">The framework at a glance</h2>
+    <p>The self-assessment has four domains, each with two standards. Each standard is broken into performance criteria, and each criterion into success indicators that you rate.</p></div>
+    <button type="button" class="icon-btn" data-close aria-label="Close">✕</button>
+  </div>
+  <div class="abc-types" id="frameworkBody"></div>
+</div></dialog>
+<div id="toast" class="toast hidden" role="status"></div>
+
+<script>
+const FRAMEWORK = [{"name": "Online learning environment", "definition": "This domain refers to the online environment within which learning transpires. The important elements are the user interface, the navigation strategies, the layout, functionality, accessibility and user experience.", "standards": [{"n": "1", "title": "The design of the online learning environment supports a positive learner experience.", "criteria": [{"id": "1.1", "text": "The online learning environment is inclusive.", "indicators": [{"id": "1.1.1", "text": "Language used is consistently appropriate and inclusive (including consistent tone, voice, person)."}, {"id": "1.1.2", "text": "The online learning environment contains evidence that diverse perspectives are respected."}]}, {"id": "1.2", "text": "The online learning environment functions across devices and platforms.", "indicators": [{"id": "1.2.1", "text": "The online learning environment is responsive across different contemporary devices (e.g. screen size adjusting automatically)."}, {"id": "1.2.2", "text": "The online learning environment and integrated technology are compatible across multiple platforms and operating systems."}, {"id": "1.2.3", "text": "The online learning environment and integrated technology are compatible with contemporary browsers."}]}, {"id": "1.3", "text": "Online learning environment meets appropriate accessibility standards.", "indicators": [{"id": "1.3.1", "text": "Site, content and activities meet a contemporary set of accessibility standards/guidelines (e.g. accessible font, contrasting colour)."}, {"id": "1.3.2", "text": "External tools and applications adhere to accessibility standards (e.g. Turnitin, VoiceThread, Echo360, SPSS, Padlet)."}, {"id": "1.3.3", "text": "Files are appropriately optimised for screen readers, consistently named, then labelled by type and size."}, {"id": "1.3.4", "text": "Alternate formats are made available for multimedia (e.g. images and alternate texts, subtitling for video or audio, transcripts for video and audio)."}]}, {"id": "1.4", "text": "Learners have opportunities to provide feedback.", "indicators": [{"id": "1.4.1", "text": "Learners have opportunities to provide immediate feedback (e.g. thumbs up/down, stars, flagging)."}, {"id": "1.4.2", "text": "Learners have opportunities to provide feedback at different points in time (e.g. surveys polls, signposting)."}, {"id": "1.4.3", "text": "Learners are informed about how their feedback is going to be collected and used."}]}]}, {"n": "2", "title": "The online environment design supports learning.", "criteria": [{"id": "2.1", "text": "The navigation and layout of the online learning environment is functional, consistent and intuitive.", "indicators": [{"id": "2.1.1", "text": "The navigation is useable and functional."}, {"id": "2.1.2", "text": "Instructions on how to navigate the site and where to find learning activities are provided."}, {"id": "2.1.3", "text": "There is a consistent style guide (e.g. heading hierarchies, bulleted or numbered lists are consistent and tables only used for data)."}, {"id": "2.1.4", "text": "All links and embedded resources are functional (i.e. not dead)."}, {"id": "2.1.5", "text": "Learners are informed if they need to leave the online learning environment to access learning resources."}, {"id": "2.1.6", "text": "When learners are directed to external resources it opens in a new window/tab."}, {"id": "2.1.7", "text": "The channel(s) of communication for learners is articulated (e.g. dates, notices, updates and reminders)."}]}, {"id": "2.2", "text": "The online learning environment is logically sequenced and organised.", "indicators": [{"id": "2.2.1", "text": "A summary is provided that gives an overview of the learning sequence/design."}, {"id": "2.2.2", "text": "The sequence of learning (i.e. order/flow) is logical."}, {"id": "2.2.3", "text": "The content is divided into manageable segments that are appropriately labelled."}, {"id": "2.2.4", "text": "The content is organised to enhance ease of navigation."}]}]}]}, {"name": "Learner support", "definition": "Learner support refers to how the online environment has been designed to support the online learner. The important elements are the quality of the instructions and directions, the teacher and learner interactions and the assistance provided to learners beyond the delivery of the formal curriculum.", "standards": [{"n": "3", "title": "The online learning environment includes administrative, technical and learning information and support.", "criteria": [{"id": "3.1", "text": "Links to relevant services, information and policies are provided.", "indicators": [{"id": "3.1.1", "text": "Links to academic support services and resources are provided."}, {"id": "3.1.2", "text": "Links to up-to-date, relevant policies (e.g. academic integrity, copyright, assessment procedures) are provided."}, {"id": "3.1.3", "text": "Links to up-to-date, relevant institutional services (e.g. library, learner support) are provided."}]}, {"id": "3.2", "text": "Clear instructions for accessing technical support resources are provided.", "indicators": [{"id": "3.2.1", "text": "Clear instructions for accessing technical support contacts are provided."}, {"id": "3.2.2", "text": "Instructions for accessing technical support services and resources are easy to find."}]}, {"id": "3.3", "text": "Clear and consistent instructions/guides for using the technology are provided.", "indicators": [{"id": "3.3.1", "text": "The minimum technologies required to be successful are specified."}, {"id": "3.3.2", "text": "Learners are provided with instructions/guides for the technologies they will be using."}]}, {"id": "3.4", "text": "Support and information to answer learner questions is available.", "indicators": [{"id": "3.4.1", "text": "Answers to common questions (e.g. Q&A, FAQ) and/or a support-focused discussion forum are provided."}, {"id": "3.4.2", "text": "All necessary contact details for the teaching team (e.g. name, email, telephone, office location) are provided."}, {"id": "3.4.3", "text": "Information on availability of the teaching team is provided."}, {"id": "3.4.4", "text": "Information on ways to communicate with the teaching team is provided."}, {"id": "3.4.5", "text": "Information about response timeframes expectations are provided."}]}, {"id": "3.5", "text": "Learning analytics are available to learners.", "indicators": [{"id": "3.5.1", "text": "Learners are able to access analytics (e.g. via a dashboard)."}, {"id": "3.5.2", "text": "Learners are able to track their own learning progress using analytics."}, {"id": "3.5.3", "text": "Information on how to interpret learning analytics is provided."}]}]}, {"n": "4", "title": "The online environment includes learner and teacher interactions that are designed to support and progress learning.", "criteria": [{"id": "4.1", "text": "Opportunities for learner-to-learner interactions are provided.", "indicators": [{"id": "4.1.1", "text": "Opportunities and tools for both synchronous and asynchronous communication between learners are provided."}, {"id": "4.1.2", "text": "Opportunities and tools for learners to collaborate with each other are provided."}, {"id": "4.1.3", "text": "The intention of the learner-to-learner interaction (e.g. discussion forum - general or specific) is specified."}, {"id": "4.1.4", "text": "Learner-to-learner interaction expectations (e.g. scope and frequency and/or Netiquette) are provided."}]}, {"id": "4.2", "text": "Opportunities for learner-to-teacher interactions are provided.", "indicators": [{"id": "4.2.1", "text": "Opportunities and tools for both synchronous and asynchronous communication between learners(s) and teacher(s) are provided."}, {"id": "4.2.2", "text": "Opportunities for both public and private/direct communication between learners and teachers are provided."}, {"id": "4.2.3", "text": "The intention of the learner-to-teacher interaction is specified."}, {"id": "4.2.4", "text": "Learner-to-teacher interaction expectations (e.g. scope and frequency and/or Netiquette) are provided."}]}, {"id": "4.3", "text": "Explicit activities to develop and foster the learning community, and to establish relationships and connections, are provided.", "indicators": [{"id": "4.3.1", "text": "Requirements for learner participation in the online environment are provided."}, {"id": "4.3.2", "text": "An activity requiring learners to introduce themselves to the learning community (can be synchronous or asynchronous) is provided."}, {"id": "4.3.3", "text": "A welcome message (e.g. text or video) is provided."}, {"id": "4.3.4", "text": "The teaching team is introduced (e.g. bios, video, Q&A)."}]}]}]}, {"name": "Learning and assessment tasks", "definition": "Learning and assessment tasks are the online activities designed to authentically engage learners and help them develop new capabilities. The important elements are the scope and quality of the learning and assessment tasks and the learner-centred nature of the learning.", "standards": [{"n": "5", "title": "Learning and assessment tasks engage learners through planned learning experiences and feedback.", "criteria": [{"id": "5.1", "text": "The aims, learning outcomes, schedule of learning and assessment tasks, and participation expectations are provided.", "indicators": [{"id": "5.1.1", "text": "The aims, learning outcomes, participation expectations and assessment tasks are provided."}, {"id": "5.1.2", "text": "A schedule of the learning and assessment tasks is provided."}]}, {"id": "5.2", "text": "Details of assessment tasks, their requirements, assessment criteria and feedback are provided.", "indicators": [{"id": "5.2.1", "text": "Assessment task details (e.g. type, weighting, size, nature of task/submission, requirements, approach) are provided."}, {"id": "5.2.2", "text": "Processes for assessment submission (method, mode, dates and times, linked to a specific time zone; as well as technical guidelines such as file upload format and size restrictions), handling, marking and feedback (including response times) are provided."}, {"id": "5.2.3", "text": "Assessment criteria (e.g. rubrics) for all tasks are provided."}, {"id": "5.2.4", "text": "Instructions on how and when originality checking software will be used are provided."}, {"id": "5.2.5", "text": "Assessment task examples (e.g. submissions by previous learners) are provided."}]}, {"id": "5.3", "text": "Expectations and outcomes for the learning and assessment tasks are provided.", "indicators": [{"id": "5.3.1", "text": "Requirement for engagement with learning and assessment tasks is specified (e.g. essential or optional)."}, {"id": "5.3.2", "text": "Expectations for extent of learner engagement in learning and assessment tasks are clearly stated (e.g. number of hours, length/depth of discussion)."}]}, {"id": "5.4", "text": "Opportunities for learners to actively engage in a variety of learning and assessment tasks are provided.", "indicators": [{"id": "5.4.1", "text": "Information is provided to learners to explain the connection between the learning and assessment tasks and their learning."}, {"id": "5.4.2", "text": "Opportunities for learners to engage in a variety of tasks (e.g. co-creation, quizzes) are provided."}, {"id": "5.4.3", "text": "Opportunities for learners to engage independently and in collaboration with others (e.g. independent work, pairs, groups) are provided."}, {"id": "5.4.4", "text": "Opportunities for learners to respond in a variety of formats (e.g. presentation, written, audio, video) are provided."}, {"id": "5.4.5", "text": "Opportunities for learners to observe the work of others (e.g. peers, teachers, industry leaders) are provided."}]}, {"id": "5.5", "text": "Opportunities for learners to receive both formative and summative feedback are provided.", "indicators": [{"id": "5.5.1", "text": "All opportunities for learners to receive feedback (e.g. automated, self, peer, teacher) are communicated."}, {"id": "5.5.2", "text": "Information about feedback (e.g. timing, format, interpretation, use) is provided."}]}]}, {"n": "6", "title": "Learning and assessment tasks leverage the affordances of digital technologies and support the development of digital literacies.", "criteria": [{"id": "6.1", "text": "Learning and assessment tasks are supported by relevant digital technology.", "indicators": [{"id": "6.1.1", "text": "Learning and assessment tasks make effective use of technologies."}, {"id": "6.1.2", "text": "Learners are provided with instructions on how to use the tools/technology for learning and assessment tasks."}, {"id": "6.1.3", "text": "Where specific technologies are required, relevant access or directions to access the technologies (e.g. podcasting, blogs, graphics software) are provided."}]}, {"id": "6.2", "text": "Opportunities to develop and demonstrate digital literacies are provided.", "indicators": [{"id": "6.2.1", "text": "Learning and assessment tasks are designed so that learners with varying degrees of digital literacy can participate equitably."}, {"id": "6.2.2", "text": "Opportunities to develop and demonstrate digital literacies are appropriately scaffolded."}]}]}]}, {"name": "Learning resources", "definition": "Learning resources are the tools learners have access to that promote their learning and engagement. The important elements are the quality and purpose of the learning resources provided.", "standards": [{"n": "7", "title": "Learning resources are available, functional, inclusive and are compliant with copyright and attribution requirements.", "criteria": [{"id": "7.1", "text": "Learning resources are available and functional.", "indicators": [{"id": "7.1.1", "text": "Learning resources are available."}, {"id": "7.1.2", "text": "Learning resources to be downloaded or streamed are appropriately sized (e.g. large files/formats optimized/compressed where/when applicable)."}, {"id": "7.1.3", "text": "Learning resources are functional on contemporary devices."}, {"id": "7.1.4", "text": "Learning resources enable learner control."}, {"id": "7.1.5", "text": "Learning resources are fit for purpose (e.g. any PDF form that learners are required to fill out online is editable)."}]}, {"id": "7.2", "text": "Learning resources are copyright compliant and appropriately attributed.", "indicators": [{"id": "7.2.1", "text": "Evidence is provided that copyright regulations have been observed."}, {"id": "7.2.2", "text": "Relevant levels of attribution (e.g. scholarly citations, Creative Commons) are provided."}]}, {"id": "7.3", "text": "Learning resources reflect diversity.", "indicators": [{"id": "7.3.1", "text": "Learning resources are culturally considerate (e.g. Indigenous/sensitive topic warning, inappropriate images/language not evident)."}, {"id": "7.3.2", "text": "Learning resources reflect diversity including but not limited to gender, culture, demographic groups."}, {"id": "7.3.3", "text": "Learning resources are contextualized to more than one global region."}]}]}, {"n": "8", "title": "Learning resources are relevant and support learner engagement.", "criteria": [{"id": "8.1", "text": "Learning resources are relevant.", "indicators": [{"id": "8.1.1", "text": "Context is provided for the learning resource (i.e. what it actually is, why it is relevant and essential or recommended)."}]}, {"id": "8.2", "text": "Learning resources are provided in a range of modalities.", "indicators": [{"id": "8.2.1", "text": "Learning resources utilise digital technologies and media (e.g. PDF, video) in purposeful ways."}, {"id": "8.2.2", "text": "Learning resources are presented using a variety of technologies."}]}]}]}];
+const RATINGS = [{k:"Y",label:"Yes"},{k:"YB",label:"Yes, but"},{k:"NB",label:"No, but"},{k:"N",label:"No"}];
+const R_LABEL = Object.fromEntries(RATINGS.map(r=>[r.k,r.label]));
+const SCORE = {Y:3,YB:2,NB:1,N:0}, FROM_SCORE = ["N","NB","YB","Y"];
+const STDS = FRAMEWORK.flatMap(d=>d.standards.map(s=>({...s,domain:d.name})));
+const CRITS = STDS.flatMap(s=>s.criteria.map(c=>({...c,std:s.n})));
+const INDS = CRITS.flatMap(c=>c.indicators.map(i=>({...i,crit:c.id,std:c.std})));
+const DETAIL_KEYS = ["name","institution","level","faculty","area","assessor","start","end"];
+const STORAGE_KEY = "courseSelfAssessment.v1";
+const blank = () => ({app:"course-self-assessment",version:1,details:Object.fromEntries(DETAIL_KEYS.map(k=>[k,""])),ratings:{},overall:{},notes:{},comments:{},summary:{strengths:"",actions:""}});
+// Turn anything loaded from a file or the browser into a well-formed assessment, so bad data can't break the page.
+function normalise(data){
+  const str=v=>v==null?"":typeof v==="object"?"":String(v);
+  const obj=v=>v&&typeof v==="object"&&!Array.isArray(v)?v:{};
+  const d=obj(data),a=blank(),det=obj(d.details),sum=obj(d.summary);
+  DETAIL_KEYS.forEach(k=>a.details[k]=str(det[k]));
+  const pick=(src,ids,test)=>{const o=obj(src),out={};ids.forEach(id=>{const v=str(o[id]);if(v&&test(v))out[id]=v});return out};
+  const isR=v=>v in SCORE;
+  a.ratings=pick(d.ratings,INDS.map(i=>i.id),isR);
+  a.overall=pick(d.overall,CRITS.map(c=>c.id),isR);
+  a.notes=pick(d.notes,INDS.map(i=>i.id),()=>true);
+  a.comments=pick(d.comments,STDS.map(s=>s.n),()=>true);
+  a.summary={strengths:str(sum.strengths),actions:str(sum.actions)};
+  return a;
+}
+function isAssessment(d){return d&&typeof d==="object"&&(d.app==="course-self-assessment"||(d.ratings&&d.details))}
+function loadSaved(){
+  try{const data=JSON.parse(localStorage.getItem(STORAGE_KEY));if(isAssessment(data))return normalise(data)}catch(err){}
+  return blank();
+}
+let state = loadSaved();
+const $ = id => document.getElementById(id);
+const esc = value => String(value ?? "").replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let toastTimer;
+function toast(message){$("toast").textContent=message;$("toast").classList.remove("hidden");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.add("hidden"),3200)}
+function saveLocal(){
+  const el=$("autosave");
+  try{
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(state));
+    el.textContent="✓ Autosaved in this browser · "+new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});el.classList.remove("warn");
+  }catch(err){el.textContent="⚠ Autosave is off in this browser. Use Save to file.";el.classList.add("warn")}
+}
+
+// ---------- Screen ----------
+function rateButtons(kind,id,label){
+  return `<div class="rate" role="radiogroup" aria-label="${esc(label)}" data-${kind}="${id}">${RATINGS.map(r=>`<button type="button" role="radio" aria-checked="false" data-r="${r.k}">${r.label}</button>`).join("")}</div>`;
+}
+function renderStandards(){
+  let html="",lastDomain="";
+  STDS.forEach(s=>{
+    if(s.domain!==lastDomain){html+=`<div class="domain-label">${esc(s.domain)}</div>`;lastDomain=s.domain}
+    html+=`<section class="panel" id="std-${s.n}">
+      <div class="panel-head"><div><p class="std-kicker">Standard ${s.n}</p><h2>${esc(s.title)}</h2></div><span class="std-badge" id="badge-${s.n}"></span></div>
+      ${s.criteria.map(c=>`<div class="crit" data-crit="${c.id}">
+        <div class="crit-head"><span class="crit-id">${c.id}</span>${esc(c.text)}</div>
+        ${c.indicators.map(i=>`<div class="ind" data-ind="${i.id}">
+          <div class="ind-main"><div class="ind-text"><span class="ind-id">${i.id}</span>${esc(i.text)}</div>${rateButtons("ind",i.id,"Rating for indicator "+i.id)}</div>
+          <div class="ind-tools"><button type="button" class="abc-help" data-note-toggle="${i.id}">+ Add note</button></div>
+          <div class="ind-note hidden"><textarea aria-label="Note for indicator ${i.id}" data-note="${i.id}" placeholder="Evidence, or what needs to change"></textarea></div>
+        </div>`).join("")}
+        <div class="overall-row"><div class="lbl">Overall for ${c.id}<span class="suggest" id="sugg-${c.id}"></span></div>${rateButtons("overall",c.id,"Overall rating for criterion "+c.id)}</div>
+      </div>`).join("")}
+      <div class="field comments"><label for="c-${s.n}">Standard ${s.n} comments</label><textarea id="c-${s.n}" data-comment="${s.n}" placeholder="Patterns, strengths and concerns across this standard"></textarea></div>
+    </section>`;
+  });
+  $("standards").innerHTML=html;
+  $("stdList").innerHTML=STDS.map(s=>`<li><a href="#std-${s.n}"><div class="row"><span>${s.n}. ${esc(shortTitle(s))}</span><span id="prog-${s.n}"></span></div><div class="progress-bar" id="bar-${s.n}"></div></a></li>`).join("");
+  $("frameworkBody").innerHTML=FRAMEWORK.map(d=>`<section class="abc-type help-card"><h3>${esc(d.name)}</h3><p>${esc(d.definition)}</p>${d.standards.map(s=>`<p style="margin:10px 0 4px"><strong>Standard ${s.n}.</strong> ${esc(s.title)}</p><ul>${s.criteria.map(c=>`<li>${c.id} ${esc(c.text)}</li>`).join("")}</ul>`).join("")}</section>`).join("");
+}
+const SHORT={"1":"Positive learner experience","2":"Design supports learning","3":"Information and support","4":"Learner and teacher interaction","5":"Engaging tasks and feedback","6":"Digital technologies and literacies","7":"Available, inclusive, compliant","8":"Relevant and engaging resources"};
+const shortTitle=s=>SHORT[s.n]||s.title;
+function setRateGroup(group,value){
+  group.querySelectorAll("button").forEach(b=>{const on=b.dataset.r===value;b.setAttribute("aria-checked",on);b.className=on?"r-"+value:""});
+}
+function suggestion(c){
+  const scores=c.indicators.map(i=>state.ratings[i.id]).filter(Boolean).map(r=>SCORE[r]);
+  if(!scores.length)return null;
+  const mean=scores.reduce((a,b)=>a+b,0)/scores.length;
+  return{r:FROM_SCORE[Math.ceil(mean-0.5)],n:scores.length,of:c.indicators.length};
+}
+function updateSuggestion(c){
+  const el=$("sugg-"+c.id),s=suggestion(c);
+  if(!s){el.textContent="Rate the indicators above for a suggestion.";return}
+  const same=state.overall[c.id]===s.r;
+  el.innerHTML=`Suggested from ${s.n===s.of?"the indicators":s.n+" of "+s.of+" indicators"}: <span class="chip r-${s.r}">${R_LABEL[s.r]}</span>${same?"":` <button type="button" class="abc-help" data-use="${c.id}" data-r="${s.r}">Use</button>`}`;
+}
+function fillAll(){
+  DETAIL_KEYS.forEach(k=>$("d-"+k).value=state.details[k]||"");
+  document.querySelectorAll("[data-ind]").forEach(g=>{if(g.classList.contains("rate"))setRateGroup(g,state.ratings[g.dataset.ind])});
+  document.querySelectorAll(".rate[data-overall]").forEach(g=>setRateGroup(g,state.overall[g.dataset.overall]));
+  document.querySelectorAll("textarea[data-note]").forEach(t=>{const v=state.notes[t.dataset.note]||"";t.value=v;showNote(t.dataset.note,!!v,false)});
+  document.querySelectorAll("textarea[data-comment]").forEach(t=>t.value=state.comments[t.dataset.comment]||"");
+  $("s-strengths").value=state.summary.strengths;$("s-actions").value=state.summary.actions;
+  CRITS.forEach(updateSuggestion);
+  updateSummary();
+}
+function showNote(id,show,focus){
+  const ind=document.querySelector(`.ind[data-ind="${id}"]`),box=ind.querySelector(".ind-note"),btn=ind.querySelector("[data-note-toggle]");
+  box.classList.toggle("hidden",!show);btn.textContent=show?"Hide note":"+ Add note";
+  if(show&&focus)box.querySelector("textarea").focus();
+}
+function counts(inds){const c={Y:0,YB:0,NB:0,N:0,rated:0,total:inds.length};inds.forEach(i=>{const r=state.ratings[i.id];if(r){c[r]++;c.rated++}});return c}
+function barHtml(c){return RATINGS.map(r=>c[r.k]?`<span class="seg-${r.k}" style="width:${(c[r.k]/c.total*100).toFixed(2)}%" title="${r.label}: ${c[r.k]}"></span>`:"").join("")}
+function updateSummary(){
+  const all=counts(INDS);
+  $("ratedCount").textContent=`${all.rated} of ${all.total}`;
+  $("totalBar").innerHTML=barHtml(all);
+  $("legend").innerHTML=RATINGS.map(r=>`<div class="r-${r.k}"><span>${r.label}</span><span>${all[r.k]}</span></div>`).join("");
+  const rows=STDS.map(s=>{
+    const c=counts(INDS.filter(i=>i.std===s.n));
+    $("prog-"+s.n).textContent=`${c.rated}/${c.total}`;$("bar-"+s.n).innerHTML=barHtml(c);
+    const b=$("badge-"+s.n),ov=s.criteria.filter(x=>state.overall[x.id]).length;
+    b.textContent=`${c.rated} of ${c.total} rated · ${ov} of ${s.criteria.length} overall`;b.classList.toggle("done",c.rated===c.total&&ov===s.criteria.length);
+    return `<tr><td><a href="#std-${s.n}">Standard ${s.n}</a><br><span class="note">${esc(shortTitle(s))}</span></td>${RATINGS.map(r=>`<td class="n">${c[r.k]||""}</td>`).join("")}<td class="n">${c.total-c.rated||""}</td><td>${s.criteria.map(x=>`<span style="white-space:nowrap">${x.id} ${state.overall[x.id]?`<span class="chip r-${state.overall[x.id]}">${R_LABEL[state.overall[x.id]]}</span>`:`<span class="chip">–</span>`}</span>`).join(" ")}</td></tr>`;
+  });
+  $("summaryTable").innerHTML=`<table class="help-table"><thead><tr><th>Standard</th>${RATINGS.map(r=>`<th class="n">${r.label}</th>`).join("")}<th class="n">Not rated</th><th>Overall by criterion</th></tr></thead><tbody>${rows.join("")}</tbody></table>`;
+  const flags=INDS.filter(i=>state.ratings[i.id]==="N"||state.ratings[i.id]==="NB");
+  $("flagList").innerHTML=flags.length?`<ul class="flag-list">${flags.map(i=>`<li><span class="chip r-${state.ratings[i.id]}">${R_LABEL[state.ratings[i.id]]}</span><div><a href="#std-${i.std}" data-jump="${i.id}"><strong>${i.id}</strong></a> ${esc(i.text)}${state.notes[i.id]?`<div class="note">${esc(state.notes[i.id])}</div>`:""}</div></li>`).join("")}</ul>`:`<div class="empty">Nothing rated No or No, but${all.rated?"":" yet"}.</div>`;
+  saveLocal();
+}
+
+// ---------- Events ----------
+document.addEventListener("click",e=>{
+  const btn=e.target.closest(".rate button");
+  if(btn){
+    const g=btn.parentElement,r=btn.dataset.r;
+    if(g.dataset.ind){const id=g.dataset.ind;state.ratings[id]===r?delete state.ratings[id]:state.ratings[id]=r;setRateGroup(g,state.ratings[id]);updateSuggestion(CRITS.find(c=>c.indicators.some(i=>i.id===id)))}
+    else{const id=g.dataset.overall;state.overall[id]===r?delete state.overall[id]:state.overall[id]=r;setRateGroup(g,state.overall[id]);updateSuggestion(CRITS.find(c=>c.id===id))}
+    updateSummary();return;
+  }
+  const use=e.target.closest("[data-use]");
+  if(use){const id=use.dataset.use;state.overall[id]=use.dataset.r;setRateGroup(document.querySelector(`.rate[data-overall="${id}"]`),use.dataset.r);updateSuggestion(CRITS.find(c=>c.id===id));updateSummary();return}
+  const nt=e.target.closest("[data-note-toggle]");
+  if(nt){const id=nt.dataset.noteToggle,open=document.querySelector(`.ind[data-ind="${id}"] .ind-note`).classList.contains("hidden");showNote(id,open,open);return}
+  const jump=e.target.closest("[data-jump]");
+  if(jump){e.preventDefault();const el=document.querySelector(`.ind[data-ind="${jump.dataset.jump}"]`);el.scrollIntoView({behavior:"smooth",block:"center"});return}
+  const h=e.target.closest("[data-help]");
+  if(h){const d=$(h.dataset.help);if(d){if(d.showModal)d.showModal();else d.setAttribute("open","")}}
+});
+document.addEventListener("input",e=>{
+  const t=e.target,ds=t.dataset;
+  if(ds.detail)state.details[ds.detail]=t.value;
+  else if(ds.note){if(t.value)state.notes[ds.note]=t.value;else delete state.notes[ds.note]}
+  else if(ds.comment){if(t.value)state.comments[ds.comment]=t.value;else delete state.comments[ds.comment]}
+  else if(ds.summary)state.summary[ds.summary]=t.value;
+  else return;
+  if(ds.note)updateSummary();else saveLocal();
+});
+document.addEventListener("change",e=>{if(e.target.dataset.detail){state.details[e.target.dataset.detail]=e.target.value;saveLocal()}});
+document.querySelectorAll("dialog.abc-dialog").forEach(d=>d.addEventListener("click",e=>{if(e.target===d||e.target.closest("[data-close]"))d.close()}));
+
+function hasContent(){return JSON.stringify(state)!==JSON.stringify(blank())}
+function download(){
+  const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob),a=document.createElement("a");
+  const safe=(state.details.name||"").trim().replace(/[^\p{L}\p{N}_-]+/gu,"-").replace(/^-|-$/g,"");
+  a.href=url;a.download=`${safe?safe+"-":""}self-assessment.json`;a.click();URL.revokeObjectURL(url);toast(`Saved as ${a.download}. Check your Downloads folder.`);
+}
+$("downloadBtn").onclick=download;
+$("uploadBtn").onclick=()=>$("fileInput").click();
+$("fileInput").onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;
+  e.target.value="";
+  let next;
+  try{const data=JSON.parse(await file.text());if(!isAssessment(data))throw Error("Not an assessment");next=normalise(data)}
+  catch(err){alert("Couldn't open this file. Please choose a self-assessment .json file saved from this tool.");return}
+  if(hasContent()&&!confirm(`Open "${file.name}"? This replaces the assessment you're working on. Use Save to file first if you want to keep it.`))return;
+  state=next;fillAll();toast("Saved assessment opened.");
+};
+$("newBtn").onclick=()=>{if(!hasContent()||confirm("Start a new assessment? This clears the current one from this browser. Use Save to file first if you want to keep it.")){state=blank();fillAll();window.scrollTo(0,0)}};
+
+// ---------- Printout ----------
+const escPrint=s=>esc(s).replace(/\n/g,"<br>");
+const fmtDate=v=>{if(!v)return"";const d=new Date(v+"T00:00:00");return isNaN(d)?v:d.toLocaleDateString("en-NZ",{day:"numeric",month:"long",year:"numeric"})};
+function buildPrint(p){
+  const has=v=>String(v||"").trim()!=="";
+  const D=p.details,all=(()=>{const c={Y:0,YB:0,NB:0,N:0,rated:0};INDS.forEach(i=>{const r=p.ratings[i.id];if(r){c[r]++;c.rated++}});return c})();
+  const pair=(a,b)=>`<th>${a[0]}</th><td>${escPrint(a[1])}</td><th>${b[0]}</th><td>${escPrint(b[1])}</td>`;
+  const meta=`<table class="doc-table"><colgroup><col style="width:13%"><col style="width:37%"><col style="width:13%"><col style="width:37%"></colgroup><tbody>
+    <tr>${pair(["Course",D.name],["Institution",D.institution])}</tr>
+    <tr>${pair(["Course level",D.level],["Faculty / dept.",D.faculty])}</tr>
+    <tr>${pair(["Study area",D.area],["Self-assessor",D.assessor])}</tr>
+    <tr>${pair(["Started",fmtDate(D.start)],["Completed",fmtDate(D.end)])}</tr></tbody></table>`;
+  const rk=k=>`<span class="key r-${k}">${R_LABEL[k]}</span>`;
+  // Summary by standard
+  const sumRows=STDS.map(s=>{
+    const c={Y:0,YB:0,NB:0,N:0,rated:0};s.criteria.forEach(x=>x.indicators.forEach(i=>{const r=p.ratings[i.id];if(r){c[r]++;c.rated++}}));
+    const tot=s.criteria.reduce((a,x)=>a+x.indicators.length,0);
+    return `<tr><td><strong>${s.n}.</strong> ${esc(shortTitle(s))}</td>${RATINGS.map(r=>`<td class="n">${c[r.k]||""}</td>`).join("")}<td class="n">${tot-c.rated||""}</td><td>${s.criteria.map(x=>`<span style="white-space:nowrap;margin-right:.6em">${x.id} ${p.overall[x.id]?rk(p.overall[x.id]):"–"}</span>`).join(" ")}</td></tr>`;
+  });
+  sumRows.push(`<tr><th>Total</th>${RATINGS.map(r=>`<th class="n">${all[r.k]}</th>`).join("")}<th class="n">${INDS.length-all.rated}</th><th></th></tr>`);
+  const summary=`<table class="doc-table"><colgroup><col style="width:24%"><col style="width:6.5%"><col style="width:6.5%"><col style="width:6.5%"><col style="width:6.5%"><col style="width:7%"><col></colgroup><thead><tr><th>Standard</th>${RATINGS.map(r=>`<th class="n">${r.label}</th>`).join("")}<th class="n">Not rated</th><th>Overall rating by criterion</th></tr></thead><tbody>${sumRows.join("")}</tbody></table>`;
+  const plan=`<table class="doc-table"><thead><tr><th>Key strengths</th><th>Priority actions</th></tr></thead><tbody><tr class="tall"><td>${escPrint(p.summary.strengths)}</td><td>${escPrint(p.summary.actions)}</td></tr></tbody></table>`;
+  const flags=INDS.filter(i=>p.ratings[i.id]==="N"||p.ratings[i.id]==="NB");
+  const flagSec=flags.length?`<div class="sec"><div class="section-heading">Indicators rated No or No, but</div><table class="doc-table"><colgroup><col style="width:5em"><col><col style="width:7em"><col style="width:32%"></colgroup><thead><tr><th>#</th><th>Success indicator</th><th>Rating</th><th>Note</th></tr></thead><tbody>${flags.map(i=>`<tr><td>${i.id}</td><td>${esc(i.text)}</td><td class="r-${p.ratings[i.id]}"><strong>${R_LABEL[p.ratings[i.id]]}</strong></td><td>${escPrint(p.notes[i.id])}</td></tr>`).join("")}</tbody></table></div>`:"";
+  // Standards in full
+  const tickCells=(r)=>RATINGS.map(x=>`<td class="c tick ${r===x.k?"r-"+x.k:""}">${r===x.k?"✓":""}</td>`).join("");
+  const stdSecs=STDS.map(s=>`<div class="sec std-sec">
+    <div class="section-heading"><small>${esc(s.domain)}</small>Standard ${s.n}</div>
+    <p class="lead">${esc(s.title)}</p>
+    <table class="doc-table"><colgroup><col><col style="width:5.6em"><col style="width:5.6em"><col style="width:5.6em"><col style="width:5.6em"></colgroup>
+    <thead><tr><th>Performance criteria and success indicators</th>${RATINGS.map(r=>`<th class="c">${r.label}</th>`).join("")}</tr></thead>
+    ${s.criteria.map(c=>`<tbody class="crit-body"><tr class="crit-row"><td colspan="5">${c.id} ${esc(c.text)}</td></tr>
+      ${c.indicators.map(i=>`<tr><td><span class="ind-n">${i.id}</span>${esc(i.text)}${has(p.notes[i.id])?`<span class="p-note">Note: ${escPrint(p.notes[i.id])}</span>`:""}</td>${tickCells(p.ratings[i.id])}</tr>`).join("")}
+      <tr class="ov-row"><td style="text-align:right">Overall for ${c.id}</td>${tickCells(p.overall[c.id])}</tr></tbody>`).join("")}
+    </table>
+    <div class="keep"><table class="doc-table"><thead><tr><th>Standard ${s.n} comments</th></tr></thead><tbody><tr class="tall"><td>${escPrint(p.comments[s.n])}</td></tr></tbody></table></div></div>`).join("");
+  return `<div class="doc-head"><div><p class="doc-kicker">Course quality self-assessment</p><h1 class="doc-title">${esc(D.name||"Untitled course")}</h1></div>
+    <div class="doc-time">Indicators rated<strong>${all.rated} of ${INDS.length}</strong>${has(D.end)?"Completed "+esc(fmtDate(D.end)):""}</div></div>
+    ${meta}
+    <div class="sec keep"><div class="section-heading">Summary</div>${summary}<div class="small">Rating key: ${RATINGS.map(r=>rk(r.k)).join(" ")}</div></div>
+    <div class="sec keep"><div class="section-heading">Action plan</div>${plan}</div>
+    ${flagSec}
+    ${stdSecs}`;
+}
+function printDoc(){
+  const root=$("printRoot");root.innerHTML=buildPrint(state);
+  const cssStr=v=>'"'+String(v||"").replace(/[\\"]/g,"\\$&").replace(/[\n\r]/g," ")+'"';
+  let st=$("printPageStyle");if(!st){st=document.createElement("style");st.id="printPageStyle";document.head.appendChild(st)}
+  st.textContent=`@page{@bottom-left{content:${cssStr(["Course self-assessment",state.details.name].filter(Boolean).join(" · "))};font:7pt Arial,sans-serif;color:#667680}@bottom-right{content:"Page " counter(page) " of " counter(pages);font:7pt Arial,sans-serif;color:#667680}}`;
+}
+window.addEventListener("beforeprint",printDoc);
+$("printBtn").onclick=()=>{printDoc();window.print()};
+// If the tool is open in another tab, both tabs autosave to the same place, so warn.
+window.addEventListener("storage",e=>{if(e.key!==STORAGE_KEY)return;const el=$("autosave");el.textContent="⚠ Changed in another tab. The last tab you work in is the one kept.";el.classList.add("warn")});
+renderStandards();fillAll();
+</script>
+</body>
+</html>

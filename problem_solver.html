@@ -1,0 +1,724 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Problem Solver · PROBED</title>
+<style>
+:root{--ink:#172b3a;--muted:#637381;--line:#d8e0e6;--paper:#fff;--bg:#f3f6f8;--blue:#174d6b;--blue2:#e8f1f6;--accent:#287a65;--danger:#a33b3b;--shadow:0 8px 28px rgba(20,43,58,.08)}
+*{box-sizing:border-box}
+html{scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.topbar{background:#102f43;color:#fff;padding:16px max(22px,calc((100vw - 1320px)/2));display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{font-weight:750;letter-spacing:.01em;font-size:18px}.brand small{display:block;color:#c1d3dd;font-size:12px;font-weight:450;margin-top:2px}
+.top-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:flex-end}
+.topbar{position:sticky;top:0;z-index:10}
+.autosave{font-size:12px;color:#c1d3dd;white-space:nowrap}.autosave.warn{color:#ffd59a}
+.btn-group{display:flex}.btn-group .btn{border-radius:0;margin-left:-1px}.btn-group .btn:first-child{border-radius:7px 0 0 7px;margin-left:0}.btn-group .btn:last-child{border-radius:0 7px 7px 0}
+.howto{margin:0 0 10px;font-size:13px}.howto dt{font-weight:700;margin-top:9px}.howto dd{margin:2px 0 0;color:var(--muted)}
+.shell{max-width:1320px;margin:28px auto;padding:0 22px;display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:22px;align-items:start}
+main{min-width:0}.intro{margin:0 0 18px}.intro h1{font-size:26px;margin:0 0 5px;letter-spacing:-.025em}.intro p{margin:0;color:var(--muted)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:21px;margin-bottom:16px;box-shadow:0 2px 8px rgba(20,43,58,.025)}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.panel h2{font-size:17px;margin:0}.hint{color:var(--muted);font-size:12px;margin:4px 0 0}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.field{min-width:0}.field label{display:block;font-size:12px;font-weight:700;color:#4c606e;margin:0 0 5px}
+.field input,.field textarea,.field select{width:100%;border:1px solid #cbd6de;border-radius:7px;padding:9px 10px;background:#fff;color:var(--ink);outline:none}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:#397c9e;box-shadow:0 0 0 3px #e1eff5}
+.field textarea{min-height:72px;resize:vertical}
+.span-2{grid-column:span 2}.span-3{grid-column:span 3}.span-4{grid-column:span 4}.span-6{grid-column:span 6}
+.item-list{display:grid;gap:10px}
+.item{border:1px solid var(--line);border-radius:9px;padding:13px;background:#fcfdfe}
+.item-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.item-title{font-size:13px;font-weight:750;color:#345264}
+.item-actions{display:flex;gap:5px}
+.icon-btn{border:1px solid var(--line);background:#fff;border-radius:6px;padding:5px 8px;color:#526775;font-size:12px}
+.icon-btn:hover{background:#eef4f7}
+.btn{border:1px solid transparent;border-radius:7px;padding:9px 13px;font-weight:650;font-size:13px}
+.btn-primary{background:#1b5878;color:#fff}.btn-primary:hover{background:#12435e}
+.btn-light{background:#fff;border-color:#cbd6de;color:#244356}.btn-light:hover{background:#f1f6f8}
+.btn-danger{background:#fff;border-color:#e5caca;color:var(--danger)}
+.btn-small{padding:7px 10px;font-size:12px}
+.add-row{margin-top:10px}
+.side{position:sticky;top:96px}.side .panel{padding:18px}
+.side h3{font-size:14px;margin:0 0 10px}.side p{font-size:13px;color:var(--muted);margin:0 0 12px}
+.side .btn{width:100%;margin:4px 0}
+.stat{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:9px 0;font-size:13px}.stat strong{font-variant-numeric:tabular-nums}
+.abc-key{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.key{font-size:11px;padding:6px 8px;border-radius:5px;font-weight:650}
+.Acq{background:#e4edf8}.Inv{background:#e9e2f5}.Prac{background:#e0f0e7}.Disc{background:#fff0d9}.Collab{background:#f8e1e7}.Prod{background:#dff0f0}
+.note{font-size:12px;color:var(--muted);line-height:1.5}
+.abc-help{background:none;border:0;padding:0;color:#1b5878;font-size:12px;font-weight:650;text-decoration:underline;cursor:pointer}
+.label-row{display:flex;justify-content:space-between;align-items:baseline;gap:6px}.label-row label{margin-bottom:5px}
+.abc-dialog{width:min(880px,calc(100vw - 32px));max-height:calc(100vh - 40px);border:0;border-radius:14px;padding:0;color:var(--ink);box-shadow:0 18px 60px rgba(10,30,45,.3)}
+.abc-dialog-body{padding:22px}
+.abc-dialog::backdrop{background:rgba(16,47,67,.45)}
+.abc-dialog-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:14px}
+.abc-dialog h2{margin:0 0 6px;font-size:20px}.abc-dialog-head p{margin:0;color:var(--muted);font-size:13px}
+.abc-types{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.abc-type{border-radius:10px;padding:13px 15px}.abc-type h3{margin:0 0 6px;font-size:15px}.abc-type p{margin:0 0 8px;font-size:13px}
+.abc-type ul{margin:0;padding-left:18px;font-size:13px}.abc-type li{margin-bottom:3px}
+.abc-label{font-size:11px!important;font-weight:750;text-transform:uppercase;letter-spacing:.04em;color:#4c606e;margin:0 0 4px!important}
+.abc-foot{margin:14px 0 0}
+.help-card{background:#f5f8fa;border:1px solid var(--line)}.span-all{grid-column:1/-1}
+.help-table{width:100%;border-collapse:collapse;font-size:13px;background:#fff}
+.help-table th,.help-table td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}.help-table th{background:#eaf0f3;font-size:12px}
+.hint .abc-help{margin-left:6px}
+@media(max-width:700px){.abc-types{grid-template-columns:1fr}}
+.time-status{margin-top:10px;border-radius:8px;padding:9px 11px;font-size:13px;line-height:1.4;background:#eef2f5;color:#4c606e}
+.time-status strong{display:block;font-size:14px}
+.time-bar{height:6px;border-radius:3px;background:rgba(0,0,0,.08);margin-top:7px;overflow:hidden}.time-bar span{display:block;height:100%;background:currentColor;border-radius:3px}
+.time-badge{font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px;white-space:nowrap;background:#eef2f5;color:#4c606e}
+.panel-head .head-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.ok{background:#e3f2ec!important;color:#1f6b55!important}.under{background:#fff3d6!important;color:#8a5a00!important}.over{background:#fbe5e5!important;color:#a33b3b!important}
+.field-note{font-size:11.5px;margin:4px 0 0;color:var(--muted)}.field-note.bad{color:#a33b3b}
+.hidden{display:none!important}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#173d52;color:white;padding:10px 15px;border-radius:8px;box-shadow:var(--shadow);font-size:13px;z-index:20}
+@media(max-width:900px){.shell{grid-template-columns:1fr}.side{position:static}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.span-2,.span-3,.span-4{grid-column:span 2}.span-6{grid-column:span 2}}
+@media(max-width:560px){.topbar{align-items:flex-start;flex-direction:column;position:static}.top-actions{justify-content:flex-start}.shell{padding:0 12px;margin:18px auto}.panel{padding:15px}.grid{grid-template-columns:1fr}.span-2,.span-3,.span-4,.span-6{grid-column:span 1}}
+/* Print document. Styles are scoped to #printRoot and also apply on screen (off-screen) so the layout can be measured before printing. */
+#printRoot{display:none;font:var(--pf,9pt)/1.28 Arial,Helvetica,sans-serif;color:#172b3a;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#printRoot.measuring{display:block;position:absolute;left:-99999px;top:0;width:273mm;background:#fff}
+#printRoot *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#printRoot .doc-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2em;margin:0 0 .7em;border-bottom:2px solid #163d55;padding-bottom:.4em}
+#printRoot .doc-title{font-size:2em;font-weight:700;margin:0;color:#163d55;line-height:1.15}
+#printRoot .doc-kicker{font-size:.85em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#536572;margin:0 0 .2em}
+#printRoot .doc-time{font-size:.95em;color:#536572;white-space:nowrap;text-align:right}
+#printRoot .doc-time strong{display:block;font-size:1.5em;color:#163d55}
+#printRoot .time-flag{display:inline-block;margin-top:.2em;font-size:.9em;font-weight:700;padding:.1em .6em;border-radius:1em}
+#printRoot .doc-table{width:100%;border-collapse:collapse;table-layout:fixed;margin:0 0 .6em}
+#printRoot .doc-table th,#printRoot .doc-table td{border:1px solid #8b98a1;padding:.45em .6em;vertical-align:top;overflow-wrap:anywhere;text-align:left}
+#printRoot .doc-table thead th{background:#e6eef2;font-weight:700;font-size:.92em}
+#printRoot .doc-table tbody th{background:#f3f6f8}
+#printRoot .sec{margin-top:.75em}
+#printRoot .sec.keep{break-inside:avoid;page-break-inside:avoid}
+#printRoot .section-heading{font-size:1.12em;font-weight:700;color:#173f58;margin:0 0 .35em;border-bottom:1px solid #9eabb3;padding-bottom:.2em;break-after:avoid;page-break-after:avoid}
+#printRoot .lead{font-size:.9em;color:#445762;margin:0 0 .35em;break-after:avoid}
+#printRoot .small{font-size:.88em;color:#445762}
+#printRoot .two-col{display:grid;grid-template-columns:1.25fr 1fr;gap:0 1.4em;align-items:start}
+#printRoot .two-col>div>.sec:first-child{margin-top:.75em}
+#printRoot .doc-table .num{width:2.4em;text-align:center}
+#printRoot .doc-table .abc-cell{font-weight:700;text-align:center}
+#printRoot .doc-table .time-cell{text-align:right;white-space:nowrap}
+#printRoot .abc-Acq{background:#e4edf8}#printRoot .abc-Inv{background:#e9e2f5}#printRoot .abc-Prac{background:#e0f0e7}#printRoot .abc-Disc{background:#fff0d9}#printRoot .abc-Collab{background:#f8e1e7}#printRoot .abc-Prod{background:#dff0f0}
+#printRoot .key{display:inline-block;padding:.1em .45em;border-radius:3px;margin-right:.3em;font-weight:700}
+#printRoot tr{break-inside:avoid;page-break-inside:avoid}
+#printRoot thead{display:table-header-group}
+#printRoot .reflection-table td{height:5.5em}
+#printRoot .muted-print{color:#6d7880;font-style:italic}
+@page{size:A4 landscape;margin:10mm 12mm 13mm}
+@media print{
+  body{background:#fff}
+  .topbar,.shell,.toast,.abc-dialog{display:none!important}
+  #printRoot{display:block!important}
+}
+/* Problem solver additions */
+.step-badge{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;font-weight:800;font-size:16px;color:#fff;flex:none}
+.step-title{display:flex;gap:12px;align-items:flex-start}
+.sP{background:#1b5878}.sR{background:#5a4a8a}.sO{background:#287a65}.sB{background:#a3661b}.sE{background:#a33b5a}.sD{background:#355e75}
+.sub-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:18px 0 8px}
+.sub-head h3{font-size:14px;margin:0;color:#345264}
+.sub-head .hint{margin:2px 0 0}
+.item.compact{padding:10px 12px}.item.compact .item-top{margin-bottom:6px}
+.check-row{display:flex;gap:6px;align-items:center;font-size:12px;color:#526775;font-weight:650}
+.empty{border:1px dashed #cbd6de;border-radius:9px;padding:12px 14px;color:var(--muted);font-size:13px;background:#fcfdfe}
+.matrix-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:9px}
+.matrix{width:100%;border-collapse:collapse;font-size:13px;background:#fff}
+.matrix th,.matrix td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:middle}
+.matrix tr>*:last-child{border-right:0}.matrix tbody tr:last-child>*{border-bottom:0}
+.matrix thead th{background:#eaf0f3;font-size:12px;color:#345264;min-width:110px}
+.matrix thead th:first-child{min-width:200px}
+.matrix select{width:100%;border:1px solid #cbd6de;border-radius:6px;padding:5px 6px;background:#fff;font-size:12.5px}
+.matrix .score{font-weight:750;white-space:nowrap;text-align:center;font-variant-numeric:tabular-nums}
+.matrix .pick{text-align:center;white-space:nowrap}
+.matrix tr.chosen td{background:#fff7e8}
+.score-bar{height:5px;border-radius:3px;background:#e6ecf0;margin-top:4px;overflow:hidden}.score-bar span{display:block;height:100%;background:#a3661b}
+.v-yes{background:#e3f2ec!important}.v-partly{background:#fff3d6!important}.v-no{background:#fbe5e5!important}
+.progress-step{display:flex;gap:10px;align-items:flex-start;border-top:1px solid var(--line);padding:9px 0;font-size:13px;text-decoration:none;color:inherit}
+.progress-step:hover .ps-name{text-decoration:underline}
+.progress-step .step-badge{width:24px;height:24px;font-size:13px;border-radius:6px}
+.ps-name{font-weight:700;display:block}.ps-detail{color:var(--muted);font-size:12px}
+.ps-tick{margin-left:auto;font-weight:800;color:#1f6b55}
+.nudges{margin-top:10px;display:grid;gap:6px}
+.nudge{border-radius:8px;padding:8px 10px;font-size:12.5px;line-height:1.4;background:#fff3d6;color:#6b4700}
+.nudge.good{background:#e3f2ec;color:#1f6b55}
+.dodont{display:grid;gap:8px;font-size:12.5px}.dodont ul{margin:3px 0 0;padding-left:17px;color:var(--muted)}.dodont li{margin-bottom:2px}
+.callout{border-left:4px solid #355e75;background:#f0f5f8;border-radius:0 9px 9px 0;padding:12px 14px;margin-top:14px}
+.callout h3{margin:0 0 4px;font-size:14px;color:#355e75}
+/* Print additions */
+#printRoot .letter{display:inline-block;width:1.45em;height:1.45em;line-height:1.45em;text-align:center;border-radius:.25em;color:#fff;font-weight:800;margin-right:.45em}
+#printRoot .sP{background:#1b5878}#printRoot .sR{background:#5a4a8a}#printRoot .sO{background:#287a65}#printRoot .sB{background:#a3661b}#printRoot .sE{background:#a33b5a}#printRoot .sD{background:#355e75}
+#printRoot .two-col{grid-template-columns:1fr 1fr}
+#printRoot .note-line{font-size:.92em;margin:.1em 0 .35em}
+#printRoot .note-line strong{color:#173f58}
+#printRoot .v-yes{background:#e3f2ec}#printRoot .v-partly{background:#fff3d6}#printRoot .v-no{background:#fbe5e5}
+#printRoot .mx td{text-align:center}#printRoot .mx td.opt{text-align:left}
+#printRoot tr.chosen td.opt{font-weight:700}
+#printRoot .star{color:#a3661b;font-weight:800}
+#printRoot .do-next{border:1.5px solid #355e75;background:#f0f5f8;border-radius:.4em;padding:.5em .7em;margin-top:.2em}
+#printRoot .do-next .section-heading{border:0;margin-bottom:.2em;padding:0}
+#printRoot .best-box{border:1.5px solid #a3661b;background:#fff7e8;border-radius:.4em;padding:.45em .7em;margin:.1em 0 .5em}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">Problem Solver <small>Guided problem solving · PROBED</small></div>
+  <div class="top-actions">
+    <span class="autosave" id="autosave" role="status" title="Your work is saved automatically in this browser as you type.">✓ Autosaved in this browser</span>
+    <div class="btn-group" role="group" aria-label="Session file">
+      <button class="btn btn-light" id="newBtn" title="Clear the form and start a new problem">New problem</button>
+      <button class="btn btn-light" id="uploadBtn" title="Open a .json file you saved earlier">Open saved file</button>
+      <button class="btn btn-light" id="downloadBtn" title="Download this work as a .json file you can reopen later">Save to file</button>
+    </div>
+    <button class="btn btn-primary" id="printBtn" title="Open the formatted A4 summary. Choose Save as PDF in the print dialog for a PDF.">Print or save PDF</button>
+    <input type="file" id="fileInput" accept=".json,application/json" class="hidden">
+  </div>
+</header>
+
+<div class="shell">
+<main>
+  <div class="intro"><h1>Work through a problem</h1><p>Move through the five steps in order: Problem, Reality, Options, Best options and Execution. The printed summary is built automatically from what you enter.</p></div>
+
+  <section class="panel" id="secDetails">
+    <div class="panel-head"><div><h2>Session details</h2><p class="hint">Who is working on this, and when. Use it on your own or with a team. <button type="button" class="abc-help" data-help="facilitatorDialog">Running a team session</button></p></div></div>
+    <div class="grid">
+      <div class="field span-4"><label for="title">Session title</label><input id="title" placeholder="e.g. Improving tutorial attendance in first-year chemistry"></div>
+      <div class="field span-2"><label for="date">Date</label><input id="date" placeholder="e.g. 18 December 2026"></div>
+      <div class="field span-2"><label for="facilitator">Facilitator</label><input id="facilitator" placeholder="Name"></div>
+      <div class="field span-4"><label for="participants">Participants</label><input id="participants" placeholder="Names or roles, or leave blank if working alone"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="secP">
+    <div class="panel-head"><div class="step-title"><span class="step-badge sP">P</span><div><h2>1. Problem</h2><p class="hint">Briefly state the problem or challenge. Don't spend too long here: the next step will sharpen it. <button type="button" class="abc-help" data-help="problemDialog">How to state a problem</button></p></div></div></div>
+    <div class="grid">
+      <div class="field span-6"><label for="problem">Problem statement</label><textarea id="problem" placeholder="What exactly is the issue we need to solve?"></textarea></div>
+      <div class="field span-6"><label for="scope">Scope (optional)</label><textarea id="scope" style="min-height:54px" placeholder="Is this one problem, or does it need breaking up? What is in and out of scope?"></textarea></div>
+    </div>
+  </section>
+
+  <section class="panel" id="secR">
+    <div class="panel-head"><div class="step-title"><span class="step-badge sR">R</span><div><h2>2. Reality</h2><p class="hint">Get to the heart of the matter. List the realities: the effects, causes, conditions and constraints that shape the problem. <button type="button" class="abc-help" data-help="realityDialog">Prompts for exploring reality</button></p></div></div><button class="btn btn-light btn-small" id="addReality">+ Add reality</button></div>
+    <div class="item-list" id="realities"></div>
+    <div class="grid" style="margin-top:14px">
+      <div class="field span-6"><label for="missing">Whose realities are we considering? What's missing?</label><textarea id="missing" style="min-height:54px" placeholder="e.g. We've heard from staff but not from students who stopped attending."></textarea></div>
+    </div>
+    <div class="callout">
+      <h3>Rewrite the problem as a SMARTA goal</h3>
+      <p class="hint" style="margin:0 0 8px">Now that you understand the reality, turn the problem into a goal that is Specific, Measurable, Achievable, Realistic, Time-bound and Agreed. <button type="button" class="abc-help" data-help="smartaDialog">What is SMARTA?</button></p>
+      <div class="field"><label for="goal" class="hidden">SMARTA goal</label><textarea id="goal" aria-label="SMARTA goal" placeholder="e.g. By the end of Semester 1 2027, raise average attendance at first-year chemistry tutorials from 55% to 75%, as agreed by the teaching team."></textarea></div>
+    </div>
+  </section>
+
+  <section class="panel" id="secO">
+    <div class="panel-head"><div class="step-title"><span class="step-badge sO">O</span><div><h2>3. Options</h2><p class="hint">Brainstorm every option without judging them yet. Aim for a mix of conventional, bold and wild ideas. <button type="button" class="abc-help" data-help="optionsDialog">Brainstorming tips</button></p></div></div><button class="btn btn-light btn-small" id="addOption">+ Add option</button></div>
+    <div class="item-list" id="options"></div>
+    <div class="grid" style="margin-top:14px">
+      <div class="field span-6"><label for="assumptions">What assumptions are holding us back?</label><textarea id="assumptions" style="min-height:54px" placeholder="e.g. We assume tutorials have to be on Friday afternoons."></textarea></div>
+    </div>
+  </section>
+
+  <section class="panel" id="secB">
+    <div class="panel-head"><div class="step-title"><span class="step-badge sB">B</span><div><h2>4. Best options</h2><p class="hint">Decide the criteria your best option must meet, then test the shortlisted options against them. <button type="button" class="abc-help" data-help="bestDialog">Choosing criteria</button></p></div></div><button class="btn btn-light btn-small" id="addCriterion">+ Add criterion</button></div>
+    <div class="item-list" id="criteria"></div>
+    <div class="sub-head"><div><h3>Compare the options</h3><p class="hint" id="matrixHint">Rate each option against each criterion, then tick the best one or more.</p></div></div>
+    <div id="matrix"></div>
+    <div class="grid" style="margin-top:14px">
+      <div class="field span-6"><label for="bestOption">Our best option</label><textarea id="bestOption" placeholder="Describe the option you've chosen. Can you combine options to make it stronger?"></textarea></div>
+      <div class="field span-6"><label for="rationale">Why this option?</label><textarea id="rationale" style="min-height:54px" placeholder="Which criteria does it meet best? What trade-offs did you accept?"></textarea></div>
+    </div>
+  </section>
+
+  <section class="panel" id="secE">
+    <div class="panel-head"><div class="step-title"><span class="step-badge sE">E</span><div><h2>5. Execution</h2><p class="hint">Plan what's needed to carry out the best option: what, who, when, and the resources and support required. <button type="button" class="abc-help" data-help="executionDialog">Planning for execution</button></p></div></div><button class="btn btn-light btn-small" id="addAction">+ Add action</button></div>
+    <div class="item-list" id="actions"></div>
+    <div class="grid" style="margin-top:14px">
+      <div class="field span-2"><label for="champion">Champion</label><input id="champion" placeholder="Who keeps this moving?"></div>
+      <div class="field span-4"><label for="success">What will success look like?</label><input id="success" placeholder="e.g. Attendance at 75% or above for three weeks in a row"></div>
+      <div class="field span-6"><label for="review">How and when will we check progress?</label><textarea id="review" style="min-height:54px" placeholder="e.g. Review attendance data at the week 6 team meeting and adjust the pilot."></textarea></div>
+    </div>
+    <div class="callout">
+      <h3><span class="step-badge sD" style="width:22px;height:22px;font-size:12px;border-radius:5px;margin-right:6px;vertical-align:-4px">D</span>Do next</h3>
+      <p class="hint" style="margin:0 0 8px">Commit to the first steps. Decide exactly when they'll happen.</p>
+      <div class="field"><textarea id="doNext" aria-label="Do next" placeholder="e.g. Sam emails the timetabling office on Monday 12 January. Priya drafts the student survey by Friday 16 January."></textarea></div>
+    </div>
+  </section>
+</main>
+
+<aside class="side">
+  <section class="panel">
+    <h3>Progress</h3>
+    <p>Work through the steps in order. Select a step to jump to it.</p>
+    <div id="progress"></div>
+    <div id="nudges" class="nudges" role="status"></div>
+  </section>
+  <section class="panel">
+    <h3>Saving, opening and printing</h3>
+    <p>Everything is in the bar at the top of the page.</p>
+    <dl class="howto">
+      <dt>Autosave</dt><dd>Your work saves in this browser as you type. Come back on the same computer and browser and it will still be here.</dd>
+      <dt>Save to file</dt><dd>Downloads your work as a .json file. Keep it, email it, or use it on another computer.</dd>
+      <dt>Open saved file</dt><dd>Loads a .json file you saved earlier so you can keep editing.</dd>
+      <dt>Print or save PDF</dt><dd>Opens a formatted A4 summary you can share or present. For a PDF, choose "Save as PDF" in the print dialog. A PDF can't be reopened for editing, so use Save to file as well.</dd>
+    </dl>
+    <p class="note">Nothing is sent to a server.</p>
+  </section>
+  <section class="panel">
+    <h3>Facilitation reminders</h3>
+    <div class="dodont">
+      <div><strong>Do</strong><ul><li>Record all discussion where everyone can see it.</li><li>Take enough time to explore Reality in detail.</li><li>Write the SMARTA goal.</li></ul></div>
+      <div><strong>Don't</strong><ul><li>Spend too long on the problem statement.</li><li>Settle for "status quo" options only.</li><li>Leave without a plan that says who does what, by when.</li></ul></div>
+    </div>
+    <button class="btn btn-light" type="button" data-help="facilitatorDialog" style="margin-top:10px">Running a team session</button>
+    <p class="note" style="margin-top:8px">Based on the PROBED collaborative problem solving tool from Think One Team.</p>
+  </section>
+</aside>
+</div>
+
+<div id="printRoot" aria-hidden="true"></div>
+
+<dialog id="problemDialog" class="abc-dialog" aria-labelledby="problemDialogTitle"><div class="abc-dialog-body">
+  <div class="abc-dialog-head">
+    <div><h2 id="problemDialogTitle">P · Stating the problem</h2>
+    <p>Write down the core problem or challenge in a sentence or two. It doesn't need to be perfect: you'll sharpen it into a goal after exploring the Reality. In a team, try to agree on one shared statement so everyone is working on the same thing.</p></div>
+    <button type="button" class="icon-btn abc-close" data-close aria-label="Close">✕</button>
+  </div>
+  <div class="abc-types">
+    <section class="abc-type help-card"><h3>Questions to ask</h3>
+      <ul><li>What is the core problem or challenge we want to work through?</li>
+      <li>Is this one problem, or do we need to break it up and take one part at a time?</li>
+      <li>Who is affected, and how do we know it's a problem?</li>
+      <li>What is in scope, and what is outside our influence?</li></ul></section>
+    <section class="abc-type help-card"><h3>Keep it moving</h3>
+      <ul><li>Describe the problem, not a solution in disguise ("we need a new LMS" is a solution).</li>
+      <li>Avoid blaming people. Focus on the situation.</li>
+      <li>If the group gets stuck wordsmithing, write a rough version and move on to Reality.</li></ul></section>
+    <section class="abc-type help-card span-all"><h3>Weak and stronger examples</h3>
+      <table class="help-table"><thead><tr><th>Weak</th><th>Stronger</th></tr></thead><tbody>
+      <tr><td>Students don't engage.</td><td>Fewer than half of first-year chemistry students attend Friday tutorials after week 4.</td></tr>
+      <tr><td>We need a new marking system.</td><td>Marking turnaround for the 300-level capstone regularly exceeds the three-week policy, and students say feedback arrives too late to use.</td></tr>
+      <tr><td>Placements are a mess.</td><td>Late placement confirmations mean many student teachers can't contact their associate teacher before the placement begins.</td></tr>
+      </tbody></table></section>
+  </div>
+</div></dialog>
+
+<dialog id="realityDialog" class="abc-dialog" aria-labelledby="realityDialogTitle"><div class="abc-dialog-body">
+  <div class="abc-dialog-head">
+    <div><h2 id="realityDialogTitle">R · Exploring the reality</h2>
+    <p>This is usually the most valuable step, so give it time. Brainstorm a list of "realities": the facts, effects, causes, conditions and constraints that surround the problem. Write one reality per item and tag it if that helps you see the pattern.</p></div>
+    <button type="button" class="icon-btn abc-close" data-close aria-label="Close">✕</button>
+  </div>
+  <div class="abc-types">
+    <section class="abc-type help-card"><h3>Questions to ask</h3>
+      <ul><li><strong>Effects:</strong> what are the key effects of this problem, in the past, now and in future?</li>
+      <li><strong>Causes:</strong> what seems to have caused it? Keep asking "why?".</li>
+      <li><strong>Constraints:</strong> what rules, budgets, timetables or policies limit what we can do?</li>
+      <li><strong>Context:</strong> what else is going on that shapes the problem?</li></ul></section>
+    <section class="abc-type help-card"><h3>Look from several angles</h3>
+      <ul><li><strong>Structural:</strong> timetables, workloads, systems, physical spaces.</li>
+      <li><strong>Cultural:</strong> norms, expectations, "how we do things here".</li>
+      <li><strong>Emotional:</strong> confidence, belonging, stress, motivation.</li>
+      <li><strong>Technical:</strong> tools, platforms, skills.</li>
+      <li><strong>Policy:</strong> university, faculty or programme rules.</li></ul></section>
+    <section class="abc-type help-card span-all"><h3>Whose realities?</h3>
+      <p>Check whose views are on the list. Have you heard from students, sessional staff, professional staff, Māori and Pacific students, or others affected? If a perspective is missing, note it and plan how to gather it, for example with a short survey or a conversation.</p>
+      <p>Finally, use what you've learned to rewrite the problem statement as a SMARTA goal.</p></section>
+  </div>
+</div></dialog>
+
+<dialog id="smartaDialog" class="abc-dialog" aria-labelledby="smartaDialogTitle"><div class="abc-dialog-body">
+  <div class="abc-dialog-head">
+    <div><h2 id="smartaDialogTitle">Writing a SMARTA goal</h2>
+    <p>A SMARTA goal turns the problem into something you can act on and know when you've achieved. It is SMART with an extra A for Agreed, so the people who need to act have signed up to it.</p></div>
+    <button type="button" class="icon-btn abc-close" data-close aria-label="Close">✕</button>
+  </div>
+  <div class="abc-types">
+    <section class="abc-type help-card span-all">
+      <table class="help-table"><thead><tr><th>Letter</th><th>Ask yourself</th></tr></thead><tbody>
+      <tr><td><strong>S</strong>pecific</td><td>Is it clear exactly what will change, and for whom?</td></tr>
+      <tr><td><strong>M</strong>easurable</td><td>How will we know? What will we count, observe or ask?</td></tr>
+      <tr><td><strong>A</strong>chievable</td><td>Can it be done with the people, time and resources available?</td></tr>
+      <tr><td><strong>R</strong>ealistic</td><td>Does it fit the realities we listed, including the constraints?</td></tr>
+      <tr><td><strong>T</strong>ime-bound</td><td>By when?</td></tr>
+      <tr><td><strong>A</strong>greed</td><td>Have the people who need to act agreed to it?</td></tr>
+      </tbody></table></section>
+    <section class="abc-type help-card span-all"><h3>Example</h3>
+      <p><strong>Problem:</strong> Fewer than half of first-year chemistry students attend Friday tutorials after week 4.</p>
+      <p style="margin:0"><strong>SMARTA goal:</strong> By the end of Semester 1 2027, raise average attendance at first-year chemistry tutorials from 55% to 75%, with a plan agreed by the course coordinator and tutors at the February planning meeting.</p></section>
+  </div>
+</div></dialog>
+
+<dialog id="optionsDialog" class="abc-dialog" aria-labelledby="optionsDialogTitle"><div class="abc-dialog-body">
+  <div class="abc-dialog-head">
+    <div><h2 id="optionsDialogTitle">O · Brainstorming options</h2>
+    <p>Unleash your creativity. Generate as many options as you can before judging any of them. Quantity first: the best ideas often come after the obvious ones are out of the way.</p></div>
+    <button type="button" class="icon-btn abc-close" data-close aria-label="Close">✕</button>
+  </div>
+  <div class="abc-types">
+    <section class="abc-type help-card"><h3>Conventional, bold and wild</h3>
+      <ul><li><strong>Conventional:</strong> sensible, familiar fixes. "Move the tutorial to a better time slot."</li>
+      <li><strong>Bold:</strong> a real stretch that changes how things work. "Replace tutorials with weekly team-based problem sessions in lectures."</li>
+      <li><strong>Wild:</strong> left-field ideas that break the rules. "Students run the tutorials and earn credit for it." Wild ideas often lead to workable bold ones.</li></ul></section>
+    <section class="abc-type help-card"><h3>Think at three levels</h3>
+      <ul><li><strong>Individual:</strong> what can one teacher directly try or change? Think quick wins, longer-term changes and innovations.</li>
+      <li><strong>Team / programme:</strong> what could a department or programme team do together, through coordination or local policy?</li>
+      <li><strong>Faculty / university:</strong> what needs system-level action, policy or resources? Consider scalability and equity.</li></ul></section>
+    <section class="abc-type help-card span-all"><h3>Brainstorming rules</h3>
+      <ul><li>No criticism yet. Evaluating comes in the next step.</li>
+      <li>Build on each other's ideas ("yes, and…").</li>
+      <li>Ask what assumptions are holding you back, then try an option that breaks one.</li>
+      <li>Tick <strong>Shortlist</strong> on the options worth comparing in step 4.</li></ul></section>
+  </div>
+</div></dialog>
+
+<dialog id="bestDialog" class="abc-dialog" aria-labelledby="bestDialogTitle"><div class="abc-dialog-body">
+  <div class="abc-dialog-head">
+    <div><h2 id="bestDialogTitle">B · Refining the best options</h2>
+    <p>First agree the criteria or tests your best option must meet. Then check each shortlisted option against them. The scores help the conversation, but the decision is yours: talk through the trade-offs.</p></div>
+    <button type="button" class="icon-btn abc-close" data-close aria-label="Close">✕</button>
+  </div>
+  <div class="abc-types">
+    <section class="abc-type help-card"><h3>Common criteria</h3>
+      <ul><li><strong>Impact:</strong> how much will it move us towards the SMARTA goal?</li>
+      <li><strong>Time:</strong> can it be done in the time frame?</li>
+      <li><strong>Cost:</strong> money, workload and other resources.</li>
+      <li><strong>Ease of implementation:</strong> who needs to agree? What could block it?</li>
+      <li><strong>Alignment with values:</strong> does it fit our teaching principles, and Te Tiriti o Waitangi commitments?</li>
+      <li><strong>Equity:</strong> who benefits, and who might be left out?</li></ul></section>
+    <section class="abc-type help-card"><h3>Using the comparison table</h3>
+      <ul><li>Rate each option as <strong>Meets</strong> (2 points), <strong>Partly</strong> (1) or <strong>Doesn't</strong> (0) for each criterion.</li>
+      <li>The score is a guide. An option that fails a must-have criterion may still be out.</li>
+      <li>Tick <strong>Best</strong> on the option or options you choose.</li>
+      <li>In a group, you could dot-vote first and then rate only the top few.</li></ul></section>
+    <section class="abc-type help-card span-all"><h3>Combine to make it stronger</h3>
+      <p>Often the best option is a blend. A quick win can start now while a bolder change is piloted. Describe the combined option in <strong>Our best option</strong>, and say why in <strong>Why this option?</strong></p></section>
+  </div>
+</div></dialog>
+
+<dialog id="executionDialog" class="abc-dialog" aria-labelledby="executionDialogTitle"><div class="abc-dialog-body">
+  <div class="abc-dialog-head">
+    <div><h2 id="executionDialogTitle">E · Planning for execution</h2>
+    <p>A good plan says what will happen, who is responsible, when, and how they'll get the resources and support they need. Don't leave without clear accountability and time frames.</p></div>
+    <button type="button" class="icon-btn abc-close" data-close aria-label="Close">✕</button>
+  </div>
+  <div class="abc-types">
+    <section class="abc-type help-card"><h3>For each action</h3>
+      <ul><li><strong>What:</strong> a concrete step someone can start, not a vague intention.</li>
+      <li><strong>Who:</strong> one named owner, even when several people help.</li>
+      <li><strong>When:</strong> a date or week, not "soon".</li>
+      <li><strong>Resources and support:</strong> time, budget, approvals, data, people.</li></ul></section>
+    <section class="abc-type help-card"><h3>Around the plan</h3>
+      <ul><li>Name a <strong>champion</strong> who keeps the work moving.</li>
+      <li>Say what <strong>success will look like</strong>, linked to the SMARTA goal.</li>
+      <li>Consider a <strong>pilot</strong> before a full roll-out.</li>
+      <li>Build in a <strong>feedback loop</strong>: when will you check progress and adjust?</li></ul></section>
+    <section class="abc-type help-card span-all"><h3>Do next</h3>
+      <p>Finish by committing to the very first steps and exactly when you'll take them. A plan with a first step in the diary this week is far more likely to happen.</p>
+      <table class="help-table"><thead><tr><th>What</th><th>Who</th><th>When</th><th>Resources and support</th></tr></thead><tbody>
+      <tr><td>Request a Tuesday morning slot for tutorials in Semester 1</td><td>Course coordinator</td><td>By 16 January</td><td>Timetabling office, head of department sign-off</td></tr>
+      <tr><td>Survey students on barriers to attending</td><td>Tutor team lead</td><td>Weeks 2–3</td><td>Survey tool, 10 minutes of lecture time</td></tr>
+      </tbody></table></section>
+  </div>
+</div></dialog>
+
+<dialog id="facilitatorDialog" class="abc-dialog" aria-labelledby="facilitatorDialogTitle"><div class="abc-dialog-body">
+  <div class="abc-dialog-head">
+    <div><h2 id="facilitatorDialogTitle">Leading a collaborative problem solving session</h2>
+    <p>PROBED works on your own, but it's especially useful with a team. These steps help a team session go well.</p></div>
+    <button type="button" class="icon-btn abc-close" data-close aria-label="Close">✕</button>
+  </div>
+  <div class="abc-types">
+    <section class="abc-type help-card span-all"><h3>Before, during and after</h3>
+      <table class="help-table"><thead><tr><th>Stage</th><th>What to do</th></tr></thead><tbody>
+      <tr><td>1. Identify the issue</td><td>Choose an issue of shared concern. For a first session, pick one with a likely quick win.</td></tr>
+      <tr><td>2. Prepare</td><td>Get the right people, data and venue. Bring a diverse group. Allow enough time: most issues need more than one session.</td></tr>
+      <tr><td>3. Facilitate</td><td>Work through PROBED together using this tool, on a shared screen or alongside a whiteboard.</td></tr>
+      <tr><td>4. Implement</td><td>Carry out the shared plan, with clear roles and responsibilities, including a champion.</td></tr>
+      <tr><td>5. Debrief</td><td>Meet afterwards to capture what you learned, and what you'd do differently.</td></tr>
+      </tbody></table></section>
+    <section class="abc-type help-card"><h3>Do</h3>
+      <ul><li>Record all discussion visibly, on a flip chart, whiteboard or this tool on a shared screen.</li>
+      <li>Have someone act as scribe, and rotate the role.</li>
+      <li>Make sure everyone can see the PROBED steps.</li>
+      <li>Take enough time to explore Reality in detail.</li></ul></section>
+    <section class="abc-type help-card"><h3>Don't</h3>
+      <ul><li>Spend too long on the problem statement. Move on to Reality.</li>
+      <li>Forget to write the SMARTA goal.</li>
+      <li>Settle for status quo options only.</li>
+      <li>Leave without an execution plan with accountability and time frames.</li></ul></section>
+  </div>
+  <p class="note abc-foot">Tip: print the summary at the end of the session and share it with everyone who took part.</p>
+</div></dialog>
+
+<div id="toast" class="toast hidden" role="status"></div>
+<script>
+const KINDS=["Effect","Cause","Constraint","Context"];
+const LEVELS=["Individual","Team / programme","Faculty / university"];
+const IDEAS=["Conventional","Bold","Wild"];
+const RATINGS={yes:"Meets",partly:"Partly",no:"Doesn't"};
+const POINTS={yes:2,partly:1,no:0};
+const TEXT_FIELDS=["title","date","facilitator","participants","problem","scope","missing","goal","assumptions","bestOption","rationale","champion","success","review","doNext"];
+const uid=()=>Math.random().toString(36).slice(2,9);
+const newOption=()=>({id:uid(),text:"",level:"",kind:"",shortlist:false,chosen:false,ratings:{}});
+const blank=()=>{const p={tool:"probed",version:1};TEXT_FIELDS.forEach(k=>p[k]="");p.realities=[{text:"",kind:""}];p.options=[newOption()];p.criteria=[];p.actions=[{what:"",who:"",when:"",support:""}];return p};
+const STORAGE_KEY="problemSolver.session.v1";
+// Turn anything loaded from a file or the browser into well-formed data, so bad data can't break the page.
+function normalise(data){
+  const str=v=>v==null?"":typeof v==="object"?"":String(v);
+  const obj=v=>v&&typeof v==="object"&&!Array.isArray(v)?v:{};
+  const arr=v=>Array.isArray(v)?v:[];
+  const d=obj(data),p={tool:"probed",version:1};
+  TEXT_FIELDS.forEach(k=>p[k]=str(d[k]));
+  const pick=(v,list)=>list.includes(v)?v:"";
+  p.realities=arr(d.realities).map(x=>{const o=obj(typeof x==="string"?{text:x}:x);return{text:str(o.text),kind:pick(o.kind,KINDS)}});
+  const seen=new Set(),cleanId=v=>{let id=str(v).replace(/[^a-z0-9]/gi,"").slice(0,20)||uid();while(seen.has(id))id=uid();seen.add(id);return id};
+  p.criteria=arr(d.criteria).map(x=>{const o=obj(typeof x==="string"?{text:x}:x);return{id:cleanId(o.id),text:str(o.text)}});
+  p.options=arr(d.options).map(x=>{const o=obj(typeof x==="string"?{text:x}:x),r=obj(o.ratings),ratings={};
+    p.criteria.forEach(c=>{if(RATINGS[r[c.id]])ratings[c.id]=r[c.id]});
+    return{id:cleanId(o.id),text:str(o.text),level:pick(o.level,LEVELS),kind:pick(o.kind,IDEAS),shortlist:o.shortlist===true,chosen:o.chosen===true,ratings}});
+  p.actions=arr(d.actions).map(x=>{const o=obj(x);return{what:str(o.what),who:str(o.who),when:str(o.when),support:str(o.support)}});
+  return p;
+}
+const looksValid=d=>d&&typeof d==="object"&&(d.tool==="probed"||Array.isArray(d.realities));
+function loadSaved(){
+  try{const data=JSON.parse(localStorage.getItem(STORAGE_KEY));if(looksValid(data))return normalise(data)}catch(err){}
+  return blank();
+}
+function saveLocal(){
+  const el=document.getElementById("autosave");
+  try{
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(plan));
+    if(el){el.textContent="✓ Autosaved in this browser · "+new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});el.classList.remove("warn")}
+  }catch(err){
+    if(el){el.textContent="⚠ Autosave is off in this browser. Use Save to file.";el.classList.add("warn")}
+  }
+}
+let plan=loadSaved();
+const $=id=>document.getElementById(id);
+const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const has=v=>String(v||"").trim()!=="";
+let toastTimer;
+function toast(message){$("toast").textContent=message;$("toast").classList.remove("hidden");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.add("hidden"),3200)}
+function setFields(){TEXT_FIELDS.forEach(k=>$(k).value=plan[k]||"");renderAll()}
+function syncFields(){TEXT_FIELDS.forEach(k=>plan[k]=$(k).value);updateSummary()}
+
+const moveBtns=`<button class="icon-btn" data-action="up" title="Move up" aria-label="Move up">↑</button><button class="icon-btn" data-action="down" title="Move down" aria-label="Move down">↓</button>`;
+const removeBtn=`<button class="icon-btn" data-action="remove" title="Remove">Remove</button>`;
+const selectHtml=(label,key,value,list,emptyText)=>`<select aria-label="${esc(label)}" data-key="${key}"><option value="">${emptyText}</option>${list.map(x=>`<option ${value===x?"selected":""} value="${esc(x)}">${esc(x)}</option>`).join("")}</select>`;
+function renderRealities(){
+  $("realities").innerHTML=plan.realities.length?plan.realities.map((r,i)=>`<div class="item compact" data-index="${i}">
+    <div class="item-top"><span class="item-title">Reality ${i+1}</span><div class="item-actions">${moveBtns}${removeBtn}</div></div>
+    <div class="grid"><div class="field span-4"><textarea style="min-height:54px" aria-label="Reality ${i+1}" data-key="text" placeholder="e.g. Tutorials clash with part-time work for many students">${esc(r.text)}</textarea></div>
+    <div class="field span-2"><label>Type (optional)</label>${selectHtml(`Reality ${i+1} type`,"kind",r.kind,KINDS,"Not sorted")}</div></div></div>`).join(""):`<div class="empty">No realities yet. Select <strong>+ Add reality</strong> to start the list.</div>`;
+}
+function renderOptions(){
+  $("options").innerHTML=plan.options.length?plan.options.map((o,i)=>`<div class="item compact" data-index="${i}">
+    <div class="item-top"><span class="item-title">Option ${i+1}</span><div class="item-actions"><label class="check-row" title="Compare this option in step 4"><input type="checkbox" data-key="shortlist" ${o.shortlist?"checked":""}> Shortlist</label>&nbsp;${moveBtns}${removeBtn}</div></div>
+    <div class="grid"><div class="field span-3"><textarea style="min-height:54px" aria-label="Option ${i+1}" data-key="text" placeholder="Describe the idea">${esc(o.text)}</textarea></div>
+    <div class="field span-1"><label>Idea type</label>${selectHtml(`Option ${i+1} idea type`,"kind",o.kind,IDEAS,"—")}</div>
+    <div class="field span-2"><label>Level</label>${selectHtml(`Option ${i+1} level`,"level",o.level,LEVELS,"—")}</div></div></div>`).join(""):`<div class="empty">No options yet. Select <strong>+ Add option</strong> and get every idea down.</div>`;
+}
+function renderCriteria(){
+  $("criteria").innerHTML=plan.criteria.length?plan.criteria.map((c,i)=>`<div class="item compact" data-index="${i}">
+    <div class="item-top"><span class="item-title">Criterion ${i+1}</span><div class="item-actions">${moveBtns}${removeBtn}</div></div>
+    <div class="field"><input aria-label="Criterion ${i+1}" data-key="text" value="${esc(c.text)}" placeholder="e.g. Can start in Semester 1 / No extra cost / Improves equity"></div></div>`).join(""):`<div class="empty">No criteria yet. Select <strong>+ Add criterion</strong>, for example impact, time, cost or ease of implementation.</div>`;
+}
+const critLabel=(c,i)=>has(c.text)?c.text:`Criterion ${i+1}`;
+const optLabel=o=>has(o.text)?o.text:`Option ${plan.options.indexOf(o)+1}`;
+function compared(p){const s=p.options.filter(o=>o.shortlist);return s.length?s:p.options.filter(o=>has(o.text))}
+function scoreOf(o,crits){return crits.reduce((s,c)=>s+(POINTS[o.ratings[c.id]]||0),0)}
+function renderMatrix(){
+  const opts=compared(plan),crits=plan.criteria,shortlisted=plan.options.some(o=>o.shortlist);
+  $("matrixHint").textContent=shortlisted?"Showing your shortlisted options. Rate each against each criterion, then tick the best one or more.":"Showing all options. Tick Shortlist on options in step 3 to compare just those.";
+  if(!opts.length){$("matrix").innerHTML=`<div class="empty">Add some options in step 3 to compare them here.</div>`;return}
+  const max=crits.length*2;
+  $("matrix").innerHTML=`<div class="matrix-wrap"><table class="matrix"><thead><tr><th>Option</th>${crits.map((c,i)=>`<th>${esc(critLabel(c,i))}</th>`).join("")}${crits.length?`<th style="min-width:70px;text-align:center">Score</th>`:""}<th style="min-width:60px;text-align:center">Best</th></tr></thead><tbody>
+  ${opts.map(o=>{const sc=scoreOf(o,crits);return `<tr data-opt="${o.id}" class="${o.chosen?"chosen":""}"><td>${esc(optLabel(o))}</td>${crits.map((c,i)=>{const v=o.ratings[c.id]||"";return `<td class="${v?"v-"+v:""}"><select data-crit="${c.id}" aria-label="${esc(optLabel(o))}: ${esc(critLabel(c,i))}"><option value="">—</option>${Object.entries(RATINGS).map(([k,t])=>`<option value="${k}" ${v===k?"selected":""}>${t}</option>`).join("")}</select></td>`}).join("")}${crits.length?`<td class="score">${sc} / ${max}<div class="score-bar"><span style="width:${max?Math.round(sc/max*100):0}%"></span></div></td>`:""}<td class="pick"><input type="checkbox" data-chosen aria-label="Choose ${esc(optLabel(o))} as a best option" ${o.chosen?"checked":""}></td></tr>`}).join("")}
+  </tbody></table></div>${crits.length?"":`<p class="field-note">Add criteria above to rate the options against them.</p>`}`;
+}
+function renderActions(){
+  $("actions").innerHTML=plan.actions.length?plan.actions.map((a,i)=>`<div class="item" data-index="${i}">
+    <div class="item-top"><span class="item-title">Action ${i+1}</span><div class="item-actions">${moveBtns}<button class="icon-btn" data-action="duplicate" title="Duplicate">Duplicate</button>${removeBtn}</div></div>
+    <div class="grid">
+      <div class="field span-3"><label>What</label><textarea aria-label="Action ${i+1} what" data-key="what" style="min-height:54px" placeholder="What needs to happen?">${esc(a.what)}</textarea></div>
+      <div class="field span-3"><label>Resources and support</label><textarea aria-label="Action ${i+1} resources and support" data-key="support" style="min-height:54px" placeholder="What's needed, and how will we get it?">${esc(a.support)}</textarea></div>
+      <div class="field span-3"><label>Who</label><input aria-label="Action ${i+1} who" data-key="who" value="${esc(a.who)}" placeholder="Person responsible"></div>
+      <div class="field span-3"><label>When</label><input aria-label="Action ${i+1} when" data-key="when" value="${esc(a.when)}" placeholder="Date or week"></div>
+    </div></div>`).join(""):`<div class="empty">No actions yet. Select <strong>+ Add action</strong>.</div>`;
+}
+function renderAll(){renderRealities();renderOptions();renderCriteria();renderMatrix();renderActions();updateSummary()}
+
+function stepStatus(p){
+  const R=p.realities.filter(r=>has(r.text)),O=p.options.filter(o=>has(o.text)),C=p.criteria.filter(c=>has(c.text)),chosen=p.options.filter(o=>o.chosen),A=p.actions.filter(a=>has(a.what));
+  return[
+    {l:"P",n:"Problem",href:"secP",done:has(p.problem),d:has(p.problem)?"Problem stated":"Not started"},
+    {l:"R",n:"Reality",href:"secR",done:R.length>0&&has(p.goal),d:`${R.length} ${R.length===1?"reality":"realities"} · SMARTA goal ${has(p.goal)?"written":"not yet"}`},
+    {l:"O",n:"Options",href:"secO",done:O.length>=3,d:`${O.length} option${O.length===1?"":"s"}${O.length?` · ${O.filter(o=>o.shortlist).length} shortlisted`:""}`},
+    {l:"B",n:"Best options",href:"secB",done:(chosen.length>0||has(p.bestOption)),d:`${C.length} criteri${C.length===1?"on":"a"} · ${chosen.length||(has(p.bestOption)?1:0)} chosen`},
+    {l:"E",n:"Execution",href:"secE",done:A.length>0&&has(p.doNext),d:`${A.length} action${A.length===1?"":"s"} · Do next ${has(p.doNext)?"set":"not yet"}`}
+  ];
+}
+function nudges(p){
+  const out=[],R=p.realities.filter(r=>has(r.text)),O=p.options.filter(o=>has(o.text)),A=p.actions.filter(a=>has(a.what));
+  if(!has(p.problem))return[{t:"Start with a short problem statement in step 1. A rough version is fine."}];
+  if(R.length<3)out.push({t:"Spend time on Reality. Most good solutions come from understanding effects and causes well."});
+  else if(!R.some(r=>r.kind==="Cause"))out.push({t:"None of your realities is tagged as a cause yet. What seems to have caused the problem?"});
+  if(R.length&&!has(p.goal))out.push({t:"Don't forget to rewrite the problem as a SMARTA goal at the end of step 2."});
+  if(O.length>=3&&!O.some(o=>o.kind==="Bold"||o.kind==="Wild"))out.push({t:"Your options look conventional. Add at least one bold or wild idea before choosing."});
+  if(O.length&&p.criteria.filter(c=>has(c.text)).length===0)out.push({t:"Agree some criteria in step 4 before choosing the best option."});
+  const noOwner=A.filter(a=>!has(a.who)||!has(a.when)).length;
+  if(noOwner)out.push({t:`${noOwner} action${noOwner===1?" needs":"s need"} a who and a when.`});
+  if(A.length&&!has(p.doNext))out.push({t:"Finish with Do next: commit to the first steps and when you'll take them."});
+  if(!out.length&&stepStatus(p).every(s=>s.done))out.push({t:"✓ All five steps are complete. Print or save the summary to share it.",good:true});
+  return out.slice(0,3);
+}
+function updateSummary(){
+  $("progress").innerHTML=stepStatus(plan).map(s=>`<a class="progress-step" href="#${s.href}"><span class="step-badge s${s.l}">${s.l}</span><span><span class="ps-name">${s.n}</span><span class="ps-detail">${esc(s.d)}</span></span>${s.done?`<span class="ps-tick" aria-label="Done">✓</span>`:""}</a>`).join("");
+  $("nudges").innerHTML=nudges(plan).map(n=>`<div class="nudge ${n.good?"good":""}">${esc(n.t)}</div>`).join("");
+  saveLocal();
+}
+
+function handleList(container,key,afterChange){
+  const set=e=>{
+    const item=e.target.closest(".item");if(!item||!e.target.dataset.key)return;
+    const obj=plan[key][Number(item.dataset.index)],k=e.target.dataset.key;
+    obj[k]=e.target.type==="checkbox"?e.target.checked:e.target.value;
+    if(afterChange)afterChange(k);updateSummary();
+  };
+  $(container).addEventListener("input",set);
+  $(container).addEventListener("change",set);
+  $(container).addEventListener("click",e=>{
+    const b=e.target.closest("button[data-action]");if(!b)return;
+    const i=Number(b.closest(".item").dataset.index),action=b.dataset.action,list=plan[key];
+    if(action==="remove")list.splice(i,1);
+    if(action==="up"&&i>0)[list[i-1],list[i]]=[list[i],list[i-1]];
+    if(action==="down"&&i<list.length-1)[list[i+1],list[i]]=[list[i],list[i+1]];
+    if(action==="duplicate")list.splice(i+1,0,{...list[i]});
+    renderAll();
+  });
+}
+// Option and criterion text appears in the comparison table, so refresh it (without stealing focus from the field being typed in).
+let matrixTimer;const refreshMatrix=()=>{clearTimeout(matrixTimer);matrixTimer=setTimeout(renderMatrix,250)};
+handleList("realities","realities");
+handleList("options","options",k=>{if(k==="shortlist")renderMatrix();else if(k==="text")refreshMatrix()});
+handleList("criteria","criteria",refreshMatrix);
+handleList("actions","actions");
+$("matrix").addEventListener("change",e=>{
+  const row=e.target.closest("tr[data-opt]");if(!row)return;
+  const o=plan.options.find(x=>x.id===row.dataset.opt);if(!o)return;
+  if(e.target.dataset.crit){const v=e.target.value;if(v)o.ratings[e.target.dataset.crit]=v;else delete o.ratings[e.target.dataset.crit]}
+  if(e.target.hasAttribute("data-chosen"))o.chosen=e.target.checked;
+  renderMatrix();updateSummary();
+});
+const addTo=(key,obj)=>{plan[key].push(obj);renderAll();const items=$(key).querySelectorAll(".item");const last=items[items.length-1];if(last){const f=last.querySelector("textarea,input:not([type=checkbox])");if(f)f.focus()}};
+$("addReality").onclick=()=>addTo("realities",{text:"",kind:""});
+$("addOption").onclick=()=>addTo("options",newOption());
+$("addCriterion").onclick=()=>addTo("criteria",{id:uid(),text:""});
+$("addAction").onclick=()=>addTo("actions",{what:"",who:"",when:"",support:""});
+TEXT_FIELDS.forEach(k=>$(k).addEventListener("input",syncFields));
+
+function collect(){syncFields();return JSON.parse(JSON.stringify(plan))}
+function download(){
+  const data=collect(),blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob),a=document.createElement("a");
+  const safe=(data.title||"problem-solving").trim().replace(/[^\p{L}\p{N}_-]+/gu,"-").replace(/^-|-$/g,"").slice(0,60);
+  a.href=url;a.download=`${safe||"problem-solving"}.json`;a.click();URL.revokeObjectURL(url);toast(`Saved as ${a.download}. Check your Downloads folder.`);
+}
+$("downloadBtn").onclick=download;
+$("uploadBtn").onclick=()=>$("fileInput").click();
+$("fileInput").onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;
+  e.target.value="";
+  let next;
+  try{const data=JSON.parse(await file.text());if(!looksValid(data))throw Error("Not a problem solver file");next=normalise(data)}
+  catch(err){alert("Couldn't open this file. Please choose a .json file saved from this Problem Solver.");return}
+  if(hasContent()&&!confirm(`Open "${file.name}"? This replaces the work on screen. Use Save to file first if you want to keep it.`))return;
+  plan=next;setFields();toast("Saved file opened.");
+};
+function hasContent(){syncFields();const strip=p=>JSON.stringify(p,(k,v)=>k==="id"?undefined:v);return strip(plan)!==strip(blank())}
+$("newBtn").onclick=()=>{if(!hasContent()||confirm("Start a new problem? This clears the current work from this browser. Use Save to file first if you want to keep it.")){plan=blank();setFields();window.scrollTo(0,0)}};
+
+// ---------- Print summary ----------
+function escPrint(s){return esc(s).replace(/\n/g,"<br>")}
+function table(headers,rows,cls="",widths=null){
+  const cols=widths?`<colgroup>${widths.map(w=>`<col style="width:${w}">`).join("")}</colgroup>`:"";
+  return `<table class="doc-table ${cls}">${cols}<thead><tr>${headers.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table>`;
+}
+const heading=(l,t)=>`<div class="section-heading"><span class="letter s${l}">${l}</span>${t}</div>`;
+const noneRow=(cols,t)=>[`<tr><td colspan="${cols}" class="muted-print">${t}</td></tr>`];
+function buildPrint(p,layout){
+  // Details: only the columns that have something in them
+  const metaCells=[["Facilitator",p.facilitator],["Participants",p.participants]].filter(c=>has(c[1]));
+  const meta=metaCells.length?table(metaCells.map(c=>c[0]),[`<tr>${metaCells.map(c=>`<td>${escPrint(c[1])}</td>`).join("")}</tr>`],"meta",metaCells.length===2?["25%","75%"]:null):"";
+  // P
+  const pCols=[["Problem statement",p.problem]].concat(has(p.scope)?[["Scope",p.scope]]:[]).concat([["Goal (SMARTA)",p.goal]]);
+  const secP=`<div class="sec keep">${heading("P","Problem")}${table(pCols.map(c=>c[0]),[`<tr>${pCols.map(c=>`<td>${has(c[1])?escPrint(c[1]):'<span class="muted-print">Not written yet.</span>'}</td>`).join("")}</tr>`])}</div>`;
+  // R
+  const R=p.realities.filter(r=>has(r.text)),showKind=R.some(r=>r.kind);
+  const secR=`<div class="sec keep">${heading("R","Reality")}${table(["#","Reality"].concat(showKind?["Type"]:[]),R.length?R.map((r,i)=>`<tr><td class="num">${i+1}</td><td>${escPrint(r.text)}</td>${showKind?`<td>${esc(r.kind)}</td>`:""}</tr>`):noneRow(2+showKind,"No realities entered."),"",["2.4em","auto"].concat(showKind?["7em"]:[]))}${has(p.missing)?`<p class="note-line"><strong>Whose realities / what's missing:</strong> ${escPrint(p.missing)}</p>`:""}</div>`;
+  // O
+  const O=p.options.filter(o=>has(o.text)),showIdea=O.some(o=>o.kind),showLevel=O.some(o=>o.level);
+  const oHead=["#","Option"].concat(showIdea?["Idea"]:[],showLevel?["Level"]:[]);
+  const secO=`<div class="sec keep">${heading("O","Options")}${table(oHead,O.length?O.map((o,i)=>`<tr><td class="num">${i+1}</td><td>${escPrint(o.text)}${o.chosen?' <span class="star">★</span>':""}</td>${showIdea?`<td>${esc(o.kind)}</td>`:""}${showLevel?`<td>${esc(o.level)}</td>`:""}</tr>`):noneRow(oHead.length,"No options entered."),"",["2.4em","auto"].concat(showIdea?["8.2em"]:[],showLevel?["9em"]:[]))}${has(p.assumptions)?`<p class="note-line"><strong>Assumptions holding us back:</strong> ${escPrint(p.assumptions)}</p>`:""}</div>`;
+  // B
+  const crits=p.criteria.map((c,i)=>({...c,label:critLabel(c,i)})).filter(c=>has(c.text)||p.options.some(o=>o.ratings[c.id]));
+  const comp=compared(p).filter(o=>has(o.text)||o.chosen),max=crits.length*2;
+  let matrix="";
+  if(comp.length&&crits.length){
+    const head=["Option"].concat(crits.map(c=>escPrint(c.label)),["Score"]);
+    const w=["30%"].concat(crits.map(()=>(62/crits.length).toFixed(1)+"%"),["8%"]);
+    matrix=table(head,comp.map(o=>`<tr class="${o.chosen?"chosen":""}"><td class="opt">${o.chosen?'<span class="star">★</span> ':""}${escPrint(o.text)}</td>${crits.map(c=>{const v=o.ratings[c.id]||"";return `<td class="${v?"v-"+v:""}">${v?RATINGS[v]:""}</td>`}).join("")}<td><strong>${scoreOf(o,crits)}</strong> / ${max}</td></tr>`),"mx",w)+`<p class="small" style="margin:-.3em 0 .5em">Meets = 2, Partly = 1, Doesn't = 0.${comp.some(o=>o.chosen)?' <span class="star">★</span> chosen as best option.':""}</p>`;
+  }else if(crits.length){
+    matrix=`<p class="note-line"><strong>Criteria:</strong> ${crits.map(c=>escPrint(c.label)).join("; ")}</p>`;
+  }
+  const chosenList=p.options.filter(o=>o.chosen&&has(o.text));
+  const bestText=has(p.bestOption)?escPrint(p.bestOption):chosenList.length?chosenList.map(o=>escPrint(o.text)).join("<br>"):'<span class="muted-print">Not chosen yet.</span>';
+  const secB=`<div class="sec keep">${heading("B","Best options")}${matrix}<div class="best-box"><strong>Our best option:</strong> ${bestText}${has(p.rationale)?`<div style="margin-top:.25em"><strong>Why:</strong> ${escPrint(p.rationale)}</div>`:""}</div></div>`;
+  // E
+  const A=p.actions.filter(a=>has(a.what)||has(a.who)||has(a.when)||has(a.support));
+  const extra=[["Champion",p.champion],["What success looks like",p.success],["Progress check",p.review]].filter(c=>has(c[1]));
+  const secE=`<div class="sec keep" id="pExec">${heading("E","Execution")}${table(["#","What","Who","When","Resources and support"],A.length?A.map((a,i)=>`<tr><td class="num">${i+1}</td><td>${escPrint(a.what)}</td><td>${escPrint(a.who)}</td><td>${escPrint(a.when)}</td><td>${escPrint(a.support)}</td></tr>`):noneRow(5,"No actions entered."),"",["2.4em","34%","14%","13%","auto"])}${extra.length?table(extra.map(c=>c[0]),[`<tr>${extra.map(c=>`<td>${escPrint(c[1])}</td>`).join("")}</tr>`]):""}
+    <div class="do-next">${heading("D","Do next")}${has(p.doNext)?escPrint(p.doNext):'<span class="muted-print">First steps not set yet.</span>'}</div></div>`;
+  const middle=layout==="two-col"?`<div class="two-col"><div>${secR}</div><div>${secO}</div></div>`:secR+secO;
+  return `<div class="print-page">
+    <div class="doc-head"><div><p class="doc-kicker">PROBED problem solving</p><h1 class="doc-title">${esc(p.title||"Untitled problem")}</h1></div>${has(p.date)?`<div class="doc-time">Date<strong>${esc(p.date)}</strong></div>`:""}</div>
+    ${meta}${secP}${middle}${secB}${secE}
+  </div>`;
+}
+const MM=96/25.4,PAGE_H=(210-10-13)*MM; // printable height of A4 landscape in CSS px
+function printDoc(){
+  const p=collect(),root=$("printRoot");
+  root.classList.add("measuring");
+  const measure=()=>root.scrollHeight;
+  const setFont=pt=>root.style.setProperty("--pf",pt+"pt");
+  // 1. Reality and Options side by side when they're short, stacked when long.
+  setFont(9);root.innerHTML=buildPrint(p,"two-col");
+  const twoCol=root.querySelector(".two-col");
+  const layout=twoCol&&twoCol.offsetHeight<PAGE_H*0.45?"two-col":"stacked";
+  if(layout==="stacked")root.innerHTML=buildPrint(p,"stacked");
+  // 2. Use the largest text size (10.5pt down to 7.5pt) that fits on one page; otherwise 8.5pt and let it flow.
+  const fits=pt=>{setFont(pt);return measure()<=PAGE_H*0.97};
+  setFont([10.5,10,9.5,9,8.5,8,7.5].find(fits)||8.5);
+  // 3. Keep sections whole where they fit on a page; let long ones flow across pages.
+  root.querySelectorAll(".sec").forEach(s=>{if(s.offsetHeight>PAGE_H*0.85)s.classList.remove("keep")});
+  root.classList.remove("measuring");
+  const cssStr=v=>'"'+String(v||"").replace(/[\\"]/g,"\\$&").replace(/[\n\r]/g," ")+'"';
+  let st=$("printPageStyle");if(!st){st=document.createElement("style");st.id="printPageStyle";document.head.appendChild(st)}
+  st.textContent=`@page{@bottom-left{content:${cssStr(["PROBED",p.title].filter(Boolean).join(" · "))};font:7pt Arial,sans-serif;color:#667680}@bottom-right{content:"Page " counter(page) " of " counter(pages);font:7pt Arial,sans-serif;color:#667680}}`;
+}
+window.addEventListener("beforeprint",printDoc);
+$("printBtn").onclick=()=>{printDoc();window.print()};
+// Help pop-ups: any element with data-help="<dialog id>" opens that dialog.
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-help]");if(!b)return;
+  const d=$(b.dataset.help);if(!d)return;
+  if(d.showModal)d.showModal();else d.setAttribute("open","");
+});
+document.querySelectorAll("dialog.abc-dialog").forEach(d=>d.addEventListener("click",e=>{if(e.target===d||e.target.closest("[data-close]"))d.close()}));
+// If the tool is open in another tab, both tabs autosave to the same place, so warn.
+window.addEventListener("storage",e=>{if(e.key!==STORAGE_KEY)return;const el=$("autosave");el.textContent="⚠ Changed in another tab. The last tab you type in is the one kept.";el.classList.add("warn")});
+setFields();
+</script>
+</body>
+</html>

@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teaching and Learning Toolbox · Learning and design roadmap</title>
+<style>
+:root{--ink:#172b3a;--muted:#637381;--line:#d8e0e6;--paper:#fff;--bg:#f3f6f8;--blue:#174d6b;--blue2:#e8f1f6;--accent:#287a65;--shadow:0 8px 28px rgba(20,43,58,.08)}
+*{box-sizing:border-box}
+html{scroll-padding-top:150px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:#1b5878}
+.topbar{background:#102f43;color:#fff;padding:16px max(22px,calc((100vw - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{font-weight:750;letter-spacing:.01em;font-size:18px}.brand small{display:block;color:#c1d3dd;font-size:12px;font-weight:450;margin-top:2px}
+.top-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:flex-end}
+.btn{display:inline-block;border:1px solid transparent;border-radius:7px;padding:9px 13px;font-weight:650;font-size:13px;text-decoration:none;cursor:pointer;font-family:inherit}
+.btn-light{background:#fff;border-color:#cbd6de;color:#244356}.btn-light:hover{background:#f1f6f8}
+.btn-primary{background:#1b5878;color:#fff}.btn-primary:hover{background:#12435e}
+.shell{max-width:1180px;margin:28px auto;padding:0 22px}
+.intro{margin:0 0 18px}.intro h1{font-size:26px;margin:0 0 5px;letter-spacing:-.025em}.intro p{margin:0;color:var(--muted);max-width:780px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:21px;margin-bottom:16px;box-shadow:0 2px 8px rgba(20,43,58,.025)}
+.panel h2{font-size:17px;margin:0}.hint{color:var(--muted);font-size:12px;margin:4px 0 0}
+
+/* Roadmap strip */
+.roadmap{position:sticky;top:0;z-index:10;background:var(--bg);padding:12px 0 10px;margin-bottom:6px}
+.road{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));position:relative}
+.road::before{content:"";position:absolute;left:7.14%;right:7.14%;top:19px;height:4px;border-radius:2px;background:repeating-linear-gradient(90deg,#9fb6c4 0 12px,transparent 12px 20px)}
+.road li{text-align:center;position:relative}
+.road a{display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:var(--ink);padding:0 4px}
+.road .pin{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:750;font-size:16px;color:#fff;background:var(--c);border:3px solid var(--bg);box-shadow:0 0 0 2px var(--c);transition:transform .15s}
+.road a:hover .pin,.road a.active .pin{transform:scale(1.12)}
+.road .lbl{font-size:13px;font-weight:700;line-height:1.2}
+.road .sub{font-size:11px;color:var(--muted);line-height:1.25}
+.road a.active .lbl{color:var(--c)}
+
+/* Stages */
+.stage{border-left:6px solid var(--c);padding:0;overflow:hidden}
+.stage-head{display:flex;gap:14px;align-items:flex-start;padding:19px 21px 14px;background:linear-gradient(90deg,var(--t),#fff 70%)}
+.stage-num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:750}
+.stage-head h2{font-size:19px;letter-spacing:-.01em}
+.stage-head p{margin:3px 0 0;color:#405463;font-size:14px;max-width:760px}
+.stage-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;padding:6px 21px 21px}
+.col-title{font-size:11px;font-weight:750;text-transform:uppercase;letter-spacing:.05em;color:#4c606e;margin:10px 0 8px}
+.signposts{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.signposts li{position:relative;padding:0 0 0 20px;font-size:13.5px}
+.signposts li::before{content:"";position:absolute;left:2px;top:6px;width:9px;height:9px;border-radius:2px;background:var(--c);transform:rotate(45deg)}
+.signposts strong{display:block;font-size:13.5px}
+.signposts span{color:#4f6370}
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.tool{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:9px;padding:12px 13px;background:#fcfdfe;text-decoration:none;color:var(--ink);transition:border-color .15s,box-shadow .15s,transform .15s}
+.tool:hover{border-color:#8fb3c7;box-shadow:var(--shadow);transform:translateY(-1px)}
+.tool .name{font-weight:750;font-size:14px;color:#173f58}
+.tool .what{font-size:12.5px;color:var(--muted);margin:3px 0 8px;flex:1}
+.tool .go{font-size:12px;font-weight:700;color:#1b5878}
+.tool .when{display:inline-block;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--c);margin-bottom:3px}
+.extra{font-size:12px;margin:8px 0 0;color:var(--muted)}
+.celebrate{text-align:center;padding:18px 10px 6px;font-size:14px;color:#405463}
+.placeholder{border:1.5px dashed #b9c8d2;border-radius:9px;padding:14px;color:var(--muted);font-size:13px;background:#fafcfd}
+.celebrate .big{font-size:38px;line-height:1;margin-bottom:6px}
+
+/* All tools */
+.all{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px}
+.all th,.all td{border-bottom:1px solid var(--line);padding:8px 8px;text-align:left;vertical-align:top}
+.all th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:#4c606e;background:#f6f9fa}
+.all td:first-child{font-weight:700;white-space:nowrap}
+.dots{display:flex;gap:4px;flex-wrap:wrap}
+.dot{font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;color:#fff;background:var(--c);white-space:nowrap}
+.note{font-size:12px;color:var(--muted);line-height:1.5;margin:14px 0 0}
+
+.s1{--c:#5b6b8c;--t:#eceff5}.s2{--c:#1b5878;--t:#e6f0f5}.s3{--c:#287a65;--t:#e4f2ed}
+.s4{--c:#8a5a1f;--t:#f8efe2}.s5{--c:#5a4fa0;--t:#eeecf8}.s6{--c:#7a3f6b;--t:#f4e8f1}.s7{--c:#b0472f;--t:#fbe9e4}
+
+@media (max-width:860px){
+  .stage-body{grid-template-columns:1fr}
+  .road .sub{display:none}
+  .road .lbl{font-size:11px}
+  .road .pin{width:34px;height:34px;font-size:14px}
+  .road::before{top:15px}
+  .topbar{flex-wrap:wrap}
+}
+@media (max-width:520px){.road .lbl{display:none}.all td:nth-child(2){display:none}.all th:nth-child(2){display:none}}
+@media print{
+  @page{size:A4;margin:12mm}
+  body{background:#fff;font-size:10pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .topbar .top-actions,.roadmap{display:none}
+  .topbar{background:#fff;color:#172b3a;padding:0 0 8px;border-bottom:2px solid #102f43}
+  .brand small{color:#536572}
+  .shell{margin:10px 0;padding:0;max-width:none}
+  .panel{box-shadow:none;break-inside:avoid;page-break-inside:avoid}
+  .tool{break-inside:avoid}
+  .tool .go{display:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">Teaching and Learning Toolbox <small>Learning and design roadmap</small></div>
+  <div class="top-actions">
+    <a class="btn btn-light" href="#all-tools">All tools</a>
+    <button class="btn btn-primary" type="button" onclick="window.print()" title="Print this roadmap, or choose Save as PDF in the print dialog">Print or save PDF</button>
+  </div>
+</header>
+
+<div class="shell">
+  <div class="intro">
+    <h1>From proposal to celebration</h1>
+    <p>The learning and design process is drawn here as seven steps, but treat it as a road map with signposts rather than a fixed sequence. Each step has prompts to guide the way forward and the tools that help at that point. The tools and templates are guides, not rules: use what fits the project.</p>
+  </div>
+
+  <nav class="roadmap" aria-label="Roadmap steps">
+    <ol class="road">
+      <li class="s1"><a href="#proposal"><span class="pin">1</span><span class="lbl">Proposal</span><span class="sub">Set up and approve</span></a></li>
+      <li class="s2"><a href="#scoping"><span class="pin">2</span><span class="lbl">Scoping</span><span class="sub">Team, then faculty</span></a></li>
+      <li class="s3"><a href="#mapping"><span class="pin">3</span><span class="lbl">Curriculum mapping</span><span class="sub">See what's there</span></a></li>
+      <li class="s4"><a href="#design"><span class="pin">4</span><span class="lbl">Design</span><span class="sub">Build the learning</span></a></li>
+      <li class="s5"><a href="#facilitation"><span class="pin">5</span><span class="lbl">Facilitation</span><span class="sub">Run the learning</span></a></li>
+      <li class="s6"><a href="#wrapup"><span class="pin">6</span><span class="lbl">Wrap-up</span><span class="sub">Evaluate and reflect</span></a></li>
+      <li class="s7"><a href="#celebrate"><span class="pin">7</span><span class="lbl">Celebration</span><span class="sub">Mark the launch</span></a></li>
+    </ol>
+  </nav>
+
+  <!-- 1. Proposal -->
+  <section class="panel stage s1" id="proposal">
+    <div class="stage-head"><span class="stage-num">1</span><div><h2>Proposal</h2><p>A proposal sets up a potential project. It comes out of early conversations between the faculty and the learning design team's leadership.</p></div></div>
+    <div class="stage-body">
+      <div>
+        <div class="col-title">Signposts</div>
+        <ul class="signposts">
+          <li><strong>Choose the right kind of proposal</strong><span>Strategic or institution-wide, small ad hoc, or paid (on charge). The size and kind of project decide who approves it.</span></li>
+          <li><strong>Get approval</strong><span>Strategic projects go to the teaching design governance group. Small and paid projects are approved by the learning design leadership team. The governance group meets about four times a year and hears progress reports on projects.</span></li>
+          <li><strong>Allocate the team</strong><span>Staff and a project lead are allocated based on expressions of interest, the skills needed and current workload. Three or four projects at a time is a typical load, depending on size and whether you're leading.</span></li>
+        </ul>
+      </div>
+      <div>
+        <div class="col-title">Tools for this step</div>
+        <div class="tools">
+          <a class="tool" href="project-scoping.html"><span class="when">Start here</span><span class="name">Project Scoping + Wrap-up</span><span class="what">Start one record for the whole project before your first meeting: the proposal details, who's involved and what it needs to achieve. You'll keep adding to it through to wrap-up.</span><span class="go">Open tool →</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Scoping -->
+  <section class="panel stage s2" id="scoping">
+    <div class="stage-head"><span class="stage-num">2</span><div><h2>Scoping</h2><p>Meet as a team first, then with the faculty or lecturers. Set up how the project will run before the design work starts.</p></div></div>
+    <div class="stage-body">
+      <div>
+        <div class="col-title">Signposts</div>
+        <ul class="signposts">
+          <li><strong>First internal meeting</strong><span>Discuss the proposal, plan the scoping meeting with the faculty and talk through roles within the team.</span></li>
+          <li><strong>Set up project tracking</strong><span>Create a project card on the team's project board. Leads (or a delegated team member) post an update every fortnight and record milestones. These updates help with the final reflection.</span></li>
+          <li><strong>Set up communication and files</strong><span>Create a shared project space with a general channel for the faculty and a team-only channel. Files are archived at the end, but chat is lost, so copy any posts or links worth keeping into a saved file.</span></li>
+          <li><strong>Scope meeting with the faculty</strong><span>Build the relationship, discuss the project, and agree on a communication channel and a regular meeting time. Use the scoping prompts as a guide only. Bring your team values into the room, for example tika (doing what is right), ako (learning together) and aroha (care).</span></li>
+          <li><strong>Start-up presentation</strong><span>Give a short, informal start-up update at a team meeting: what the project is, what you hope to achieve and the challenges you foresee. Slides are optional.</span></li>
+        </ul>
+      </div>
+      <div>
+        <div class="col-title">Tools for this step</div>
+        <div class="tools">
+          <a class="tool" href="project-scoping.html"><span class="when">First meetings</span><span class="name">Project Scoping + Wrap-up</span><span class="what">Scoping prompts for the internal and faculty meetings: goals, people, scope, risks, timeline and how you'll communicate.</span><span class="go">Open tool →</span></a>
+          <a class="tool" href="problem-solver.html"><span class="when">When it's unclear</span><span class="name">Problem Solver</span><span class="what">Work through a tricky brief or constraint with the PROBED steps: Problem, Reality, Options, Best options and Execution.</span><span class="go">Open tool →</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Curriculum mapping -->
+  <section class="panel stage s3" id="mapping">
+    <div class="stage-head"><span class="stage-num">3</span><div><h2>Curriculum mapping</h2><p>Get a clear picture of the programme or course as it stands, then map how outcomes, assessment and content fit together.</p></div></div>
+    <div class="stage-body">
+      <div>
+        <div class="col-title">Signposts</div>
+        <ul class="signposts">
+          <li><strong>Gather the documents</strong><span>The faculty should provide the key documents for the programme being redesigned. You can also look in the learning management system, on the programme website and in the university calendar.</span></li>
+          <li><strong>Map the programme</strong><span>Line up graduate profile, programme outcomes and course assessment to see coverage, gaps and assessment load across the programme.</span></li>
+          <li><strong>Map each course</strong><span>For each course in scope, map outcomes against assessment and the week-by-week plan. Check the outcomes are clear and measurable.</span></li>
+          <li><strong>Review the current course</strong><span>Where a course already exists online, a quality check shows what to keep and where to focus.</span></li>
+        </ul>
+      </div>
+      <div>
+        <div class="col-title">Tools for this step</div>
+        <div class="tools">
+          <a class="tool" href="programme-map.html"><span class="when">Programme level</span><span class="name">Programme Map</span><span class="what">Map programme outcomes against the courses that teach and assess them. Bring in saved Course Maps to see where each outcome is introduced, developed and assessed.</span><span class="go">Open tool →</span></a>
+          <a class="tool" href="course-map.html"><span class="when">Course level</span><span class="name">Course Map</span><span class="what">Plan a whole course in one place: outcomes, assessment and the weekly plan, and see how they line up.</span><span class="go">Open tool →</span></a>
+          <a class="tool" href="outcome-verbs.html"><span class="when">Outcomes</span><span class="name">Outcome Verbs</span><span class="what">Choose verbs and write learning outcomes using Bloom's and SOLO.</span><span class="go">Open tool →</span></a>
+          <a class="tool" href="course-self-assessment.html"><span class="when">Existing courses</span><span class="name">Course Self-Assessment</span><span class="what">Rate a course's online learning environment against eight quality standards.</span><span class="go">Open tool →</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Design -->
+  <section class="panel stage s4" id="design">
+    <div class="stage-head"><span class="stage-num">4</span><div><h2>Design</h2><p>Design the learning with the faculty, moving from the shape of the whole course down to individual sessions.</p></div></div>
+    <div class="stage-body">
+      <div>
+        <div class="col-title">Signposts</div>
+        <ul class="signposts">
+          <li><strong>Use design thinking</strong><span>Empathise, define, ideate, prototype and test. Come back to earlier steps as you learn more.</span></li>
+          <li><strong>Storyboard the course together</strong><span>A workshop with the teaching team helps everyone agree on the learning types, the sequence and the mix of online and in-person activity.</span></li>
+          <li><strong>Plan topics and sessions</strong><span>Line up outcomes, assessment criteria, activities and timing for each topic, then plan individual sessions.</span></li>
+          <li><strong>Think about tasks, spaces and people</strong><span>Consider what learners do, where they do it and who they work with, all built around the learning outcomes.</span></li>
+          <li><strong>Keep the team updated</strong><span>Keep posting fortnightly updates on the project card. Longer projects may be asked for an interim update at a team meeting.</span></li>
+        </ul>
+      </div>
+      <div>
+        <div class="col-title">Tools for this step</div>
+        <div class="tools">
+          <a class="tool" href="abc-workshop.html"><span class="when">Course storyboard</span><span class="name">ABC Learning Design Workshop</span><span class="what">Describe the course, sketch the shape you want, then build a week-by-week storyboard from learning type cards and compare it with the plan.</span><span class="go">Open tool →</span></a>
+          <a class="tool" href="topic-planner.html"><span class="when">Topics</span><span class="name">Topic Planner</span><span class="what">Line up outcomes, assessment criteria, learning activities and timing for a topic.</span><span class="go">Open tool →</span></a>
+          <a class="tool" href="acad-canvas.html"><span class="when">Tasks and spaces</span><span class="name">ACAD Design Canvas</span><span class="what">Start from the outcomes, then plan the tasks, the space and tools, and how students work together, on a one-page canvas.</span><span class="go">Open tool →</span></a>
+          <a class="tool" href="lesson-planner.html"><span class="when">Sessions</span><span class="name">Lesson Planner</span><span class="what">Plan a single teaching session with activity rows, learning types and timing, ready to print.</span><span class="go">Open tool →</span></a>
+        </div>
+        <p class="extra">Also useful here: <a href="outcome-verbs.html">Outcome Verbs</a> for refining outcomes and <a href="problem-solver.html">Problem Solver</a> for design problems.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Facilitation -->
+  <section class="panel stage s5" id="facilitation">
+    <div class="stage-head"><span class="stage-num">5</span><div><h2>Facilitation</h2><p>Bring the design to life. Facilitate sessions and workshops, support the teaching team as the course runs, and gather what you learn along the way.</p></div></div>
+    <div class="stage-body">
+      <div>
+        <div class="col-title">Signposts</div>
+        <ul class="signposts">
+          <li><strong>Prepare to facilitate</strong><span>Agree who leads each session or workshop, what each person needs to know beforehand, and how you'll support the teaching team.</span></li>
+          <li><strong>Facilitate and adapt</strong><span>Run the sessions as designed, and adjust when something isn't working for learners.</span></li>
+          <li><strong>Gather evidence as you go</strong><span>Note what works and what doesn't, and collect learner and staff feedback. This feeds straight into the wrap-up.</span></li>
+        </ul>
+      </div>
+      <div>
+        <div class="col-title">Tools for this step</div>
+        <div class="placeholder">Facilitation tools will be added here.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Wrap-up -->
+  <section class="panel stage s6" id="wrapup">
+    <div class="stage-head"><span class="stage-num">6</span><div><h2>Wrap-up</h2><p>Close the project well, evaluate it with the faculty and capture what the team learned.</p></div></div>
+    <div class="stage-body">
+      <div>
+        <div class="col-title">Signposts</div>
+        <ul class="signposts">
+          <li><strong>Final meeting with the faculty</strong><span>Arrange a final meeting to evaluate the project together.</span></li>
+          <li><strong>Write the evaluation and reflection</strong><span>Look back at the scope you agreed at the start, using the fortnightly updates on the project card.</span></li>
+          <li><strong>One-page wrap-up</strong><span>Summarise the project on one page for the team and the faculty.</span></li>
+          <li><strong>Wrap-up presentation</strong><span>Give a short, informal update at a team meeting: what you achieved and what the project looked like.</span></li>
+          <li><strong>Save what matters</strong><span>Copy any chat posts or links worth keeping before the project space is archived.</span></li>
+        </ul>
+      </div>
+      <div>
+        <div class="col-title">Tools for this step</div>
+        <div class="tools">
+          <a class="tool" href="project-scoping.html"><span class="when">Close the record</span><span class="name">Project Scoping + Wrap-up</span><span class="what">Reopen the project record you started at scoping and finish it with the wrap-up and reflection.</span><span class="go">Open tool →</span></a>
+          <a class="tool" href="course-self-assessment.html"><span class="when">Check quality</span><span class="name">Course Self-Assessment</span><span class="what">Re-rate the finished course against the quality standards and compare with where you started.</span><span class="go">Open tool →</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Celebration -->
+  <section class="panel stage s7" id="celebrate">
+    <div class="stage-head"><span class="stage-num">7</span><div><h2>Celebration</h2><p>The course is launched. Take a moment to celebrate together and give yourselves a pat on the back.</p></div></div>
+    <div class="celebrate"><div class="big" aria-hidden="true">🎉</div>Thank the faculty and the team, share what you made, and mark the moment before the next project begins.</div>
+  </section>
+
+  <!-- All tools -->
+  <section class="panel" id="all-tools">
+    <h2>All tools</h2>
+    <p class="hint">Every tool runs in your browser, saves as you type and prints to A4 or PDF. Save to file to keep a copy or share it with a colleague.</p>
+    <table class="all">
+      <thead><tr><th>Tool</th><th>What it's for</th><th>Steps</th></tr></thead>
+      <tbody>
+        <tr><td><a href="project-scoping.html">Project Scoping + Wrap-up</a></td><td>Scoping prompts at the start, closing reflection at the end</td><td><div class="dots"><span class="dot s1">1 Proposal</span><span class="dot s2">2 Scoping</span><span class="dot s6">6 Wrap-up</span></div></td></tr>
+        <tr><td><a href="problem-solver.html">Problem Solver</a></td><td>Guided problem solving with the PROBED steps</td><td><div class="dots"><span class="dot s2">2 Scoping</span><span class="dot s4">4 Design</span></div></td></tr>
+        <tr><td><a href="programme-map.html">Programme Map</a></td><td>Where each programme outcome is introduced, developed and assessed</td><td><div class="dots"><span class="dot s3">3 Mapping</span></div></td></tr>
+        <tr><td><a href="course-map.html">Course Map</a></td><td>Outcomes, assessment and weekly plan for one course</td><td><div class="dots"><span class="dot s3">3 Mapping</span></div></td></tr>
+        <tr><td><a href="outcome-verbs.html">Outcome Verbs</a></td><td>Write learning outcomes with Bloom's and SOLO verbs</td><td><div class="dots"><span class="dot s3">3 Mapping</span><span class="dot s4">4 Design</span></div></td></tr>
+        <tr><td><a href="course-self-assessment.html">Course Self-Assessment</a></td><td>Rate an online course against eight quality standards</td><td><div class="dots"><span class="dot s3">3 Mapping</span><span class="dot s6">6 Wrap-up</span></div></td></tr>
+        <tr><td><a href="abc-workshop.html">ABC Learning Design Workshop</a></td><td>Storyboard a course with the six learning types</td><td><div class="dots"><span class="dot s4">4 Design</span></div></td></tr>
+        <tr><td><a href="topic-planner.html">Topic Planner</a></td><td>Outcomes, criteria, activities and timing for a topic</td><td><div class="dots"><span class="dot s4">4 Design</span></div></td></tr>
+        <tr><td><a href="acad-canvas.html">ACAD Design Canvas</a></td><td>Tasks, spaces and social setup around the outcomes</td><td><div class="dots"><span class="dot s4">4 Design</span></div></td></tr>
+        <tr><td><a href="lesson-planner.html">Lesson Planner</a></td><td>Plan a single university teaching session</td><td><div class="dots"><span class="dot s4">4 Design</span></div></td></tr>
+      </tbody>
+    </table>
+    <p class="note">Keep this page in the same folder as the tool files so the links work.</p>
+  </section>
+</div>
+
+<script>
+// Highlight the roadmap step for the section in view.
+(function(){
+  var links=[].slice.call(document.querySelectorAll('.road a'));
+  var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
+  if(!('IntersectionObserver' in window))return;
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){links.forEach(function(a){a.classList.remove('active')});var a=map[e.target.id];if(a)a.classList.add('active')}
+    });
+  },{rootMargin:'-40% 0px -55% 0px'});
+  Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)});
+})();
+</script>
+</body>
+</html>

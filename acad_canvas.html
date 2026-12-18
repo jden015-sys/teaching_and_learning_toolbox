@@ -1,0 +1,696 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ACAD Design Canvas · University</title>
+<style>
+:root{--ink:#172b3a;--muted:#637381;--line:#d8e0e6;--paper:#fff;--bg:#f3f6f8;--blue:#174d6b;--blue2:#e8f1f6;--accent:#287a65;--danger:#a33b3b;--shadow:0 8px 28px rgba(20,43,58,.08);
+  --phys:#2f6db5;--phys-bg:#f1f6fd;--phys-line:#b9d0ee;--soc:#c4501f;--soc-bg:#fdf4ef;--soc-line:#f0c7b1;--mid-bg:#fbfaf6;--mid-line:#d9d3c2}
+*{box-sizing:border-box}
+html{scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.topbar{background:#102f43;color:#fff;padding:16px max(22px,calc((100vw - 1320px)/2));display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{font-weight:750;letter-spacing:.01em;font-size:18px}.brand small{display:block;color:#c1d3dd;font-size:12px;font-weight:450;margin-top:2px}
+.top-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:flex-end}
+.topbar{position:sticky;top:0;z-index:10}
+.autosave{font-size:12px;color:#c1d3dd;white-space:nowrap}.autosave.warn{color:#ffd59a}
+.btn-group{display:flex}.btn-group .btn{border-radius:0;margin-left:-1px}.btn-group .btn:first-child{border-radius:7px 0 0 7px;margin-left:0}.btn-group .btn:last-child{border-radius:0 7px 7px 0}
+.howto{margin:0 0 10px;font-size:13px}.howto dt{font-weight:700;margin-top:9px}.howto dd{margin:2px 0 0;color:var(--muted)}
+.shell{max-width:1320px;margin:28px auto;padding:0 22px;display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:22px;align-items:start}
+main{min-width:0}.intro{margin:0 0 18px}.intro h1{font-size:26px;margin:0 0 5px;letter-spacing:-.025em}.intro p{margin:0;color:var(--muted)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:21px;margin-bottom:16px;box-shadow:0 2px 8px rgba(20,43,58,.025)}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.panel h2{font-size:17px;margin:0}.hint{color:var(--muted);font-size:12px;margin:4px 0 0}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.field{min-width:0}.field label{display:block;font-size:12px;font-weight:700;color:#4c606e;margin:0 0 5px}
+.field input,.field textarea,.field select{width:100%;border:1px solid #cbd6de;border-radius:7px;padding:9px 10px;background:#fff;color:var(--ink);outline:none}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:#397c9e;box-shadow:0 0 0 3px #e1eff5}
+.field textarea{min-height:72px;resize:vertical}
+.span-2{grid-column:span 2}.span-3{grid-column:span 3}.span-4{grid-column:span 4}.span-6{grid-column:span 6}
+.item-list{display:grid;gap:10px}
+.item{border:1px solid var(--line);border-radius:9px;padding:13px;background:#fcfdfe}
+.item-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.item-title{font-size:13px;font-weight:750;color:#345264}
+.item-actions{display:flex;gap:5px}
+.icon-btn{border:1px solid var(--line);background:#fff;border-radius:6px;padding:5px 8px;color:#526775;font-size:12px}
+.icon-btn:hover{background:#eef4f7}
+.btn{border:1px solid transparent;border-radius:7px;padding:9px 13px;font-weight:650;font-size:13px}
+.btn-primary{background:#1b5878;color:#fff}.btn-primary:hover{background:#12435e}
+.btn-light{background:#fff;border-color:#cbd6de;color:#244356}.btn-light:hover{background:#f1f6f8}
+.btn-small{padding:7px 10px;font-size:12px}
+.side{position:sticky;top:96px}.side .panel{padding:18px}
+.side h3{font-size:14px;margin:0 0 10px}.side p{font-size:13px;color:var(--muted);margin:0 0 12px}
+.side .btn{width:100%;margin:4px 0}
+.note{font-size:12px;color:var(--muted);line-height:1.5}
+.abc-help{background:none;border:0;padding:0;color:#1b5878;font-size:12px;font-weight:650;text-decoration:underline;cursor:pointer}
+.label-row{display:flex;justify-content:space-between;align-items:baseline;gap:6px}.label-row label{margin-bottom:5px}
+.hint .abc-help{margin-left:6px}
+.hidden{display:none!important}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#173d52;color:white;padding:10px 15px;border-radius:8px;box-shadow:var(--shadow);font-size:13px;z-index:20}
+/* Help pop-ups (same look as the Lesson Planner) */
+.abc-dialog{width:min(880px,calc(100vw - 32px));max-height:calc(100vh - 40px);border:0;border-radius:14px;padding:0;color:var(--ink);box-shadow:0 18px 60px rgba(10,30,45,.3)}
+.abc-dialog-body{padding:22px}
+.abc-dialog::backdrop{background:rgba(16,47,67,.45)}
+.abc-dialog-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:14px}
+.abc-dialog h2{margin:0 0 6px;font-size:20px}.abc-dialog-head p{margin:0;color:var(--muted);font-size:13px}
+.abc-types{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.abc-type{border-radius:10px;padding:13px 15px}.abc-type h3{margin:0 0 6px;font-size:15px}.abc-type p{margin:0 0 8px;font-size:13px}
+.abc-type ul{margin:0;padding-left:18px;font-size:13px}.abc-type li{margin-bottom:3px}
+.abc-label{font-size:11px!important;font-weight:750;text-transform:uppercase;letter-spacing:.04em;color:#4c606e;margin:0 0 4px!important}
+.abc-foot{margin:14px 0 0}
+.help-card{background:#f5f8fa;border:1px solid var(--line)}.span-all{grid-column:1/-1}
+.help-card.phys{background:var(--phys-bg);border-color:var(--phys-line)}.help-card.soc{background:var(--soc-bg);border-color:var(--soc-line)}.help-card.mid{background:var(--mid-bg);border-color:var(--mid-line)}
+.help-table{width:100%;border-collapse:collapse;font-size:13px;background:#fff}
+.help-table th,.help-table td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}.help-table th{background:#eaf0f3;font-size:12px}
+blockquote.quote{margin:0 0 12px;padding:10px 14px;border-left:4px solid #1b5878;background:#f5f8fa;border-radius:0 8px 8px 0;font-size:14px}
+blockquote.quote cite{display:block;font-size:12px;color:var(--muted);font-style:normal;margin-top:3px}
+@media(max-width:700px){.abc-types{grid-template-columns:1fr}}
+/* Canvas columns: physical (blue), centre (neutral), social (orange), as on the ACAD diagram */
+.canvas-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr);gap:12px;align-items:stretch}
+.zone{border:1.5px solid var(--line);border-radius:11px;padding:13px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.zone.phys{background:var(--phys-bg);border-color:var(--phys-line)}
+.zone.mid{background:var(--mid-bg);border-color:var(--mid-line)}
+.zone.soc{background:var(--soc-bg);border-color:var(--soc-line)}
+.zone-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.zone-title{font-size:14px;font-weight:750;margin:0}.zone-sub{font-size:11.5px;color:var(--muted);margin:1px 0 0}
+.zone.phys .zone-title{color:var(--phys)}.zone.soc .zone-title{color:var(--soc)}.zone.mid .zone-title{color:#3d4a36}
+.ctx-tag{font-size:10.5px;font-weight:750;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.ctx-tag.phys{background:#dde9f8;color:var(--phys)}.ctx-tag.soc{background:#fbe2d5;color:var(--soc)}.ctx-tag.mid{background:#ece8da;color:#5b5a45}
+.zone .field textarea{min-height:88px;background:#fff}
+.layer-label{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:750;letter-spacing:.07em;text-transform:uppercase;color:#7a6a2a;margin:0 0 12px}
+.layer-label::after{content:"";flex:1;height:2px;background:#f6c27a;opacity:.7;border-radius:2px}
+.task{border:1px solid var(--mid-line);border-radius:9px;padding:11px;background:#fff}
+.task .item-top{margin-bottom:8px}
+.task-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.task-grid .field textarea{min-height:64px}
+.task-grid .full{grid-column:1/-1}
+.task-grid .field select,.task-grid .field input{padding:7px 8px;font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{border:1px solid #cbd6de;background:#fff;color:#4c606e;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:650}
+.chip[aria-pressed="true"]{background:#1b5878;border-color:#1b5878;color:#fff}
+.chip-none{font-size:12px;color:var(--muted)}
+.ilo-num{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;border-radius:999px;background:#1b5878;color:#fff;font-size:12px;font-weight:750;margin-right:6px}
+.stage-note{font-size:12.5px;border-radius:8px;padding:9px 11px;background:#fff8e8;border:1px solid #f3dfae;color:#6b5414;margin:0 0 12px}
+/* Sidebar mini canvas */
+.mini{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:4px 5px;margin:4px 0 6px}
+.mini .ctx{font-size:10px;font-weight:750;text-transform:uppercase;letter-spacing:.04em;text-align:center}
+.mini .ctx.phys{color:var(--phys)}.mini .ctx.soc{color:var(--soc)}
+.mini button{border:1.5px solid var(--line);background:#fff;border-radius:7px;padding:5px 4px;font-size:11px;font-weight:650;line-height:1.2;color:var(--ink);min-height:38px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.mini button small{font-size:10px;font-weight:600;color:var(--muted)}
+.mini button.phys{border-color:var(--phys-line)}.mini button.soc{border-color:var(--soc-line)}.mini button.mid{border-color:var(--mid-line)}
+.mini button.done{background:#e3f2ec;border-color:#9fd0bb}.mini button.done small{color:#1f6b55}
+.mini button:hover{box-shadow:0 0 0 3px #e1eff5}
+.mini .c2{grid-column:2}.mini .arrow{grid-column:2;text-align:center;font-size:11px;color:#8b98a1;line-height:.8}
+.mini .band{grid-column:1/-1;font-size:9.5px;font-weight:750;letter-spacing:.07em;text-transform:uppercase;color:#7a6a2a;border-bottom:2px solid rgba(246,194,122,.7);padding-bottom:1px;margin-top:3px}
+.checks{list-style:none;margin:0;padding:0;font-size:12.5px}
+.checks li{padding:7px 0 7px 22px;border-top:1px solid var(--line);position:relative;line-height:1.4}
+.checks li::before{position:absolute;left:2px;top:7px;font-weight:800}
+.checks li.ok::before{content:"✓";color:#1f6b55}.checks li.warn::before{content:"!";color:#8a5a00;left:6px}.checks li.info::before{content:"•";color:#637381;left:5px}
+.flash{animation:flash 1.2s ease-out}
+@keyframes flash{0%{box-shadow:0 0 0 4px #f6c27a}100%{box-shadow:0 0 0 0 rgba(246,194,122,0)}}
+@media(max-width:1100px){.canvas-cols{grid-template-columns:1fr 1fr}.canvas-cols .zone.mid{grid-column:1/-1;order:-1}}
+@media(max-width:900px){.shell{grid-template-columns:1fr}.side{position:static}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.span-2,.span-3,.span-4{grid-column:span 2}.span-6{grid-column:span 2}}
+@media(max-width:560px){.topbar{align-items:flex-start;flex-direction:column;position:static}.top-actions{justify-content:flex-start}.shell{padding:0 12px;margin:18px auto}.panel{padding:15px}.grid{grid-template-columns:1fr}.span-2,.span-3,.span-4,.span-6{grid-column:span 1}.canvas-cols{grid-template-columns:1fr}.task-grid{grid-template-columns:1fr}}
+/* Print document. Styles are scoped to #printRoot and also apply on screen (off-screen) so the layout can be measured before printing. */
+#printRoot{display:none;font:var(--pf,9pt)/1.28 Arial,Helvetica,sans-serif;color:#172b3a;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#printRoot.measuring{display:block;position:absolute;left:-99999px;top:0;width:273mm;background:#fff}
+#printRoot *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#printRoot .doc-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2em;margin:0 0 .6em;border-bottom:2px solid #163d55;padding-bottom:.4em}
+#printRoot .doc-title{font-size:2em;font-weight:700;margin:0;color:#163d55;line-height:1.15}
+#printRoot .doc-kicker{font-size:.85em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#536572;margin:0 0 .2em}
+#printRoot .doc-meta{font-size:.92em;color:#445762;text-align:right;line-height:1.4}
+#printRoot .doc-meta b{color:#163d55}
+#printRoot .cv{display:grid;grid-template-columns:2.1em minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);gap:0 .8em}
+#printRoot .cv .ctx{font-size:.95em;font-weight:700;text-align:center;padding:.1em 0 .3em}
+#printRoot .cv .ctx.phys{color:#2f6db5}#printRoot .cv .ctx.soc{color:#c4501f}#printRoot .cv .ctx.mid{color:#5b5a45}
+#printRoot .band{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:stretch;border-top:2px solid #f6c27a;border-bottom:2px solid #f6c27a;background:#fffdf7;padding:.4em 0}
+#printRoot .band-label{writing-mode:vertical-rl;transform:rotate(180deg);font-size:.78em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#7a6a2a;text-align:center;align-self:center}
+#printRoot .box{border:1.3px solid #9eabb3;border-radius:.45em;padding:.4em .55em;background:#fff;min-height:3.6em;overflow-wrap:anywhere}
+#printRoot .box.phys{border-color:#5b8fd0;background:#f6f9fe}#printRoot .box.soc{border-color:#de7a4c;background:#fef8f4}#printRoot .box.mid{border-color:#8f8a73}
+#printRoot .box h4{margin:0;font-size:1.02em;color:#163d55}
+#printRoot .box.phys h4{color:#2f6db5}#printRoot .box.soc h4{color:#c4501f}
+#printRoot .box .sub{font-size:.8em;color:#6d7880;margin:0 0 .25em}
+#printRoot .box .lbl{font-weight:700;font-size:.86em;color:#445762;margin:.3em 0 .05em}
+#printRoot .box p{margin:0}
+#printRoot .box ol{margin:.15em 0 0;padding-left:1.4em}#printRoot .box li{margin:0 0 .3em}
+#printRoot .box .meta{display:block;font-size:.84em;color:#536572}
+#printRoot .arrows{grid-column:2/-1;display:grid;grid-template-columns:subgrid;text-align:center;color:#7c8992;font-size:1em;line-height:1;padding:.15em 0}
+#printRoot .solo{grid-column:3}
+#printRoot .doc-table{width:100%;border-collapse:collapse;table-layout:fixed;margin:0}
+#printRoot .doc-table th,#printRoot .doc-table td{border:1px solid #8b98a1;padding:.35em .5em;vertical-align:top;overflow-wrap:anywhere;text-align:left}
+#printRoot .doc-table thead th{background:#e6eef2;font-weight:700;font-size:.92em}
+#printRoot .doc-table .num{width:2.2em;text-align:center}
+#printRoot .ilo-wrap{grid-column:2/-1}
+#printRoot .ilo-head{font-weight:700;color:#163d55;font-size:1.02em;margin:0 0 .25em}
+#printRoot tr{break-inside:avoid;page-break-inside:avoid}
+#printRoot thead{display:table-header-group}
+#printRoot .sec{margin-top:.7em}
+#printRoot .keep{break-inside:avoid;page-break-inside:avoid}
+#printRoot .section-heading{font-size:1.12em;font-weight:700;color:#173f58;margin:0 0 .35em;border-bottom:1px solid #9eabb3;padding-bottom:.2em;break-after:avoid;page-break-after:avoid}
+#printRoot .muted-print{color:#6d7880;font-style:italic}
+#printRoot .flag{color:#8a5a00;font-weight:700}
+#printRoot .credit{font-size:.78em;color:#6d7880;margin-top:.5em}
+@page{size:A4 landscape;margin:10mm 12mm 13mm}
+@media print{
+  body{background:#fff}
+  .topbar,.shell,.toast,.abc-dialog{display:none!important}
+  #printRoot{display:block!important}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">ACAD Design Canvas <small>Activity-centred analysis and design</small></div>
+  <div class="top-actions">
+    <span class="autosave" id="autosave" role="status" title="Your canvas is saved automatically in this browser as you type.">✓ Autosaved in this browser</span>
+    <div class="btn-group" role="group" aria-label="Canvas file">
+      <button class="btn btn-light" id="newBtn" title="Clear the canvas and start a new one">New canvas</button>
+      <button class="btn btn-light" id="uploadBtn" title="Open a .json canvas file you saved earlier">Open saved file</button>
+      <button class="btn btn-light" id="downloadBtn" title="Download this canvas as a .json file you can reopen later">Save to file</button>
+    </div>
+    <button class="btn btn-primary" id="printBtn" title="Open the formatted A4 printout. Choose Save as PDF in the print dialog for a PDF.">Print or save PDF</button>
+    <input type="file" id="fileInput" accept=".json,application/json" class="hidden">
+  </div>
+</header>
+
+<div class="shell">
+<main>
+  <div class="intro"><h1>Design for learning activity</h1><p>Start from your intended learning outcomes, then plan the three things you can design: the tasks, the space and tools, and how students work together. The printout lays it out as an ACAD canvas on one A4 page. <button type="button" class="abc-help" data-help="aboutDialog">What is ACAD?</button></p></div>
+
+  <section class="panel" id="secDetails">
+    <div class="panel-head"><div><h2>1. Design details</h2><p class="hint">Name the learning activity or session you are designing or analysing.</p></div></div>
+    <div class="grid">
+      <div class="field span-3"><label for="title">Learning activity</label><input id="title" data-field="title" placeholder="e.g. Stream health field survey"></div>
+      <div class="field span-3"><label for="course">Course</label><input id="course" data-field="course" placeholder="Course code or name"></div>
+      <div class="field span-2"><label for="learners">Learners</label><input id="learners" data-field="learners" placeholder="Who, and how many"></div>
+      <div class="field span-2"><label for="designers">Designer(s)</label><input id="designers" data-field="designers" placeholder="Name(s)"></div>
+      <div class="field span-2"><div class="label-row"><label for="stage">Stage</label><button type="button" class="abc-help" data-help="aboutDialog">Design or analyse?</button></div><select id="stage" data-field="stage"><option value="design">Designing (before it runs)</option><option value="analysis">Analysing (after it has run)</option></select></div>
+    </div>
+  </section>
+
+  <section class="panel" id="secIlos">
+    <div class="panel-head"><div><h2>2. Intended learning outcomes</h2><p class="hint">Start here. What should students be able to do, and how will you assess it? <button type="button" class="abc-help" data-help="alignDialog">Line up outcomes and assessment</button></p></div><button class="btn btn-light btn-small" id="addIlo">+ Add outcome</button></div>
+    <div class="item-list" id="ilos"></div>
+  </section>
+
+  <section class="panel" id="secDesign">
+    <div class="panel-head"><div><h2>3. What you design</h2><p class="hint">The three things a designer can set up. Students will then make their own use of them. <button type="button" class="abc-help" data-help="aboutDialog">Why only these three?</button></p></div></div>
+    <p class="layer-label">Designer · what you set up</p>
+    <div class="canvas-cols">
+      <div class="zone phys" id="zSpace">
+        <div class="zone-head"><div><p class="zone-title">Space</p><p class="zone-sub">Places, tools and artefacts</p></div><span class="ctx-tag phys">Physical</span></div>
+        <div class="field"><div class="label-row"><label for="physical">Physical spaces and things</label><button type="button" class="abc-help" data-help="spaceDialog">Examples</button></div><textarea id="physical" data-field="physical" placeholder="Rooms, furniture, field sites, equipment, printed materials"></textarea></div>
+        <div class="field"><label for="digital">Digital spaces and tools</label><textarea id="digital" data-field="digital" placeholder="Learning platform, apps, shared documents, online spaces"></textarea></div>
+      </div>
+      <div class="zone mid" id="zTasks">
+        <div class="zone-head"><div><p class="zone-title">Learning tasks</p><p class="zone-sub">What students are asked to do</p></div><button type="button" class="abc-help" data-help="taskDialog">Good tasks</button></div>
+        <div class="item-list" id="tasks"></div>
+        <button class="btn btn-light btn-small" id="addTask" style="align-self:flex-start">+ Add task</button>
+      </div>
+      <div class="zone soc" id="zOrg">
+        <div class="zone-head"><div><p class="zone-title">Organisational forms</p><p class="zone-sub">Social organisation and division of labour</p></div><span class="ctx-tag soc">Social</span></div>
+        <div class="field"><div class="label-row"><label for="groups">Groups and roles</label><button type="button" class="abc-help" data-help="orgDialog">Examples</button></div><textarea id="groups" data-field="groups" placeholder="How groups are formed, who does what"></textarea></div>
+        <div class="field"><label for="roles">Rules, scripts and timing</label><textarea id="roles" data-field="roles" placeholder="Ground rules, turn-taking, deadlines, the teacher's role"></textarea></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="secLearners">
+    <div class="panel-head"><div><h2>4. What learners do</h2><p class="hint" id="learnerHint"></p></div><button type="button" class="abc-help" data-help="emergeDialog">Prompts</button></div>
+    <p class="stage-note" id="stageNote"></p>
+    <p class="layer-label">Learners · what emerges</p>
+    <div class="canvas-cols">
+      <div class="zone phys" id="zLearnplace">
+        <div class="zone-head"><div><p class="zone-title">Learnplace</p><p class="zone-sub">How learners set up and use the space</p></div><span class="ctx-tag phys">Physical</span></div>
+        <div class="field"><label for="learnplace" id="learnplaceLabel">Learnplace</label><textarea id="learnplace" data-field="learnplace"></textarea></div>
+      </div>
+      <div class="zone mid" id="zActivity">
+        <div class="zone-head"><div><p class="zone-title">Learning activity</p><p class="zone-sub">What learners actually do</p></div><span class="ctx-tag mid">Centre</span></div>
+        <div class="field"><label for="activity" id="activityLabel">Learning activity</label><textarea id="activity" data-field="activity" style="min-height:118px"></textarea></div>
+      </div>
+      <div class="zone soc" id="zCommunity">
+        <div class="zone-head"><div><p class="zone-title">Community</p><p class="zone-sub">Convivial relationships</p></div><span class="ctx-tag soc">Social</span></div>
+        <div class="field"><label for="community" id="communityLabel">Community</label><textarea id="community" data-field="community"></textarea></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="secOutcomes">
+    <div class="panel-head"><div><h2>5. Outcomes and redesign</h2><p class="hint">Compare what came out of the activity with what you intended in section 2. <button type="button" class="abc-help" data-help="alignDialog">Alignment check</button></p></div></div>
+    <div class="grid">
+      <div class="field span-3"><label for="outcomes" id="outcomesLabel">Learning outcomes</label><textarea id="outcomes" data-field="outcomes"></textarea></div>
+      <div class="field span-3"><label for="changes">Design changes</label><textarea id="changes" data-field="changes" placeholder="What would you change in the tasks, space or social setup, and why?"></textarea></div>
+    </div>
+  </section>
+</main>
+
+<aside class="side">
+  <section class="panel">
+    <h3>Canvas at a glance</h3>
+    <p>Boxes turn green as you fill them in. Click a box to go to it.</p>
+    <div class="mini" id="mini"></div>
+    <button class="btn btn-light" type="button" data-help="aboutDialog">What is ACAD?</button>
+  </section>
+  <section class="panel">
+    <h3>Alignment check</h3>
+    <ul class="checks" id="checks"></ul>
+  </section>
+  <section class="panel">
+    <h3>Saving, opening and printing</h3>
+    <p>Everything is in the bar at the top of the page.</p>
+    <dl class="howto">
+      <dt>Autosave</dt><dd>Your canvas saves in this browser as you type. Come back on the same computer and browser and it will still be here.</dd>
+      <dt>Save to file</dt><dd>Downloads your canvas as a .json file. Keep it, email it, or use it on another computer.</dd>
+      <dt>Open saved file</dt><dd>Loads a .json file you saved earlier so you can keep editing.</dd>
+      <dt>Print or save PDF</dt><dd>Opens the canvas as an A4 landscape printout. For a PDF, choose "Save as PDF" in the print dialog. A PDF can't be reopened for editing, so use Save to file as well.</dd>
+    </dl>
+    <p class="note">Nothing is sent to a server.</p>
+  </section>
+</aside>
+</div>
+
+<div id="printRoot" aria-hidden="true"></div>
+
+<dialog id="aboutDialog" class="abc-dialog" aria-labelledby="aboutDialogTitle"><div class="abc-dialog-body">
+  <div class="abc-dialog-head">
+    <div><h2 id="aboutDialogTitle">Activity-centred analysis and design (ACAD)</h2>
+    <p>ACAD is a way of thinking about learning design from Peter Goodyear, Lucila Carvalho and colleagues (Goodyear &amp; Carvalho, 2014). It puts what students actually do, their learning activity, at the centre. That activity is what leads to learning, but a designer can't control it directly.</p></div>
+    <button type="button" class="icon-btn abc-close" data-close aria-label="Close">✕</button>
+  </div>
+  <blockquote class="quote">Learning cannot be designed. Neither can activity or experience be designed. They can be designed for.<cite>Wenger (1998)</cite></blockquote>
+  <div class="abc-types">
+    <section class="abc-type help-card span-all"><h3>What can be designed?</h3>
+      <p>Goodyear names three things a teacher or designer can actually set up:</p>
+      <table class="help-table"><thead><tr><th>On the canvas</th><th>What it means</th><th>Also called</th></tr></thead><tbody>
+      <tr><td><strong>Learning tasks</strong></td><td>Good learning tasks: what students are asked to do, and the knowledge they work with.</td><td>Epistemic design</td></tr>
+      <tr><td><strong>Space</strong> (tools and artefacts)</td><td>Properly supportive physical and digital environments: rooms, sites, equipment, platforms, documents.</td><td>Set design</td></tr>
+      <tr><td><strong>Organisational forms</strong></td><td>Forms of social organisation and divisions of labour: groups, roles, rules and scripts.</td><td>Social design</td></tr>
+      </tbody></table></section>
+    <section class="abc-type help-card mid"><h3>Two layers</h3>
+      <p><strong>Designer layer</strong> (section 3): the tasks, space and social setup you put in place before the activity starts.</p>
+      <p><strong>Learner layer</strong> (section 4): what students make of it. They turn the space into their own <em>learnplace</em>, reinterpret the task as their <em>learning activity</em>, and form a <em>community</em> with its own relationships. This layer emerges; you can predict it and observe it, but not set it.</p></section>
+    <section class="abc-type help-card"><h3>How to use this canvas</h3>
+      <ul><li><strong>Start from the bottom of the diagram:</strong> the intended learning outcomes.</li>
+      <li><strong>Design</strong> the tasks, space and organisational forms that will support them.</li>
+      <li><strong>Designing?</strong> Predict what learners will do in section 4. <strong>Analysing?</strong> Record what you saw.</li>
+      <li><strong>Compare</strong> the outcomes with what you intended, and note design changes.</li></ul></section>
+    <section class="abc-type help-card phys"><h3>Physical context</h3><p>The left-hand column: the designed space and the learnplace that learners make of it. "Physical" includes digital spaces and tools.</p></section>
+    <section class="abc-type help-card soc"><h3>Social context</h3><p>The right-hand column: the organisational forms you design and the community that grows around the activity.</p></section>
+  </div>
+  <p class="note abc-foot">Diagram adapted from Goodyear (2004). Goodyear, P., &amp; Carvalho, L. (Eds.) (2014). <em>The Architecture of Productive Learning Networks.</em> Routledge.</p>
+</div></dialog>
+
+<dialog id="spaceDialog" class="abc-dialog" aria-labelledby="spaceDialogTitle"><div class="abc-dialog-body">
+  <div class="abc-dialog-head">
+    <div><h2 id="spaceDialogTitle">Space: tools and artefacts</h2>
+    <p>The physical and digital environment you provide. Small details here, such as whether chairs move or whether a shared document is open to edit, shape what students can actually do.</p></div>
+    <button type="button" class="icon-btn abc-close" data-close aria-label="Close">✕</button>
+  </div>
+  <div class="abc-types">
+    <section class="abc-type help-card phys"><h3>Physical</h3>
+      <ul><li>A flat-floor room with movable tables in groups of five.</li>
+      <li>Whiteboard walls or flip-chart paper for each group.</li>
+      <li>A field site, lab bench, studio or clinical simulation suite.</li>
+      <li>Printed case packs, specimen kits, sticky notes.</li></ul></section>
+    <section class="abc-type help-card phys"><h3>Digital</h3>
+      <ul><li>A course page with the task brief and a submission point.</li>
+      <li>One shared document or slide per group, with editing turned on.</li>
+      <li>A discussion forum, chat channel or video room for each group.</li>
+      <li>A data-entry form or spreadsheet the whole class adds to.</li></ul></section>
+    <section class="abc-type help-card span-all"><h3>Questions to ask</h3>
+      <ul><li>Can every student see, reach and use what they need? Think about accessibility and devices.</li>
+      <li>Does the space invite the kind of activity the task needs, for example talk, quiet focus or movement?</li>
+      <li>Where will the work students produce live, and who can see it afterwards?</li></ul></section>
+  </div>
+</div></dialog>
+
+<dialog id="taskDialog" class="abc-dialog" aria-labelledby="taskDialogTitle"><div class="abc-dialog-body">
+  <div class="abc-dialog-head">
+    <div><h2 id="taskDialogTitle">Writing good learning tasks</h2>
+    <p>A task is what you ask students to do. The activity is what they actually do with it, which may differ. Clear, well-made tasks make it more likely that the activity builds the outcomes you want.</p></div>
+    <button type="button" class="icon-btn abc-close" data-close aria-label="Close">✕</button>
+  </div>
+  <div class="abc-types">
+    <section class="abc-type help-card mid span-all"><h3>Vague and clearer tasks</h3>
+      <table class="help-table"><thead><tr><th>Vague</th><th>Clearer</th></tr></thead><tbody>
+      <tr><td>Discuss the case study.</td><td>In groups of four, decide whether the hospital should adopt the new protocol. Post one recommendation and the two strongest reasons for it.</td></tr>
+      <tr><td>Look at the data.</td><td>Plot invertebrate counts from both sites and write three sentences comparing them.</td></tr>
+      <tr><td>Read chapter 3.</td><td>Read chapter 3 and bring one claim you disagree with, with a reason.</td></tr>
+      </tbody></table></section>
+    <section class="abc-type help-card"><h3>A good task</h3>
+      <ul><li>Uses the same verb as the outcome it builds.</li>
+      <li>Has a clear product or end point students can see.</li>
+      <li>Is challenging but doable with the tools and time available.</li>
+      <li>Gives students something to decide, not just something to follow.</li></ul></section>
+    <section class="abc-type help-card"><h3>Linking tasks</h3>
+      <p>Use the outcome buttons on each task to show which intended outcomes it builds. The alignment check in the side panel flags outcomes with no task and tasks with no outcome.</p>
+      <p>Grouping and setting are quick labels. Describe the fuller social setup in Organisational forms.</p></section>
+  </div>
+</div></dialog>
+
+<dialog id="orgDialog" class="abc-dialog" aria-labelledby="orgDialogTitle"><div class="abc-dialog-body">
+  <div class="abc-dialog-head">
+    <div><h2 id="orgDialogTitle">Organisational forms</h2>
+    <p>How students are grouped, how work is divided, and the rules that hold it together. Good social design makes the most of what students can learn from one another.</p></div>
+    <button type="button" class="icon-btn abc-close" data-close aria-label="Close">✕</button>
+  </div>
+  <div class="abc-types">
+    <section class="abc-type help-card soc"><h3>Groups and roles</h3>
+      <ul><li><strong>Think-pair-share:</strong> alone, then in pairs, then with the room.</li>
+      <li><strong>Jigsaw:</strong> each member becomes the expert on one part, then teaches the group.</li>
+      <li><strong>Rotating roles:</strong> facilitator, recorder, sceptic, timekeeper.</li>
+      <li><strong>Peer review pairs</strong> who swap drafts and give feedback against criteria.</li></ul></section>
+    <section class="abc-type help-card soc"><h3>Rules, scripts and timing</h3>
+      <ul><li>Group agreements written in the first session.</li>
+      <li>A clear sequence with time limits for each step.</li>
+      <li>Individual accountability within group work, such as named sections.</li>
+      <li>The teacher's role: circulating, facilitating, or stepping back.</li></ul></section>
+    <section class="abc-type help-card span-all"><h3>Questions to ask</h3>
+      <ul><li>Does the grouping match the task? Some tasks need talk, others need quiet individual thinking first.</li>
+      <li>Will every student have a real part to play, including quieter or online students?</li>
+      <li>Will students practise working the way they will be assessed?</li></ul></section>
+  </div>
+</div></dialog>
+
+<dialog id="emergeDialog" class="abc-dialog" aria-labelledby="emergeDialogTitle"><div class="abc-dialog-body">
+  <div class="abc-dialog-head">
+    <div><h2 id="emergeDialogTitle">What learners do</h2>
+    <p>Students reinterpret every design. They rearrange the room, find workarounds in the tools, split up the task differently, and build their own relationships. Thinking about this layer, before and after, is what makes ACAD useful.</p></div>
+    <button type="button" class="icon-btn abc-close" data-close aria-label="Close">✕</button>
+  </div>
+  <div class="abc-types">
+    <section class="abc-type help-card phys"><h3>Learnplace</h3>
+      <ul><li>Where did students actually work, and with what?</li>
+      <li>Did they use the tools as intended, add their own, or ignore some?</li>
+      <li>What did the space make easy or hard?</li></ul></section>
+    <section class="abc-type help-card soc"><h3>Community</h3>
+      <ul><li>Who talked to whom? Did anyone sit out?</li>
+      <li>How did students support or challenge each other?</li>
+      <li>Did trust and a sense of belonging grow, or get in the way?</li></ul></section>
+    <section class="abc-type help-card mid span-all"><h3>Learning activity</h3>
+      <ul><li>What did students actually spend their time doing? How does that compare with the task you set?</li>
+      <li>Where did they get stuck, take shortcuts or go further than expected?</li>
+      <li><strong>Designing?</strong> Picture a real group of your students doing the task, minute by minute. Where might it go differently from the plan?</li></ul></section>
+  </div>
+</div></dialog>
+
+<dialog id="alignDialog" class="abc-dialog" aria-labelledby="alignDialogTitle"><div class="abc-dialog-body">
+  <div class="abc-dialog-head">
+    <div><h2 id="alignDialogTitle">Constructive alignment: at the centre of it all</h2>
+    <p>John Biggs' constructive alignment holds that aims and learning outcomes should balance with assessment. Outcomes, learning activities and assessment all point the same way.</p></div>
+    <button type="button" class="icon-btn abc-close" data-close aria-label="Close">✕</button>
+  </div>
+  <div class="abc-types">
+    <section class="abc-type help-card span-all"><h3>It applies to method, media and mode too</h3>
+      <p>Alignment is not just about the verbs. The <strong>method</strong>, <strong>media</strong>, <strong>mode</strong> and <strong>form</strong> of assessment should match how students learn. A course that is collaborative, dialogic and formative all term, but ends with one individual exam, is out of line. Students need to be taught, shown and given practice in the way their outcomes will be assessed.</p></section>
+    <section class="abc-type help-card"><h3>A quick test for each outcome</h3>
+      <ul><li>Which task builds it? Link it with the outcome buttons on each task.</li>
+      <li>How is it assessed? Note this next to the outcome.</li>
+      <li>Do students practise in the same form, such as alone or in groups, written or spoken, that the assessment uses?</li></ul></section>
+    <section class="abc-type help-card"><h3>Examples</h3>
+      <table class="help-table"><thead><tr><th>Out of line</th><th>Better aligned</th></tr></thead><tbody>
+      <tr><td>Group problem-solving all term, then an individual closed-book exam.</td><td>A group project with an individual reflection, or exam questions in the same problem format.</td></tr>
+      <tr><td>Outcome says <em>evaluate</em>; tasks only ask students to summarise.</td><td>Tasks ask students to judge sources against criteria and justify it.</td></tr>
+      </tbody></table></section>
+  </div>
+  <p class="note abc-foot">The side panel's alignment check flags outcomes with no task, no assessment noted, and collaborative tasks that lead to an exam-style assessment.</p>
+</div></dialog>
+<div id="toast" class="toast hidden" role="status"></div>
+
+<script>
+const STORAGE_KEY = "acadCanvas.canvas.v1";
+const TEXT_KEYS = ["title","course","learners","designers","physical","digital","groups","roles","learnplace","activity","community","outcomes","changes"];
+const GROUPINGS = ["Individual","Pairs","Small groups","Whole class","Changing groups"];
+const SETTINGS = ["In person","Online, live","Online, own time","Blended"];
+const COLLAB = ["Pairs","Small groups","Whole class","Changing groups"];
+let idSeq = 0;
+const newId = () => "o"+Date.now().toString(36)+(idSeq++).toString(36);
+const blankIlo = () => ({id:newId(),text:"",assess:""});
+const blankTask = () => ({text:"",ilos:[],grouping:"",setting:"",tools:""});
+const blank = () => {const c={kind:"acad-canvas",version:1,stage:"design"};TEXT_KEYS.forEach(k=>c[k]="");c.ilos=[blankIlo()];c.tasks=[blankTask()];return c};
+// Turn anything loaded from a file or the browser into a well-formed canvas, so bad data can't break the page.
+function normalise(data){
+  const str=v=>v==null?"":typeof v==="object"?"":String(v);
+  const obj=v=>v&&typeof v==="object"&&!Array.isArray(v)?v:{};
+  const d=obj(data),c={kind:"acad-canvas",version:1};
+  TEXT_KEYS.forEach(k=>c[k]=str(d[k]));
+  c.stage=d.stage==="analysis"?"analysis":"design";
+  const seen=new Set();
+  c.ilos=(Array.isArray(d.ilos)?d.ilos:[]).map(x=>{const o=obj(typeof x==="string"?{text:x}:x);let id=str(o.id);if(!id||seen.has(id))id=newId();seen.add(id);return{id,text:str(o.text),assess:str(o.assess)}});
+  c.tasks=(Array.isArray(d.tasks)?d.tasks:[]).map(x=>{const o=obj(typeof x==="string"?{text:x}:x);return{text:str(o.text),ilos:(Array.isArray(o.ilos)?o.ilos:[]).map(str).filter(id=>seen.has(id)),grouping:GROUPINGS.includes(o.grouping)?o.grouping:"",setting:SETTINGS.includes(o.setting)?o.setting:"",tools:str(o.tools)}});
+  return c;
+}
+const looksLikeCanvas=d=>d&&typeof d==="object"&&(d.kind==="acad-canvas"||Array.isArray(d.tasks)&&Array.isArray(d.ilos));
+function loadSaved(){
+  try{const data=JSON.parse(localStorage.getItem(STORAGE_KEY));if(looksLikeCanvas(data))return normalise(data)}catch(err){}
+  return blank();
+}
+function saveLocal(){
+  const el=document.getElementById("autosave");
+  try{
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(canvas));
+    if(el){el.textContent="✓ Autosaved in this browser · "+new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});el.classList.remove("warn")}
+  }catch(err){
+    if(el){el.textContent="⚠ Autosave is off in this browser. Use Save to file.";el.classList.add("warn")}
+  }
+}
+let canvas = loadSaved();
+const $ = id => document.getElementById(id);
+const esc = value => String(value ?? "").replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const has = v => String(v||"").trim()!=="";
+let toastTimer;
+function toast(message){$("toast").textContent=message;$("toast").classList.remove("hidden");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.add("hidden"),3200)}
+const iloNum = id => canvas.ilos.findIndex(o=>o.id===id)+1;
+
+// Wording that changes between designing (predict) and analysing (observe).
+const STAGE = {
+  design:{hint:"Predict how students are likely to take up your design.",note:"You're designing. Picture your students doing the tasks and note what you expect, including what might not go to plan.",
+    learnplace:"How you expect students to use the space",activity:"What you expect students to actually do",community:"How you expect students to relate",outcomes:"Likely outcomes, including unintended ones",
+    phL:"e.g. Groups will probably spread out along the bank; one phone per group will end up doing all the recording",phA:"e.g. Most groups will rush the sampling and spend longer identifying species",phC:"e.g. Strong friendship groups may not share data with others",phO:"e.g. Most students will calculate the index; fewer will interpret it",kicker:"ACAD design canvas · Designing"},
+  analysis:{hint:"Record what students actually did with your design.",note:"You're analysing an activity that has run. Note what you saw, and where it differed from what you designed.",
+    learnplace:"How students actually used the space",activity:"What students actually did",community:"How students actually related",outcomes:"What students actually achieved",
+    phL:"e.g. Groups moved upstream for shade; most used their own phones, not the tablets",phA:"e.g. Groups split up: two sampled while two identified species",phC:"e.g. Groups shared tips across sites in the class chat",phO:"e.g. 80% calculated the index correctly; interpretations were thin",kicker:"ACAD canvas · Analysis"}
+};
+function applyStage(){
+  const s=STAGE[canvas.stage]||STAGE.design;
+  $("learnerHint").textContent=s.hint;$("stageNote").textContent=s.note;
+  $("learnplaceLabel").textContent=s.learnplace;$("activityLabel").textContent=s.activity;$("communityLabel").textContent=s.community;$("outcomesLabel").textContent=s.outcomes;
+  $("learnplace").placeholder=s.phL;$("activity").placeholder=s.phA;$("community").placeholder=s.phC;$("outcomes").placeholder=s.phO;
+}
+function setFields(){
+  TEXT_KEYS.forEach(k=>$(k).value=canvas[k]||"");$("stage").value=canvas.stage;
+  applyStage();renderAll();
+}
+function syncFields(){TEXT_KEYS.forEach(k=>canvas[k]=$(k).value);canvas.stage=$("stage").value==="analysis"?"analysis":"design"}
+
+const moveBtns=`<button class="icon-btn" data-action="up" title="Move up" aria-label="Move up">↑</button><button class="icon-btn" data-action="down" title="Move down" aria-label="Move down">↓</button>`;
+function renderIlos(){
+  $("ilos").innerHTML=canvas.ilos.length?canvas.ilos.map((o,i)=>`<div class="item" data-index="${i}">
+    <div class="item-top"><span class="item-title"><span class="ilo-num">${i+1}</span>Intended outcome ${i+1}</span><div class="item-actions">${moveBtns}<button class="icon-btn" data-action="remove" title="Remove">Remove</button></div></div>
+    <div class="grid"><div class="field span-4"><label>Students will be able to…</label><textarea aria-label="Intended outcome ${i+1}" data-key="text" placeholder="e.g. Calculate and interpret a biotic index from field data">${esc(o.text)}</textarea></div>
+    <div class="field span-2"><label>How it's assessed</label><textarea aria-label="Outcome ${i+1} assessment" data-key="assess" placeholder="e.g. Individual lab report, week 6">${esc(o.assess)}</textarea></div></div></div>`).join("")
+    :`<p class="note" style="margin:0">No outcomes yet. Add at least one to link tasks to.</p>`;
+}
+function renderTasks(){
+  const opt=(list,v,none)=>`<option value="">${none}</option>`+list.map(x=>`<option ${v===x?"selected":""}>${esc(x)}</option>`).join("");
+  $("tasks").innerHTML=canvas.tasks.map((t,i)=>`<div class="task" data-index="${i}">
+    <div class="item-top"><span class="item-title">Task ${i+1}</span><div class="item-actions">${moveBtns}<button class="icon-btn" data-action="duplicate" title="Duplicate">Copy</button><button class="icon-btn" data-action="remove" title="Remove">Remove</button></div></div>
+    <div class="task-grid">
+      <div class="field full"><label>Task</label><textarea aria-label="Task ${i+1}" data-key="text" placeholder="What students are asked to do, and what they produce">${esc(t.text)}</textarea></div>
+      <div class="field full"><label>Builds outcomes</label><div class="chips">${canvas.ilos.length?canvas.ilos.map((o,j)=>`<button type="button" class="chip" data-action="ilo" data-id="${esc(o.id)}" aria-pressed="${t.ilos.includes(o.id)}" title="${esc(o.text||"Outcome "+(j+1))}">Outcome ${j+1}</button>`).join(""):`<span class="chip-none">Add outcomes in section 2 first.</span>`}</div></div>
+      <div class="field"><label>Grouping</label><select aria-label="Task ${i+1} grouping" data-key="grouping">${opt(GROUPINGS,t.grouping,"Choose…")}</select></div>
+      <div class="field"><label>Setting</label><select aria-label="Task ${i+1} setting" data-key="setting">${opt(SETTINGS,t.setting,"Choose…")}</select></div>
+      <div class="field full"><label>Tools and artefacts for this task</label><input aria-label="Task ${i+1} tools" data-key="tools" value="${esc(t.tools)}" placeholder="e.g. Kick net, ID key, shared spreadsheet"></div>
+    </div></div>`).join("");
+}
+// Grow text boxes to fit what is typed, so nothing is hidden.
+function autosize(el){if(!el||el.tagName!=="TEXTAREA"||!el.offsetParent)return;el.style.height="auto";el.style.height=(el.scrollHeight+2)+"px"}
+const autosizeAll=()=>document.querySelectorAll("main textarea").forEach(autosize);
+document.addEventListener("input",e=>autosize(e.target));
+window.addEventListener("resize",()=>{clearTimeout(window._rs);window._rs=setTimeout(autosizeAll,150)});
+function renderAll(){renderIlos();renderTasks();updateSummary();autosizeAll()}
+
+// Sidebar: mini canvas (mirrors the slide layout, read bottom-up) and alignment checks.
+const MINI=[
+  {band:"Learners · what emerges"},
+  {key:"learnplace",label:"Learnplace",cls:"phys",go:"learnplace"},{key:"activity",label:"Learning activity",cls:"mid",go:"activity"},{key:"community",label:"Community",cls:"soc",go:"community"},
+  {band:"Designer · what you set up"},
+  {key:"space",label:"Space",cls:"phys",go:"physical"},{key:"tasks",label:"Learning tasks",cls:"mid",go:"zTasks"},{key:"org",label:"Organisational forms",cls:"soc",go:"groups"},
+];
+function boxState(k){
+  const c=canvas,filledTasks=c.tasks.filter(t=>has(t.text)).length,filledIlos=c.ilos.filter(o=>has(o.text)).length;
+  switch(k){
+    case"outcomes":return has(c.outcomes)?"✓":"";
+    case"ilos":return filledIlos?filledIlos+(filledIlos===1?" outcome":" outcomes"):"";
+    case"tasks":return filledTasks?filledTasks+(filledTasks===1?" task":" tasks"):"";
+    case"space":return has(c.physical)||has(c.digital)?"✓":"";
+    case"org":return has(c.groups)||has(c.roles)?"✓":"";
+    default:return has(c[k])?"✓":"";
+  }
+}
+function miniBtn(k,label,cls,go,extra=""){const s=boxState(k);return `<button type="button" class="${cls} ${extra} ${s?"done":""}" data-go="${go}">${label}<small>${s||"Empty"}</small></button>`}
+function renderMini(){
+  let h=`<span class="ctx phys">Physical</span><span></span><span class="ctx soc">Social</span>`;
+  h+=miniBtn("outcomes","Learning outcomes","mid","outcomes","c2")+`<span class="arrow">▲</span>`;
+  MINI.forEach(m=>{h+=m.band?`<span class="band">${m.band}</span>`:miniBtn(m.key,m.label,m.cls,m.go)});
+  h+=`<span class="arrow">▲</span>`+miniBtn("ilos","Intended outcomes","mid","secIlos","c2");
+  $("mini").innerHTML=h;
+}
+function alignChecks(){
+  const c=canvas,out=[],ilos=c.ilos.filter(o=>has(o.text)),tasks=c.tasks.filter(t=>has(t.text));
+  if(!ilos.length)return[{cls:"info",text:"Add an intended learning outcome in section 2 to start the check."}];
+  ilos.forEach(o=>{
+    const n=iloNum(o.id),linked=tasks.filter(t=>t.ilos.includes(o.id));
+    if(!linked.length)out.push({cls:"warn",text:`Outcome ${n} has no task linked to it yet.`});
+    if(!has(o.assess))out.push({cls:"warn",text:`Outcome ${n} has no assessment noted.`});
+    else if(/\b(exam|examination|test|quiz)\b/i.test(o.assess)&&linked.length&&linked.every(t=>COLLAB.includes(t.grouping)))
+      out.push({cls:"warn",text:`Outcome ${n} is practised in groups but assessed by ${o.assess.match(/\b(exam|examination|test|quiz)\b/i)[0].toLowerCase()}. Do students practise the way they'll be assessed?`});
+  });
+  tasks.forEach(t=>{if(!t.ilos.length)out.push({cls:"warn",text:`Task ${c.tasks.indexOf(t)+1} isn't linked to an outcome.`})});
+  if(tasks.length&&!has(c.physical)&&!has(c.digital))out.push({cls:"info",text:"Space is empty. Note the physical or digital setting."});
+  if(tasks.length&&!has(c.groups)&&!has(c.roles))out.push({cls:"info",text:"Organisational forms is empty. Note how students will work together."});
+  if(!out.some(x=>x.cls==="warn"))out.unshift({cls:"ok",text:tasks.length?`Every outcome has a task and an assessment, and every task builds an outcome.`:"Outcomes have assessments. Add tasks in section 3."});
+  return out;
+}
+function updateSummary(){
+  renderMini();
+  $("checks").innerHTML=alignChecks().map(x=>`<li class="${x.cls}">${esc(x.text)}</li>`).join("");
+  saveLocal();
+}
+$("mini").addEventListener("click",e=>{
+  const b=e.target.closest("[data-go]");if(!b)return;
+  const el=$(b.dataset.go);if(!el)return;
+  const zone=el.closest(".zone,.panel")||el;
+  zone.scrollIntoView({behavior:"smooth",block:"start"});
+  if(el.matches("textarea,input"))setTimeout(()=>el.focus({preventScroll:true}),350);
+  zone.classList.remove("flash");void zone.offsetWidth;zone.classList.add("flash");
+});
+
+// List editing
+function handleList(container,key,itemSel){
+  const update=e=>{const item=e.target.closest(itemSel);if(!item||!e.target.dataset.key)return;canvas[key][Number(item.dataset.index)][e.target.dataset.key]=e.target.value;if(key==="ilos"&&e.target.dataset.key==="text")refreshChipTitles();updateSummary()};
+  $(container).addEventListener("input",update);$(container).addEventListener("change",update);
+  $(container).addEventListener("click",e=>{
+    const b=e.target.closest("button[data-action]");if(!b)return;
+    const item=b.closest(itemSel),i=Number(item.dataset.index),action=b.dataset.action,list=canvas[key];
+    if(action==="ilo"){const t=list[i],id=b.dataset.id;t.ilos=t.ilos.includes(id)?t.ilos.filter(x=>x!==id):[...t.ilos,id];b.setAttribute("aria-pressed",t.ilos.includes(id));updateSummary();return}
+    if(action==="remove"){const [gone]=list.splice(i,1);if(key==="ilos")canvas.tasks.forEach(t=>t.ilos=t.ilos.filter(x=>x!==gone.id))}
+    if(action==="up"&&i>0)[list[i-1],list[i]]=[list[i],list[i-1]];
+    if(action==="down"&&i<list.length-1)[list[i+1],list[i]]=[list[i],list[i+1]];
+    if(action==="duplicate")list.splice(i+1,0,{...list[i],ilos:[...list[i].ilos]});
+    renderAll();
+  });
+}
+function refreshChipTitles(){document.querySelectorAll("#tasks .chip").forEach(ch=>{const n=iloNum(ch.dataset.id),o=canvas.ilos[n-1];if(o)ch.title=o.text||"Outcome "+n})}
+handleList("ilos","ilos",".item");handleList("tasks","tasks",".task");
+$("addIlo").onclick=()=>{canvas.ilos.push(blankIlo());renderAll()};
+$("addTask").onclick=()=>{canvas.tasks.push(blankTask());renderAll()};
+document.querySelectorAll("[data-field]").forEach(el=>{const f=()=>{syncFields();if(el.id==="stage")applyStage();updateSummary()};el.addEventListener("input",f);el.addEventListener("change",f)});
+
+// Files
+function collect(){syncFields();return JSON.parse(JSON.stringify(canvas))}
+function download(){
+  const data=collect(),blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob),a=document.createElement("a");
+  const safe=(data.title||data.course||"acad-canvas").trim().replace(/[^\p{L}\p{N}_-]+/gu,"-").replace(/^-|-$/g,"");
+  a.href=url;a.download=`${safe||"acad-canvas"}.json`;a.click();URL.revokeObjectURL(url);toast(`Saved as ${a.download}. Check your Downloads folder.`);
+}
+$("downloadBtn").onclick=download;
+$("uploadBtn").onclick=()=>$("fileInput").click();
+$("fileInput").onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;
+  e.target.value="";
+  let next;
+  try{const data=JSON.parse(await file.text());if(!looksLikeCanvas(data))throw Error("Not a canvas");next=normalise(data)}
+  catch(err){alert("Couldn't open this file. Please choose an ACAD canvas .json file saved from this tool.");return}
+  if(canvasHasContent()&&!confirm(`Open "${file.name}"? This replaces the canvas you're working on. Use Save to file first if you want to keep it.`))return;
+  canvas=next;setFields();toast("Saved canvas opened.");
+};
+function canvasHasContent(){
+  syncFields();const c=canvas;
+  return TEXT_KEYS.some(k=>has(c[k]))||c.ilos.some(o=>has(o.text)||has(o.assess))||c.tasks.some(t=>has(t.text)||has(t.tools)||t.grouping||t.setting||t.ilos.length);
+}
+$("newBtn").onclick=()=>{if(!canvasHasContent()||confirm("Start a new canvas? This clears the current canvas from this browser. Use Save to file first if you want to keep it.")){canvas=blank();setFields()}};
+
+// Printout: the canvas laid out like the ACAD diagram, read bottom-up from the intended outcomes.
+function escPrint(s){return esc(s).replace(/\n/g,"<br>")}
+let blankForm=false; // a canvas with nothing in it prints as a blank form to fill in by hand
+const orEmpty=(s,msg="Not filled in.")=>has(s)?`<p>${escPrint(s)}</p>`:blankForm?"":`<p class="muted-print">${msg}</p>`;
+function buildPrint(c){
+  blankForm=!canvasHasContent();
+  const s=STAGE[c.stage]||STAGE.design,num=id=>c.ilos.findIndex(o=>o.id===id)+1;
+  const tasks=c.tasks.filter(t=>has(t.text)||has(t.tools));
+  const taskList=tasks.length?`<ol>${tasks.map(t=>{
+    const bits=[t.grouping,t.setting].filter(Boolean);
+    const ilos=t.ilos.map(num).filter(n=>n>0).sort((a,b)=>a-b);
+    const meta=[bits.join(" · "),has(t.tools)?"Tools: "+escPrint(t.tools):"",ilos.length?`<b>→ Outcome${ilos.length>1?"s":""} ${ilos.join(", ")}</b>`:`<span class="flag">Not linked to an outcome</span>`].filter(Boolean).join(" · ");
+    return `<li>${escPrint(t.text)}<span class="meta">${meta}</span></li>`}).join("")}</ol>`:(blankForm?"":`<p class="muted-print">No tasks entered.</p>`);
+  const two=(l1,v1,l2,v2)=>!has(v1)&&!has(v2)?(blankForm?"":`<p class="muted-print">Not filled in.</p>`):[[l1,v1],[l2,v2]].filter(x=>has(x[1])).map(x=>`<p class="lbl">${x[0]}</p><p>${escPrint(x[1])}</p>`).join("");
+  const box=(cls,title,sub,body,extra="")=>`<div class="box ${cls} ${extra}"><h4>${title}</h4><p class="sub">${sub}</p>${body}</div>`;
+  const ilos=c.ilos.filter(o=>has(o.text)||has(o.assess));
+  const iloRows=ilos.length?ilos.map(o=>{const n=num(o.id),ts=c.tasks.map((t,i)=>t.ilos.includes(o.id)&&(has(t.text)||has(t.tools))?tasks.indexOf(t)+1:0).filter(Boolean);
+    return `<tr><td class="num">${n}</td><td>${escPrint(o.text)}</td><td>${has(o.assess)?escPrint(o.assess):`<span class="flag">Not noted</span>`}</td><td>${ts.length?"Task "+ts.join(", "):`<span class="flag">None</span>`}</td></tr>`}).join("")
+    :blankForm?[1,2,3].map(n=>`<tr><td class="num">${n}</td><td style="height:2.6em"></td><td></td><td></td></tr>`).join(""):`<tr><td colspan="4" class="muted-print">No intended learning outcomes entered.</td></tr>`;
+  const metaBits=[["Course",c.course],["Learners",c.learners],["Designer(s)",c.designers]].filter(x=>has(x[1])).map(x=>`<b>${x[0]}:</b> ${esc(x[1])}`).join("<br>");
+  const changes=has(c.changes)?`<div class="sec keep"><div class="section-heading">Design changes</div><p style="margin:0">${escPrint(c.changes)}</p></div>`:"";
+  return `<div class="print-page">
+    <div class="doc-head"><div><p class="doc-kicker">${blankForm?"ACAD design canvas":s.kicker}</p><h1 class="doc-title">${blankForm?`Learning activity: <span style="display:inline-block;width:16em;border-bottom:1px solid #8b98a1"></span>`:esc(c.title||"Untitled learning activity")}</h1></div><div class="doc-meta">${metaBits}</div></div>
+    <div class="cv">
+      <span></span><span class="ctx phys">Physical context</span><span class="ctx mid">Activity</span><span class="ctx soc">Social context</span>
+      <span></span><span></span>${box("mid","Learning outcomes",s.outcomes,orEmpty(c.outcomes),"solo")}<span></span>
+      <div class="arrows"><span></span><span>▲</span><span></span></div>
+      <div class="band"><span class="band-label">Learners</span>
+        ${box("phys","Learnplace",s.learnplace,orEmpty(c.learnplace))}
+        ${box("mid","Learning activity",s.activity,orEmpty(c.activity))}
+        ${box("soc","Community",s.community+" · convivial relationships",orEmpty(c.community))}
+      </div>
+      <div class="arrows"><span>▲</span><span>▲</span><span>▲</span></div>
+      <div class="band"><span class="band-label">Designer</span>
+        ${box("phys","Space","Tools and artefacts",two("Physical",c.physical,"Digital",c.digital))}
+        ${box("mid","Learning tasks","What students are asked to do",taskList)}
+        ${box("soc","Organisational forms","Social organisation and division of labour",two("Groups and roles",c.groups,"Rules, scripts and timing",c.roles))}
+      </div>
+      <div class="arrows"><span></span><span>▲</span><span></span></div>
+      <span></span><div class="ilo-wrap keep"><p class="ilo-head">Intended learning outcomes <span style="font-weight:400;color:#536572">· students will be able to:</span></p>
+        <table class="doc-table"><colgroup><col style="width:2.2em"><col><col style="width:30%"><col style="width:12%"></colgroup><thead><tr><th>#</th><th>Intended learning outcome</th><th>How it's assessed</th><th>Built by</th></tr></thead><tbody>${iloRows}</tbody></table></div>
+    </div>
+    ${changes}
+    <p class="credit">ACAD canvas adapted from Goodyear (2004) and Goodyear &amp; Carvalho (2014). Read from the bottom: intended outcomes → what you design → what learners do → outcomes.</p>
+  </div>`;
+}
+const MM=96/25.4, PAGE_H=(210-10-13)*MM; // printable height of A4 landscape in CSS px
+function printDoc(){
+  const c=collect(),root=$("printRoot");
+  root.classList.add("measuring");root.innerHTML=buildPrint(c);
+  const setFont=pt=>root.style.setProperty("--pf",pt+"pt");
+  // Use the largest text size (10pt down to 6.5pt) at which the whole canvas fits on one page; otherwise 8pt and let it flow.
+  const fits=pt=>{setFont(pt);return root.scrollHeight<=PAGE_H*0.97};
+  const chosen=[10,9.5,9,8.5,8,7.5,7,6.5].find(fits);
+  setFont(chosen||8);
+  // When it fits with room to spare, share the spare height between the three rows of boxes so the canvas fills the page.
+  if(chosen){const spare=PAGE_H*0.95-root.scrollHeight;if(spare>8){const rows=[root.querySelector(".box.solo"),...root.querySelectorAll(".band")];rows.forEach(r=>{const boxes=r.classList.contains("band")?r.querySelectorAll(".box"):[r];const h=Math.max(...[...boxes].map(b=>b.offsetHeight));boxes.forEach(b=>b.style.minHeight=(h+spare/rows.length)+"px")})}}
+  if(!chosen)root.querySelectorAll(".keep").forEach(s=>{if(s.offsetHeight>PAGE_H*0.85)s.classList.remove("keep")});
+  root.classList.remove("measuring");
+  const cssStr=v=>'"'+String(v||"").replace(/[\\"]/g,"\\$&").replace(/[\n\r]/g," ")+'"';
+  let st=$("printPageStyle");if(!st){st=document.createElement("style");st.id="printPageStyle";document.head.appendChild(st)}
+  st.textContent=`@page{@bottom-left{content:${cssStr([c.course,c.title].filter(Boolean).join(" · ")||"ACAD design canvas")};font:7pt Arial,sans-serif;color:#667680}@bottom-right{content:"Page " counter(page) " of " counter(pages);font:7pt Arial,sans-serif;color:#667680}}`;
+}
+function doPrint(){printDoc();window.print()}
+window.addEventListener("beforeprint",printDoc);
+$("printBtn").onclick=doPrint;
+
+// Help pop-ups: any element with data-help="<dialog id>" opens that dialog.
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-help]");if(!b)return;
+  const d=$(b.dataset.help);if(!d)return;
+  if(d.showModal)d.showModal();else d.setAttribute("open","");
+});
+document.querySelectorAll("dialog.abc-dialog").forEach(d=>d.addEventListener("click",e=>{if(e.target===d||e.target.closest("[data-close]"))d.close()}));
+// If the canvas is open in another tab, both tabs autosave to the same place, so warn.
+window.addEventListener("storage",e=>{if(e.key!==STORAGE_KEY)return;const el=$("autosave");el.textContent="⚠ Changed in another tab. The last tab you type in is the one kept.";el.classList.add("warn")});
+setFields();
+</script>
+</body>
+</html>

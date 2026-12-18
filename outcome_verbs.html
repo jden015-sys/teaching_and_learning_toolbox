@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outcome Verbs · Learning outcome builder</title>
+<style>
+:root{--ink:#172b3a;--muted:#637381;--line:#d8e0e6;--paper:#fff;--bg:#f3f6f8;--blue:#174d6b;--blue2:#e8f1f6;--accent:#287a65;--danger:#a33b3b;--shadow:0 8px 28px rgba(20,43,58,.08)}
+*{box-sizing:border-box}
+html{scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.topbar{background:#102f43;color:#fff;padding:16px max(22px,calc((100vw - 1320px)/2));display:flex;align-items:center;justify-content:space-between;gap:18px;position:sticky;top:0;z-index:10}
+.brand{font-weight:750;letter-spacing:.01em;font-size:18px}.brand small{display:block;color:#c1d3dd;font-size:12px;font-weight:450;margin-top:2px}
+.top-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:flex-end}
+.autosave{font-size:12px;color:#c1d3dd;white-space:nowrap}.autosave.warn{color:#ffd59a}
+.btn-group{display:flex}.btn-group .btn{border-radius:0;margin-left:-1px}.btn-group .btn:first-child{border-radius:7px 0 0 7px;margin-left:0}.btn-group .btn:last-child{border-radius:0 7px 7px 0}
+.shell{max-width:1320px;margin:28px auto;padding:0 22px;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:22px;align-items:start}
+main{min-width:0}.intro{margin:0 0 18px}.intro h1{font-size:26px;margin:0 0 5px;letter-spacing:-.025em}.intro p{margin:0;color:var(--muted)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:21px;margin-bottom:16px;box-shadow:0 2px 8px rgba(20,43,58,.025)}
+.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}.panel h2{font-size:17px;margin:0}.hint{color:var(--muted);font-size:12px;margin:4px 0 0}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.field{min-width:0}.field label{display:block;font-size:12px;font-weight:700;color:#4c606e;margin:0 0 5px}
+.field input,.field textarea,.field select{width:100%;border:1px solid #cbd6de;border-radius:7px;padding:9px 10px;background:#fff;color:var(--ink);outline:none}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:#397c9e;box-shadow:0 0 0 3px #e1eff5}
+.span-2{grid-column:span 2}.span-3{grid-column:span 3}.span-4{grid-column:span 4}.span-6{grid-column:span 6}
+.icon-btn{border:1px solid var(--line);background:#fff;border-radius:6px;padding:5px 8px;color:#526775;font-size:12px}
+.icon-btn:hover{background:#eef4f7}.icon-btn:disabled{opacity:.4;cursor:default}
+.btn{border:1px solid transparent;border-radius:7px;padding:9px 13px;font-weight:650;font-size:13px}
+.btn-primary{background:#1b5878;color:#fff}.btn-primary:hover{background:#12435e}.btn-primary:disabled{background:#9db3c0;cursor:default}
+.btn-light{background:#fff;border-color:#cbd6de;color:#244356}.btn-light:hover{background:#f1f6f8}
+.btn-small{padding:7px 10px;font-size:12px}
+.side{position:sticky;top:96px}.side .panel{padding:18px}
+.side h3{font-size:14px;margin:0 0 10px}.side p{font-size:13px;color:var(--muted);margin:0 0 12px}
+.side .btn{width:100%;margin:4px 0}
+.note{font-size:12px;color:var(--muted);line-height:1.5}
+.link-btn{background:none;border:0;padding:0;color:#1b5878;font-size:12px;font-weight:650;text-decoration:underline;cursor:pointer}
+.hidden{display:none!important}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#173d52;color:white;padding:10px 15px;border-radius:8px;box-shadow:var(--shadow);font-size:13px;z-index:20}
+.empty{border:1px dashed #cbd6de;border-radius:9px;padding:12px 14px;color:var(--muted);font-size:13px;background:#fcfdfe}
+/* dialogs (same as other toolbox tools) */
+.abc-dialog{width:min(920px,calc(100vw - 32px));max-height:calc(100vh - 40px);border:0;border-radius:14px;padding:0;color:var(--ink);box-shadow:0 18px 60px rgba(10,30,45,.3)}
+.abc-dialog-body{padding:22px}
+.abc-dialog::backdrop{background:rgba(16,47,67,.45)}
+.abc-dialog-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:14px}
+.abc-dialog h2{margin:0 0 6px;font-size:20px}.abc-dialog-head p{margin:0;color:var(--muted);font-size:13px}
+.abc-dialog h3{font-size:15px;margin:16px 0 6px}.abc-dialog p,.abc-dialog li{font-size:13px}
+.abc-dialog ul{padding-left:18px;margin:0 0 8px}.abc-dialog li{margin-bottom:3px}
+.help-table{width:100%;border-collapse:collapse;font-size:12.5px;background:#fff}
+.help-table th,.help-table td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}.help-table th{background:#eaf0f3;font-size:12px}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.good{color:#1f6b55;font-weight:700}.bad{color:#a33b3b;font-weight:700}
+/* framework switch */
+.seg{display:inline-flex;border:1px solid #cbd6de;border-radius:8px;overflow:hidden;flex-wrap:wrap}
+.seg button{border:0;background:#fff;padding:8px 12px;font-size:13px;font-weight:650;color:#244356;border-right:1px solid #cbd6de}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:#1b5878;color:#fff}
+.finder-tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.search{flex:1;min-width:200px;position:relative}
+.search input{width:100%;border:1px solid #cbd6de;border-radius:7px;padding:9px 10px 9px 32px;outline:none}
+.search input:focus{border-color:#397c9e;box-shadow:0 0 0 3px #e1eff5}
+.search:before{content:"⌕";position:absolute;left:11px;top:6px;font-size:18px;color:#8696a2}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:0 0 12px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+/* ladder */
+.ladder{display:flex;align-items:flex-end;gap:4px;margin:4px 0 16px}
+.step{flex:1;border:0;border-radius:7px 7px 3px 3px;padding:8px 6px;font-size:12px;font-weight:750;text-align:center;line-height:1.2;min-width:0}
+.step small{display:block;font-weight:500;font-size:10.5px;opacity:.9;margin-top:2px}
+.ladder-axis{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin:-10px 0 14px;text-transform:uppercase;letter-spacing:.05em}
+/* level cards */
+.levels{display:grid;gap:12px}
+.level{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.level-head{display:flex;gap:12px;align-items:baseline;padding:10px 14px;flex-wrap:wrap}
+.level-head h3{margin:0;font-size:15px}.level-head .sum{font-size:13px;font-weight:600;opacity:.95}
+.level-head .count{margin-left:auto;font-size:12px;opacity:.85}
+.level-body{padding:12px 14px}
+.level-desc{font-size:13px;color:#4c606e;margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--c);background:var(--t);color:var(--ink);border-radius:999px;padding:4px 10px;font-size:13px;line-height:1.3;display:inline-flex;align-items:center;gap:5px}
+.chip:hover,.chip:focus-visible{background:var(--c);color:var(--k);outline:none}
+.chip.sel{background:var(--c);color:var(--k);box-shadow:0 0 0 2px #fff,0 0 0 4px var(--c)}
+.chip .n{font-size:10px;font-weight:800;background:#fff;color:#4c606e;border-radius:999px;padding:0 5px;border:1px solid #cbd6de}
+.chip.vague{border-style:dashed;background:#fff;color:#7a8791}
+.chip.vague:after{content:"⚠";font-size:11px;color:#a3661b}
+.chip.vague:hover,.chip.vague.sel{color:var(--k)}
+.chip mark{background:#fff2a8;color:inherit;border-radius:2px;padding:0 1px}
+.no-results{font-size:13px;color:var(--muted)}
+/* builder */
+.preview{border:1px solid var(--line);border-left:5px solid #1b5878;border-radius:9px;background:#f8fbfc;padding:13px 15px;font-size:16px;margin:14px 0 10px;min-height:52px}
+.preview .ph{color:#9aa8b2}
+.preview .v{font-weight:750;border-bottom:3px solid var(--c,#1b5878)}
+.checks{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:5px}
+.checks li{font-size:13px;border-radius:7px;padding:7px 10px 7px 30px;position:relative;line-height:1.4}
+.checks li:before{position:absolute;left:10px;top:7px;font-weight:800}
+.checks .ok{background:#e3f2ec;color:#1f5e4b}.checks .ok:before{content:"✓"}
+.checks .warn{background:#fff3d6;color:#7a5000}.checks .warn:before{content:"!"}
+.checks .info{background:#eaf1f6;color:#2c4a5c}.checks .info:before{content:"i"}
+.pill{display:inline-block;border-radius:999px;padding:1px 8px;font-size:11.5px;font-weight:750;background:var(--c);color:var(--k);margin:1px 3px 1px 0;white-space:nowrap}
+.builder-actions{display:flex;gap:8px;flex-wrap:wrap}
+.example-box{font-size:12.5px;background:#f5f8fa;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-top:6px;color:#4c606e}
+/* outcomes */
+.outcomes{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.outcome{border:1px solid var(--line);border-left:5px solid var(--c,#cbd6de);border-radius:9px;padding:10px 12px;background:#fcfdfe;display:flex;gap:12px;align-items:flex-start}
+.outcome .num{font-weight:800;color:#345264;min-width:20px}
+.outcome .txt{flex:1;min-width:0}
+.outcome .meta{margin-top:4px;font-size:12px;color:var(--muted)}
+.outcome .acts{display:flex;gap:4px;flex:none}
+.spread{display:flex;height:12px;border-radius:6px;overflow:hidden;background:#eef2f5;margin:6px 0 4px}
+.spread span{display:block;height:100%}
+.spread-key{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11.5px;color:var(--muted)}
+.spread-key i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+/* side verb card */
+.verb-card h3{font-size:20px!important;margin:0 0 6px!important}
+.verb-card .lv{margin:0 0 10px}
+.verb-card .callout{font-size:12.5px;border-radius:8px;padding:8px 10px;margin:0 0 10px;line-height:1.45}
+.callout.warn{background:#fff3d6;color:#6b4700}.callout.info{background:#eaf1f6;color:#2c4a5c}
+.tips{margin:0;padding-left:18px;font-size:13px;color:#4c606e}.tips li{margin-bottom:6px}
+@media(max-width:900px){.shell{grid-template-columns:1fr}.side{position:static}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.span-2,.span-3,.span-4,.span-6{grid-column:span 2}.cols2{grid-template-columns:1fr}}
+@media(max-width:560px){.topbar{align-items:flex-start;flex-direction:column;position:static}.top-actions{justify-content:flex-start}.shell{padding:0 12px;margin:18px auto}.panel{padding:15px}.grid{grid-template-columns:1fr}.span-2,.span-3,.span-4,.span-6{grid-column:span 1}.ladder{flex-wrap:wrap}.step{flex:1 1 30%}.ladder-axis{display:none}}
+/* print */
+#printRoot{display:none;font:var(--pf,9pt)/1.3 Arial,Helvetica,sans-serif;color:#172b3a;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#printRoot.measuring{display:block;position:absolute;left:-99999px;top:0;width:186mm;background:#fff}
+#printRoot *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#printRoot .p-page+.p-page{break-before:page;page-break-before:always}
+#printRoot .doc-head{border-bottom:2px solid #163d55;padding-bottom:.4em;margin:0 0 .8em;display:flex;justify-content:space-between;align-items:flex-end;gap:2em}
+#printRoot .doc-kicker{font-size:.85em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#536572;margin:0 0 .2em}
+#printRoot .doc-title{font-size:1.9em;font-weight:700;margin:0;color:#163d55;line-height:1.15}
+#printRoot .doc-src{font-size:.85em;color:#536572;text-align:right}
+#printRoot .p-level{border:1px solid #b9c4cc;border-radius:.4em;margin:0 0 .55em;break-inside:avoid;overflow:hidden}
+#printRoot .p-level-head{padding:.3em .6em;font-weight:700;display:flex;gap:1em;align-items:baseline}
+#printRoot .p-level-head span{font-weight:400;font-size:.92em}
+#printRoot .p-verbs{padding:.35em .6em .45em;line-height:1.5}
+#printRoot .p-verbs b{font-weight:400;white-space:nowrap}
+#printRoot .p-verbs b+b:before{content:" · ";color:#9aa7b0;white-space:normal}
+#printRoot .p-key{font-size:.85em;color:#536572;margin-top:.5em}
+#printRoot .p-out{margin:0;padding:0;list-style:none}
+#printRoot .p-out li{border:1px solid #b9c4cc;border-left:.5em solid var(--c);border-radius:.3em;padding:.5em .7em;margin:0 0 .5em;break-inside:avoid;font-size:1.1em}
+#printRoot .p-out .m{display:block;font-size:.8em;color:#536572;margin-top:.2em}
+@page{size:A4 portrait;margin:12mm 12mm 12mm}
+@media print{
+  body{background:#fff}
+  .topbar,.shell,.toast,.abc-dialog{display:none!important}
+  #printRoot{display:block!important}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">Outcome Verbs <small>Choose verbs and write learning outcomes · Bloom's and SOLO</small></div>
+  <div class="top-actions">
+    <span class="autosave" id="autosave" role="status" title="Your outcomes are saved automatically in this browser.">✓ Autosaved in this browser</span>
+    <div class="btn-group" role="group" aria-label="Outcomes file">
+      <button class="btn btn-light" id="newBtn" title="Clear your outcomes and start again">New list</button>
+      <button class="btn btn-light" id="uploadBtn" title="Open a .json file you saved earlier">Open saved file</button>
+      <button class="btn btn-light" id="downloadBtn" title="Download your outcomes as a .json file you can reopen later">Save to file</button>
+    </div>
+    <button class="btn btn-primary" id="printBtn" title="Print your outcomes and a one-page verb sheet. Choose Save as PDF in the print dialog for a PDF.">Print or save PDF</button>
+    <input type="file" id="fileInput" accept=".json,application/json" class="hidden">
+  </div>
+</header>
+
+<div class="shell">
+<main>
+  <div class="intro">
+    <h1>Find the right verb for a learning outcome</h1>
+    <p>Browse verbs by level of thinking, click one to start an outcome, and check it reads as something students can <em>do</em> and you can observe.</p>
+  </div>
+
+  <section class="panel" id="finderPanel">
+    <div class="panel-head">
+      <div><h2>1. Verb finder</h2><p class="hint">Levels run from lower-order thinking (first) to higher-order thinking (last). <button type="button" class="link-btn" data-help="aboutDialog">About these frameworks</button></p></div>
+    </div>
+    <div class="finder-tools">
+      <div class="seg" role="group" aria-label="Framework" id="fwSwitch"></div>
+      <div class="search"><input id="search" type="search" placeholder="Search verbs, e.g. explain" aria-label="Search verbs"></div>
+    </div>
+    <div class="ladder" id="ladder"></div>
+    <div class="ladder-axis"><span>Lower-order thinking</span><span>Higher-order thinking</span></div>
+    <div class="legend">
+      <span><span class="chip" style="--c:#cbd6de;--t:#fff;pointer-events:none">Explain <span class="n">6</span></span> appears in this many levels: context decides the level</span>
+      <span><span class="chip vague" style="--c:#cbd6de;pointer-events:none">Understand</span> hard to observe: pick something more concrete</span>
+    </div>
+    <div class="levels" id="levels"></div>
+  </section>
+
+  <section class="panel" id="builderPanel">
+    <div class="panel-head">
+      <div><h2>2. Outcome builder</h2><p class="hint">One verb, then what students do it to, then the context or standard if it helps. <button type="button" class="link-btn" data-help="writingDialog">How to write good outcomes</button></p></div>
+    </div>
+    <div class="grid">
+      <div class="field span-6"><label for="stem">Start with</label>
+        <select id="stem">
+          <option>By the end of this session, students will be able to</option>
+          <option>By the end of this course, students will be able to</option>
+          <option>By the end of this programme, graduates will be able to</option>
+          <option>Students will be able to</option>
+          <option value="">(no lead-in)</option>
+        </select></div>
+      <div class="field span-2"><label for="verb">Verb</label><input id="verb" list="verbList" placeholder="Click a verb above or type" autocomplete="off"><datalist id="verbList"></datalist></div>
+      <div class="field span-4"><label for="object">What students will do it to</label><input id="object" placeholder="e.g. the causes of antibiotic resistance"></div>
+      <div class="field span-4"><label for="context">Context, conditions or standard <span style="font-weight:400">(optional)</span></label><input id="context" placeholder="e.g. using evidence from at least two peer-reviewed sources"></div>
+      <div class="field span-2" id="kdField"><label for="kd">Type of knowledge <span style="font-weight:400">(optional)</span> <button type="button" class="link-btn" data-help="matrixDialog">?</button></label>
+        <select id="kd"><option value="">Not set</option><option>Factual</option><option>Conceptual</option><option>Procedural</option><option>Metacognitive</option></select></div>
+    </div>
+    <div id="exampleBox" class="example-box hidden"></div>
+    <div class="preview" id="preview" aria-live="polite"></div>
+    <ul class="checks" id="checks" aria-live="polite"></ul>
+    <div class="builder-actions">
+      <button class="btn btn-primary" id="addBtn">Add to my outcomes</button>
+      <button class="btn btn-light hidden" id="cancelEditBtn">Cancel edit</button>
+      <button class="btn btn-light" id="clearBtn">Clear builder</button>
+    </div>
+  </section>
+
+  <section class="panel" id="outcomesPanel">
+    <div class="panel-head">
+      <div><h2>3. My outcomes</h2><p class="hint">Two to four outcomes is usually right for a one- or two-hour session. Aim for a spread of levels across a course.</p></div>
+      <button class="btn btn-light btn-small" id="copyBtn">Copy all</button>
+    </div>
+    <div class="grid" style="margin-bottom:12px">
+      <div class="field span-6"><label for="title">Course, session or topic <span style="font-weight:400">(shown on the printout)</span></label><input id="title" placeholder="e.g. BIOSCI 101 · Week 3 · Antibiotic resistance"></div>
+    </div>
+    <div id="spreadWrap"></div>
+    <ol class="outcomes" id="outcomes"></ol>
+  </section>
+</main>
+
+<aside class="side">
+  <section class="panel verb-card" id="verbCard">
+    <h3 id="vcName">Pick a verb</h3>
+    <div id="vcBody"><p>Click any verb in the finder to see which levels it belongs to, with tips for using it.</p></div>
+  </section>
+  <section class="panel">
+    <h3>Quick reminders</h3>
+    <ul class="tips">
+      <li>Write what students will be able to <strong>do</strong>, not what you will teach or what they will attend.</li>
+      <li>Use <strong>one verb</strong> per outcome so it is clear what to assess.</li>
+      <li>Match the verb to the level you will actually assess. If the test asks them to list, the outcome shouldn't say evaluate.</li>
+      <li>Verbs that sit at several levels need a precise object to show the level.</li>
+    </ul>
+    <button class="btn btn-light" data-help="matrixDialog">Examples by type of knowledge</button>
+    <button class="btn btn-light" data-help="writingDialog">How to write good outcomes</button>
+  </section>
+  <section class="panel">
+    <h3>Printing</h3>
+    <p>Print or save PDF gives your outcomes plus a one-page verb sheet for the framework you are viewing.</p>
+    <button class="btn btn-light" id="printSheetBtn">Print verb sheet only</button>
+  </section>
+</aside>
+</div>
+
+<dialog id="writingDialog" class="abc-dialog" aria-labelledby="writingTitle"><div class="abc-dialog-body">
+  <div class="abc-dialog-head"><div><h2 id="writingTitle">Writing good learning outcomes</h2>
+    <p>A learning outcome says what students will be able to do by the end of a session or course, in a way you could observe or check.</p></div>
+    <button type="button" class="icon-btn" data-close aria-label="Close">✕</button></div>
+  <div class="cols2">
+    <div>
+      <h3>The parts of an outcome</h3>
+      <ul>
+        <li><strong>Lead-in:</strong> "By the end of this session, students will be able to…"</li>
+        <li><strong>Verb:</strong> one observable action at the level you will assess.</li>
+        <li><strong>Object:</strong> the knowledge or skill, stated precisely.</li>
+        <li><strong>Context or standard</strong> (optional): conditions, tools, or how well.</li>
+      </ul>
+      <h3>Outcomes, not activities</h3>
+      <p>"Attend the lab" or "read chapter 3" are activities. Ask what students can do <em>afterwards</em> because of them, for example "carry out a titration to within 0.1 mL".</p>
+      <h3>Check alignment</h3>
+      <p>Your teaching activities should let students practise the verb, and your assessment should ask them to do it. If the outcome says evaluate, students need a chance to evaluate.</p>
+    </div>
+    <div>
+      <h3>Weaker and stronger</h3>
+      <table class="help-table"><thead><tr><th>Weaker</th><th>Stronger</th></tr></thead><tbody>
+        <tr><td>Understand the water cycle.</td><td>Explain how evaporation and condensation drive the water cycle.</td></tr>
+        <tr><td>Know the main statistical tests.</td><td>Choose an appropriate statistical test for a given research question and justify the choice.</td></tr>
+        <tr><td>Appreciate cultural safety in nursing.</td><td>Evaluate a care plan against the principles of cultural safety.</td></tr>
+        <tr><td>Learn and apply referencing.</td><td>Reference sources correctly in APA 7th style. <span class="note">(one verb)</span></td></tr>
+        <tr><td>Be familiar with Excel.</td><td>Use pivot tables in Excel to summarise a survey dataset.</td></tr>
+      </tbody></table>
+      <h3>Verbs to avoid</h3>
+      <p>Understand, know, learn, appreciate, be aware of, be familiar with, grasp. They describe what happens in a student's head, which you can't see. Ask yourself: "What would a student do to show me they understand?" and use that verb.</p>
+    </div>
+  </div>
+</div></dialog>
+
+<dialog id="matrixDialog" class="abc-dialog" aria-labelledby="matrixTitle"><div class="abc-dialog-body">
+  <div class="abc-dialog-head"><div><h2 id="matrixTitle">Examples by type of knowledge</h2>
+    <p>Bloom's revised taxonomy has two dimensions. The <strong>verb</strong> names the cognitive process. The <strong>object</strong> names the type of knowledge. Each cell shows an example outcome for that combination.</p></div>
+    <button type="button" class="icon-btn" data-close aria-label="Close">✕</button></div>
+  <div style="overflow-x:auto"><table class="help-table" id="matrixTable"></table></div>
+  <h3>Types of knowledge</h3>
+  <ul>
+    <li><strong>Factual:</strong> the basic elements students must know to be acquainted with a discipline or solve problems in it.</li>
+    <li><strong>Conceptual:</strong> the relationships among the basic elements within a larger structure that enable them to function together.</li>
+    <li><strong>Procedural:</strong> how to do something; methods of inquiry, and criteria for using skills, algorithms, techniques and methods.</li>
+    <li><strong>Metacognitive:</strong> knowledge of cognition in general, and awareness and knowledge of one's own thinking.</li>
+  </ul>
+  <p class="note">Adapted from <em>A Model of Learning Objectives</em> by Rex Heer, Center for Excellence in Learning and Teaching, Iowa State University (CC BY-SA 4.0), based on Anderson &amp; Krathwohl (2001). Spelling adapted to NZ English.</p>
+</div></dialog>
+
+<dialog id="aboutDialog" class="abc-dialog" aria-labelledby="aboutTitle"><div class="abc-dialog-body">
+  <div class="abc-dialog-head"><div><h2 id="aboutTitle">About these frameworks</h2>
+    <p>Pick the framework your programme or institution uses. If you're not sure, Bloom's revised is the most widely used.</p></div>
+    <button type="button" class="icon-btn" data-close aria-label="Close">✕</button></div>
+  <ul>
+    <li><strong>Bloom's revised (2001):</strong> Anderson, L. W., &amp; Krathwohl, D. R. (Eds.). (2001). <em>A taxonomy for learning, teaching, and assessing: A revision of Bloom's taxonomy of educational objectives.</em> Longman. Uses verbs for level names and puts Create at the top.</li>
+    <li><strong>Bloom's original (1956):</strong> Bloom, B. S., Engelhart, M. D., Furst, E. J., Hill, W. H., &amp; Krathwohl, D. R. (1956). <em>Taxonomy of educational objectives: Handbook I, the cognitive domain.</em> David McKay. Uses nouns for level names and puts Evaluation at the top.</li>
+    <li><strong>Bloom's digital:</strong> Churches, A. (2008). <em>Bloom's digital taxonomy.</em> Adds digital practices to each revised level. Churches lists them as -ing words (blogging, podcasting); here they are shown in base form so they fit "students will be able to…".</li>
+    <li><strong>SOLO taxonomy:</strong> Biggs, J. B., &amp; Collis, K. F. (1982). <em>Evaluating the quality of learning: The SOLO taxonomy.</em> Academic Press; and Biggs, J., &amp; Tang, C. (2011). <em>Teaching for quality learning at university</em> (4th ed.). Describes how well students connect ideas, from one idea to an integrated whole and beyond. Widely used in Aotearoa New Zealand.</li>
+  </ul>
+  <h3>A note on verb lists</h3>
+  <p>No verb belongs to only one level. A verb gives a strong hint, but the object and context decide the level. "Explain the definition of osmosis" is understanding; "explain why a new drug failed in trials using pharmacokinetic data" is analysis or evaluation. Use the count badge to spot verbs that need extra care.</p>
+</div></dialog>
+
+<div id="printRoot" aria-hidden="true"></div>
+<div class="toast hidden" id="toast" role="status"></div>
+
+<script>
+const FW={"original":{"name":"Bloom's original (1956)","source":"Bloom et al. (1956)","levels":[{"name":"Knowledge","color":"#1176DD","ink":"#fff","summary":"Recall information","desc":"Knowledge involves the recall of specifics and universals, the recall of methods and processes, or the recall of a pattern, structure, or setting.","verbs":["Arrange","Count","Define","Describe","Draw","Duplicate","Enumerate","Explain","Find","Identify","Illustrate","Label","List","Locate","Match","Memorise","Name","Omit","Order","Outline","Read","Recall","Recite","Recognise","Record","Relate","Repeat","Reproduce","Review","Select","Sequence","State","Study","Tabulate","Tell","Trace","Underline","View","Write"]},{"name":"Comprehension","color":"#22B3F2","ink":"#0d3a4f","summary":"Grasp and restate meaning","desc":"Comprehension refers to a type of understanding or apprehension such that the individual knows what is being communicated and can make use of the material or idea being communicated without necessarily relating it to other material or seeing its fullest implications.","verbs":["Associate","Cite","Classify","Compare","Comprehend","Conclude","Contrast","Convert","Defend","Demonstrate","Describe","Determine","Discuss","Distinguish","Estimate","Explain","Express","Extend","Extract","Generalise","Identify","Illustrate","Indicate","Infer","Interpret","Interrelate","Judge","Locate","Match","Outline","Paraphrase","Predict","Recognise","Relate","Report","Restate","Review","Rewrite","Select","Summarise","Tell","Trace","Translate"]},{"name":"Application","color":"#35A872","ink":"#fff","summary":"Use ideas in concrete situations","desc":"Application refers to the use of abstractions in particular and concrete situations.","verbs":["Act","Administer","Apply","Articulate","Assess","Change","Chart","Choose","Classify","Collect","Complete","Compute","Construct","Contribute","Control","Demonstrate","Determine","Develop","Discover","Dramatise","Draw","Employ","Establish","Examine","Explain","Extend","Generalise","Illustrate","Imitate","Implement","Include","Inform","Instruct","Interpret","Interview","Manipulate","Modify","Operate","Organise","Paint","Participate","Practise","Predict","Prepare","Produce","Provide","Relate","Report","Review","Schedule","Select","Show","Sketch","Solve","Teach","Transfer","Use","Utilise","Write"]},{"name":"Analysis","color":"#FCD463","ink":"#4a3a00","summary":"Break material into parts and relationships","desc":"Analysis represents the breakdown of a communication into its constituent elements or parts such that the relative hierarchy of ideas is made clear and/or the relations between ideas expressed are made explicit.","verbs":["Analyse","Appraise","Break down","Calculate","Categorise","Characterise","Classify","Compare","Conclude","Connect","Contrast","Correlate","Criticise","Debate","Deconstruct","Deduce","Detect","Develop","Devise","Diagram","Differentiate","Discriminate","Distill","Distinguish","Examine","Experiment","Explain","Focus","Identify","Illustrate","Infer","Inspect","Inventory","Investigate","Limit","Model","Outline","Prioritise","Question","Recognise","Relate","Research","Select","Separate","Subdivide","Survey"]},{"name":"Synthesis","color":"#FBA94B","ink":"#4d2800","summary":"Put parts together into a new whole","desc":"Synthesis involves the putting together of elements and parts so as to form a whole.","verbs":["Adapt","Anticipate","Argue","Arrange","Assemble","Categorise","Collaborate","Collect","Combine","Communicate","Compare","Compile","Comply","Compose","Construct","Contrast","Create","Design","Develop","Devise","Explain","Express","Facilitate","Formulate","Generate","Hypothesise","Incorporate","Individualise","Initiate","Integrate","Intervene","Invent","Make","Manage","Model","Modify","Negotiate","Organise","Originate","Perform","Plan","Predict","Prepare","Pretend","Produce","Progress","Propose","Rearrange","Reconstruct","Reinforce","Relate","Reorganise","Revise","Rewrite","Role-play","Set up","Structure","Substitute","Summarise","Support","Tell","Validate","Write"]},{"name":"Evaluation","color":"#D83B43","ink":"#fff","summary":"Judge value against criteria","desc":"Evaluation engenders judgments about the value of material and methods for given purposes.","verbs":["Appraise","Argue","Assess","Attach","Choose","Compare","Conclude","Consider","Contrast","Criticise","Critique","Debate","Decide","Defend","Describe","Determine","Discriminate","Discuss","Estimate","Evaluate","Explain","Interpret","Judge","Justify","Measure","Predict","Prioritise","Prove","Rank","Rate","Recommend","Reframe","Relate","Revise","Score","Select","Summarise","Support","Value","Verify"]}]},"revised":{"name":"Bloom's revised (2001)","source":"Anderson & Krathwohl (2001)","levels":[{"name":"Remembering","color":"#1176DD","ink":"#fff","summary":"Recall facts and basic concepts","desc":"Remembering involves the retrieving, recalling, or recognising relevant knowledge from long-term memory.","verbs":["Arrange","Choose","Cite","Count","Define","Describe","Distinguish","Draw","Enumerate","Find","Group","Identify","Index","Indicate","Label","List","Locate","Match","Memorise","Name","Omit","Outline","Point out","Provide","Quote","Read","Recall","Recite","Recognise","Record","Relate","Repeat","Report","Reproduce","Retrieve","Review","Select","Sequence","Show","Sort","Spell","State","Study","Tabulate","Tell","Trace","Underline","Write"]},{"name":"Understanding","color":"#22B3F2","ink":"#0d3a4f","summary":"Explain ideas or concepts","desc":"Understanding refers to the ability to demonstrate comprehension through one or more forms of explanation.","verbs":["Abstract","Acquire","Add","Annotate","Approximate","Arrange","Articulate","Associate","Calculate","Categorise","Characterise","Choose","Cite examples of","Clarify","Classify","Compare","Compute","Conclude","Contrast","Convert","Critique","Defend","Demonstrate","Demonstrate use of","Describe","Detail","Determine","Diagram","Differentiate","Discriminate","Discuss","Distinguish","Elaborate","Estimate","Examine","Exemplify","Expand upon","Explain","Express","Extend","Extrapolate","Factor","Generalise","Give examples of","Give in own words","Give main idea","Identify","Illustrate","Infer","Interact","Interpolate","Interpret","Locate","Match","Observe","Order","Outline","Paraphrase","Pick","Picture graphically","Practise","Predict","Rearrange","Recognise","Reference","Reiterate","Relate","Reorder","Rephrase","Report","Represent","Respond","Restate","Review","Rewrite","Select","Show","Simulate","Subtract","Summarise","Tell","Transform","Translate","Visualise"]},{"name":"Applying","color":"#35A872","ink":"#fff","summary":"Use information in a new situation","desc":"Applying refers to being able to use information or skills in new situations.","verbs":["Acquire","Adapt","Allocate","Alphabetise","Apply","Ascertain","Assign","Attain","Avoid","Back up","Build","Calculate","Capture","Carry out","Change","Choose","Classify","Collect","Complete","Compute","Conclude","Conduct","Construct","Customise","Demonstrate","Depreciate","Derive","Determine","Develop","Diminish","Discover","Dramatise","Draw","Employ","Examine","Execute","Exercise","Exhibit","Experiment with","Explore","Expose","Express","Factor","Figure out","Generalise","Give an example of","Graph","Handle","Identify","Illustrate","Implement","Infer","Initiate","Interconvert","Interpret","Interview","Investigate","List","Make use of","Manipulate","Model","Modify","Operate","Operationalise","Organise","Outline","Personalise","Plan","Plot","Practise","Predict","Prepare","Price","Process","Produce","Project","Provide","Relate","Round off","Schedule","Select","Sequence","Shop","Show","Simulate","Sketch","Solve","Subscribe","Tabulate","Transcribe","Transfer","Translate","Use","Utilise"]},{"name":"Analysing","color":"#FCD463","ink":"#4a3a00","summary":"Draw connections among ideas","desc":"Analysing requires the student to be able to break material into its constituent parts and determine how the parts relate to one another and/or to an overall structure or purpose.","verbs":["Analyse","Appraise","Arrange","Associate","Assume","Audit","Blueprint","Breadboard","Break down","Calculate","Catalogue","Categorise","Characterise","Classify","Compare","Conclude","Confirm","Connect","Contrast","Correct","Correlate","Criticise","Debate","Deconstruct","Deduce","Detect","Determine","Develop","Diagnose","Diagram","Differentiate","Discover","Discriminate","Discuss","Dissect","Distinguish","Divide","Document","Draw conclusions","Ensure","Estimate","Evaluate","Examine","Experiment","Explain","Explore","Extrapolate","Figure out","Graph","Group","Identify","Illustrate","Infer","Inquire","Inspect","Integrate","Inventory","Investigate","Lay out","List","Manage","Maximise","Minimise","Optimise","Order","Organise","Outline","Point out","Predict","Prioritise","Proofread","Query","Question","Relate","Select","Separate","Simplify","Solve","Structure","Subdivide","Survey","Take part in","Test","Test for","Train","Transform"]},{"name":"Evaluating","color":"#FBA94B","ink":"#4d2800","summary":"Justify a stand or decision","desc":"Evaluating requires the student to make judgements based on criteria and standards.","verbs":["Agree","Appraise","Argue","Assess","Award","Choose","Compare","Conclude","Consider","Contrast","Convince","Counsel","Criticise","Critique","Debate","Decide","Deduce","Defend","Determine","Diagnose","Direct","Discriminate","Discuss","Disprove","Enhance","Estimate","Evaluate","Explain","Grade","Hire","Influence","Interpret","Investigate","Judge","Justify","Mark","Measure","Perceive","Predict","Prescribe","Prioritise","Probe","Project-manage","Prove","Rank","Rate","Recommend","Referee","Reframe","Reject","Relate","Release","Report on","Research","Review","Revise","Rule on","Score","Select","Standardise","Summarise","Support","Test","Validate","Value","Verify"]},{"name":"Creating","color":"#D83B43","ink":"#fff","summary":"Produce new or original work","desc":"When creating, a student must put elements together to form a new coherent or functional whole, thereby reorganising elements into a new pattern or structure.","verbs":["Abstract","Act","Adapt","Add to","Animate","Anticipate","Arrange","Assemble","Blend","Budget","Build","Categorise","Change","Choose","Code","Collaborate","Collect","Combine","Communicate","Compare","Compile","Compose","Concoct","Constitute","Construct","Contrast","Cope","Correspond","Create","Cultivate","Debug","Delete","Depict","Design","Develop","Devise","Dictate","Discuss","Elaborate","Enhance","Establish","Estimate","Explain","Express","Facilitate","Find an unusual way","Forecast","Format","Formulate","Generalise","Generate","Handle","Hypothesise","Imagine","Import","Improve","Incorporate","Individualise","Infer","Integrate","Interface","Invent","Join","Lecture","Make","Make up","Manage","Maximise","Minimise","Model","Modify","Network","Organise","Originate","Outline","Overhaul","Perform","Plan","Portray","Predict","Prepare","Prescribe","Produce","Program","Propose","Rearrange","Reconstruct","Relate","Reorganise","Revise","Rewrite","Set up","Solve","Specify","Summarise","Suppose","Synthesise","Test","Theorise","Write"]}]},"digital":{"name":"Bloom's digital","source":"Churches (2008)","levels":[{"name":"Remembering","color":"#1176DD","ink":"#fff","summary":"Recall facts and basic concepts","desc":"Remembering involves the retrieving, recalling, or recognising relevant knowledge from long-term memory.","verbs":["Bookmark","Bullet-point","Copy","Define","Describe","Duplicate","Find","Google","Highlight","Identify","List","Listen","Locate","Match","Memorise","Name","Network","Outline","Quote","Recognise","Repeat","Retrieve","Search","Select","Social bookmark","Social network","Tabulate"]},{"name":"Understanding","color":"#22B3F2","ink":"#0d3a4f","summary":"Explain ideas or concepts","desc":"Understanding refers to the ability to demonstrate comprehension through one or more forms of explanation.","verbs":["Advanced search","Annotate","Associate","Blog","Boolean search","Categorise","Classify","Comment","Compare","Contrast","Estimate","Exemplify","Explain","Express","Extend","Gather","Group","Infer","Interpret","Journal","Paraphrase","Post on social media","Predict","Relate","Subscribe","Summarise","Tag"]},{"name":"Applying","color":"#35A872","ink":"#fff","summary":"Use information in a new situation","desc":"Applying refers to being able to use information or skills in new situations.","verbs":["Act out","Articulate","Carry out","Chart","Choose","Determine","Display","Edit","Examine","Execute","Experiment","Hack","Implement","Integrate","Interview","Judge","Load","Operate","Paint","Play","Prepare","Present","Re-enact","Run","Share","Sketch","Upload","Use"]},{"name":"Analysing","color":"#FCD463","ink":"#4a3a00","summary":"Draw connections among ideas","desc":"Analysing requires the student to be able to break material into its constituent parts and determine how the parts relate to one another and/or to an overall structure or purpose.","verbs":["Advertise","Appraise","Attribute","Break down","Calculate","Categorise","Compare","Correlate","Crack","Deconstruct","Deduce","Distinguish","Divide","Estimate","Explain","Find","Illustrate","Integrate","Link","Mash up","Media clip","Mind-map","Organise","Outline","Question","Reverse engineer","Structure","Validate"]},{"name":"Evaluating","color":"#FBA94B","ink":"#4d2800","summary":"Justify a stand or decision","desc":"Evaluating requires the student to make judgements based on criteria and standards.","verbs":["Argue","Assess","Check","Collaborate","Comment","Comment on blogs","Criticise","Critique","Debate","Defend","Detect","Editorialise","Experiment","Grade","Hypothesise","Judge","Measure","Moderate","Monitor","Network","Post","Predict","Rate","Refactor","Reflect","Review","Score","Test","Validate"]},{"name":"Creating","color":"#D83B43","ink":"#fff","summary":"Produce new or original work","desc":"When creating, a student must put elements together to form a new coherent or functional whole, thereby reorganising elements into a new pattern or structure.","verbs":["Adapt","Animate","Blog","Broadcast","Build","Build a wiki","Collaborate","Compose","Construct","Design","Devise","Direct","Facilitate","Film","Invent","Lead","Make","Manage","Mix","Negotiate","Plan","Podcast","Produce","Program","Publish","Remix","Role-play","Simulate","Solve","Video blog","Videocast","Write"]}]},"solo":{"name":"SOLO taxonomy","source":"Biggs & Collis (1982); Biggs & Tang (2011)","levels":[{"name":"Unistructural","color":"#7f8c99","ink":"#fff","summary":"Deal with one relevant aspect","desc":"The student picks up one relevant aspect of the task and can work with it, but does not yet see how it fits with anything else. (Below this is prestructural, where the student misses the point; there are no outcome verbs for that level.)","verbs":["Count","Define","Find","Follow a simple procedure","Identify","Label","Match","Memorise","Name","Recall","Recite","Recognise","Repeat","State"]},{"name":"Multistructural","color":"#3f8fc4","ink":"#fff","summary":"Deal with several aspects separately","desc":"The student can work with several relevant aspects, but treats them independently. They know more, but have not yet connected the pieces.","verbs":["Calculate","Classify","Combine","Complete","Compute","Describe","Do an algorithm","Enumerate","Illustrate","List","Measure","Outline","Perform serial skills","Report","Sequence","Summarise"]},{"name":"Relational","color":"#2f7a6a","ink":"#fff","summary":"Integrate the parts into a whole","desc":"The student integrates the aspects into a coherent structure and can explain how the parts relate to each other and to the whole.","verbs":["Analyse","Apply","Argue","Characterise","Compare","Construct","Contrast","Criticise","Differentiate","Discuss","Distinguish","Examine","Explain","Explain causes","Implement","Integrate","Interpret","Justify","Organise","Question","Relate","Solve"]},{"name":"Extended abstract","color":"#7a4f9a","ink":"#fff","summary":"Generalise to new situations","desc":"The student takes the integrated whole to a higher level of abstraction and transfers it to new or untested situations.","verbs":["Compose","Create","Design","Evaluate","Formulate","Generalise","Generate","Hypothesise","Imagine","Invent","Originate","Predict","Propose","Prove from first principles","Reflect","Synthesise","Theorise","Transfer"]}]}};
+const ORDER=["revised","original","digital","solo"];
+const MATRIX={levels:["Remember","Understand","Apply","Analyse","Evaluate","Create"],
+ kinds:["Factual","Conceptual","Procedural","Metacognitive"],
+ cells:[
+  ["List primary and secondary colours.","Recognise symptoms of exhaustion.","Recall how to perform CPR.","Identify strategies for retaining information."],
+  ["Summarise features of a new product.","Classify adhesives by toxicity.","Clarify assembly instructions.","Predict one's response to culture shock."],
+  ["Respond to frequently asked questions.","Provide advice to novices.","Carry out pH tests of water samples.","Use techniques that match one's strengths."],
+  ["Select the most complete list of activities.","Differentiate high and low culture.","Integrate compliance with regulations.","Deconstruct one's biases."],
+  ["Check for consistency among sources.","Determine relevance of results.","Judge efficiency of sampling techniques.","Reflect on one's progress."],
+  ["Generate a log of daily activities.","Assemble a team of experts.","Design an efficient project workflow.","Create an innovative learning portfolio."]]};
+// Verbs that describe an internal state and are hard to observe or assess.
+const VAGUE={"understand":"explain, summarise, classify, compare","know":"define, list, state, identify","learn":"say what students will do once they have learned it","comprehend":"explain, paraphrase, summarise","appreciate":"value, justify, critique, defend","study":"say what students will do as a result of studying","view":"describe, identify, critique","read":"summarise, interpret, critique","listen":"summarise, respond, identify","memorise":"recall, recite, list","consider":"weigh, evaluate, judge, justify","perceive":"identify, distinguish, interpret","acquire":"use, apply, demonstrate","attain":"demonstrate, perform","grasp":"explain, apply","realise":"identify, explain","believe":"argue, justify, defend","be aware of":"identify, describe, recognise","be familiar with":"identify, describe, use","become familiar with":"identify, describe, use","explore":"investigate, compare, analyse","experience":"describe, reflect on","observe":"record, describe, identify","cover":"say what students will do","gain":"say what students will be able to do"};
+const ACTIVITY=/\b(attend|watch|take part in|participate in|complete the (worksheet|reading|quiz|tutorial|lab)|work through|go to|sit in on)\b/i;
+const KEEP_CASE=/^(Google|Boolean)/;
+const STORAGE_KEY="outcome-verbs-v1";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const hex2rgba=(h,a)=>{const n=parseInt(h.slice(1),16);return `rgba(${n>>16},${n>>8&255},${n&255},${a})`};
+
+let state={fw:"revised",title:"",outcomes:[]};
+let selected=null, editing=null;
+
+// ---- indexes
+const IDX={};
+for(const k of ORDER){const m={};FW[k].levels.forEach((L,i)=>L.verbs.forEach(v=>{const key=v.toLowerCase();(m[key]=m[key]||{verb:v,levels:[]}).levels.push(i)}));IDX[k]=m}
+const levelsFor=(fw,verb)=>{const e=IDX[fw][String(verb||"").trim().toLowerCase()];return e?e.levels:[]};
+function vagueOf(verb){const v=String(verb||"").trim().toLowerCase();if(!v)return null;if(VAGUE[v])return v;for(const k in VAGUE)if(v.startsWith(k+" "))return k;return null}
+const cvars=L=>`--c:${L.color};--t:${hex2rgba(L.color,.12)};--k:${L.ink}`;
+
+// ---- finder
+function renderSwitch(){
+  $("fwSwitch").innerHTML=ORDER.map(k=>`<button type="button" data-fw="${k}" aria-pressed="${k===state.fw}">${esc(FW[k].name)}</button>`).join("");
+}
+function renderLadder(){
+  const F=FW[state.fw],n=F.levels.length;
+  $("ladder").innerHTML=F.levels.map((L,i)=>`<button type="button" class="step" data-jump="${i}" style="background:${L.color};color:${L.ink};height:${62+i*(54/(n-1))}px" title="Jump to ${esc(L.name)}">${esc(L.name)}<small>${esc(L.summary)}</small></button>`).join("");
+}
+function highlight(v,q){if(!q)return esc(v);const i=v.toLowerCase().indexOf(q);if(i<0)return esc(v);return esc(v.slice(0,i))+"<mark>"+esc(v.slice(i,i+q.length))+"</mark>"+esc(v.slice(i+q.length))}
+function renderLevels(){
+  const F=FW[state.fw],q=$("search").value.trim().toLowerCase();let total=0;
+  $("levels").innerHTML=F.levels.map((L,i)=>{
+    const vs=L.verbs.filter(v=>!q||v.toLowerCase().includes(q));total+=vs.length;
+    if(q&&!vs.length)return "";
+    const chips=vs.map(v=>{const n=levelsFor(state.fw,v).length,vg=vagueOf(v);
+      return `<button type="button" class="chip${vg?" vague":""}${selected&&selected.toLowerCase()===v.toLowerCase()?" sel":""}" data-verb="${esc(v)}" title="${vg?"Hard to observe. ":""}${n>1?`Appears in ${n} levels`:"Only in this level"}"><span>${highlight(v,q)}</span>${n>1?`<span class="n">${n}</span>`:""}</button>`}).join("");
+    return `<section class="level" id="lvl${i}" style="${cvars(L)}"><div class="level-head" style="background:${L.color};color:${L.ink}"><h3>${esc(L.name)}</h3><span class="sum">${esc(L.summary)}</span><span class="count">${q?`${vs.length} of `:""}${L.verbs.length} verbs</span></div>
+      <div class="level-body"><p class="level-desc">${esc(L.desc)}</p><div class="chips">${chips}</div></div></section>`}).join("")
+    || `<p class="no-results">No verbs match "${esc(q)}" in ${esc(F.name)}. Try another framework, or type it straight into the builder if it is observable.</p>`;
+  $("verbList").innerHTML=Object.values(IDX[state.fw]).map(e=>`<option value="${esc(e.verb)}">`).join("");
+  $("kdField").classList.toggle("hidden",state.fw==="solo");
+}
+function renderAll(){renderSwitch();renderLadder();renderLevels();renderVerbCard();renderBuilder();renderOutcomes()}
+
+// ---- side verb card
+function renderVerbCard(){
+  if(!selected){$("vcName").textContent="Pick a verb";$("vcBody").innerHTML="<p>Click any verb in the finder to see which levels it belongs to, with tips for using it.</p>";return}
+  const lv=levelsFor(state.fw,selected),F=FW[state.fw],vg=vagueOf(selected);
+  let h=`<div class="lv">${lv.length?lv.map(i=>`<span class="pill" style="${cvars(F.levels[i])}">${esc(F.levels[i].name)}</span>`).join(""):`<span class="note">Not in the ${esc(F.name)} list.</span>`}</div>`;
+  if(vg)h+=`<div class="callout warn"><strong>Hard to observe.</strong> You can't see a student "${esc(vg)}". Try: ${esc(VAGUE[vg])}.</div>`;
+  if(lv.length>1)h+=`<div class="callout info"><strong>Sits at ${lv.length} levels.</strong> This doesn't mean you shouldn't use it, but make the object and context precise so the level is clear.</div>`;
+  const other=ORDER.filter(k=>k!==state.fw).map(k=>{const l=levelsFor(k,selected);return l.length?`<li>${esc(FW[k].name)}: ${l.map(i=>esc(FW[k].levels[i].name)).join(", ")}</li>`:""}).join("");
+  if(other)h+=`<p style="margin:0 0 4px"><strong style="color:#4c606e;font-size:12px">In other frameworks</strong></p><ul class="tips" style="margin-bottom:10px">${other}</ul>`;
+  h+=`<button class="btn btn-primary" id="useVerbBtn">Use in outcome builder</button>`;
+  $("vcName").textContent=selected;$("vcBody").innerHTML=h;
+}
+
+// ---- builder
+function verbText(v){v=v.trim();return KEEP_CASE.test(v)?v:v.charAt(0).toLowerCase()+v.slice(1)}
+function sentence(o){
+  const parts=[o.stem,o.verb?verbText(o.verb):"",o.object.trim(),o.context.trim()].filter(Boolean);
+  let s=parts.join(" ").replace(/\s+/g," ").trim();
+  if(!o.stem&&s)s=s.charAt(0).toUpperCase()+s.slice(1);
+  if(s&&!/[.!?]$/.test(s))s+=".";return s;
+}
+function readBuilder(){return{stem:$("stem").value,verb:$("verb").value.trim(),object:$("object").value,context:$("context").value,kd:state.fw==="solo"?"":$("kd").value,fw:state.fw}}
+function checksFor(o){
+  const out=[],F=FW[o.fw],lv=levelsFor(o.fw,o.verb),vg=vagueOf(o.verb),full=(o.verb+" "+o.object+" "+o.context);
+  if(!o.verb){out.push(["info","Pick a verb from the finder, or type one."]);return out}
+  if(vg)out.push(["warn",`"${o.verb}" is hard to observe or assess. Ask what students would do to show it. Try: ${VAGUE[vg]}.`]);
+  else if(lv.length===1)out.push(["ok",`"${o.verb}" sits at the ${F.levels[lv[0]].name} level in ${F.name}.`]);
+  else if(lv.length>1)out.push(["info",`"${o.verb}" appears at ${lv.length} levels (${lv.map(i=>F.levels[i].name).join(", ")}). Make the object precise so the level is clear.`]);
+  else out.push(["info",`"${o.verb}" isn't in the ${F.name} list. That's fine if it's an action you could observe.`]);
+  if(!o.object.trim())out.push(["warn","Add what students will do it to, for example the concept, skill or task."]);
+  else if(o.object.trim().split(/\s+/).length<2)out.push(["info","The object is very short. A more specific object makes the outcome easier to assess."]);
+  // a second verb joined by "and"/"or"
+  const words=(o.object+" "+o.context).toLowerCase().match(/\b(?:and|or)\s+([a-z-]+)/g)||[];
+  const second=words.map(w=>w.split(/\s+/)[1]).find(w=>IDX[o.fw][w]&&IDX[o.fw][w].levels.length&&!["order","plan","model","design","test","list","report","process","question","record","graph","value","score","measure"].includes(w));
+  if(second)out.push(["warn",`It looks like there is a second verb ("${second}"). One verb per outcome makes it clearer what to assess. Consider splitting it.`]);
+  if(ACTIVITY.test(full))out.push(["warn","This sounds like a learning activity. Describe what students can do afterwards because of it."]);
+  const n=sentence(o).split(/\s+/).length;if(n>40)out.push(["info",`It's ${n} words long. Long outcomes often hide two outcomes.`]);
+  if(!vg&&o.object.trim()&&!out.some(c=>c[0]==="warn"))out.push(["ok","Reads as an observable outcome."]);
+  return out;
+}
+function renderBuilder(){
+  const o=readBuilder(),F=FW[o.fw],lv=levelsFor(o.fw,o.verb),c=lv.length?F.levels[lv[0]].color:"#1b5878";
+  const s=sentence(o);
+  if(!o.verb&&!o.object.trim()&&!o.context.trim())$("preview").innerHTML=`<span class="ph">${esc(o.stem||"Students will be able to")} … your outcome will appear here.</span>`;
+  else{let vt=o.verb?verbText(o.verb):"";if(!o.stem)vt=vt.charAt(0).toUpperCase()+vt.slice(1);
+    const rest=[o.object.trim(),o.context.trim()].filter(Boolean).join(" ").replace(/\s+/g," ");
+    $("preview").innerHTML=(o.stem?esc(o.stem)+" ":"")+(vt?`<span class="v" style="--c:${c}">${esc(vt)}</span> `:"")+esc(rest)+(/[.!?]$/.test(s)&&!/[.!?]$/.test(rest)?".":"")}
+  $("preview").style.borderLeftColor=c;
+  $("checks").innerHTML=checksFor(o).map(([k,t])=>`<li class="${k}">${esc(t)}</li>`).join("");
+  $("addBtn").disabled=!o.verb||!o.object.trim();
+  $("addBtn").textContent=editing!=null?"Update outcome":"Add to my outcomes";
+  $("cancelEditBtn").classList.toggle("hidden",editing==null);
+  // example from the knowledge matrix
+  const ex=$("exampleBox");
+  if(o.fw!=="solo"&&o.kd&&lv.length){const ki=MATRIX.kinds.indexOf(o.kd),map=o.fw==="original"?[0,1,2,3,5,4]:[0,1,2,3,4,5];
+    const rows=[...new Set(lv.map(i=>map[i]))].sort();
+    ex.innerHTML=`<strong>Examples for ${esc(o.kd.toLowerCase())} knowledge:</strong> `+rows.map(r=>`${esc(MATRIX.levels[r])}: <em>${esc(MATRIX.cells[r][ki])}</em>`).join(" · ");ex.classList.remove("hidden")}
+  else ex.classList.add("hidden");
+}
+function clearBuilder(){$("verb").value="";$("object").value="";$("context").value="";$("kd").value="";editing=null;renderBuilder()}
+
+// ---- outcomes
+function renderOutcomes(){
+  const list=state.outcomes;
+  if(!list.length){$("outcomes").innerHTML=`<li class="empty">No outcomes yet. Build one above and choose Add to my outcomes.</li>`;$("spreadWrap").innerHTML="";return}
+  $("outcomes").innerHTML=list.map((o,i)=>{const F=FW[o.fw]||FW.revised,lv=levelsFor(o.fw,o.verb),L=lv.length?F.levels[lv[0]]:null;
+    return `<li class="outcome" style="${L?cvars(L):""}"><span class="num">${i+1}.</span><div class="txt">${esc(sentence(o))}<div class="meta">${lv.map(j=>`<span class="pill" style="${cvars(F.levels[j])}">${esc(F.levels[j].name)}</span>`).join("")||"Level not set"}${vagueOf(o.verb)?` · <span class="bad">⚠ hard-to-observe verb</span>`:""}${o.kd?` · ${esc(o.kd)} knowledge`:""} · ${esc(F.name)}</div></div>
+      <div class="acts"><button class="icon-btn" data-act="up" data-i="${i}" ${i?"":"disabled"} aria-label="Move up">↑</button><button class="icon-btn" data-act="down" data-i="${i}" ${i<list.length-1?"":"disabled"} aria-label="Move down">↓</button><button class="icon-btn" data-act="edit" data-i="${i}">Edit</button><button class="icon-btn" data-act="del" data-i="${i}" aria-label="Delete">✕</button></div></li>`}).join("");
+  // spread across levels, for the framework of the current view
+  const F=FW[state.fw],counts=F.levels.map(()=>0);let other=0;
+  list.forEach(o=>{const lv=o.fw===state.fw?levelsFor(o.fw,o.verb):[];if(lv.length)counts[lv[0]]++;else other++});
+  const tot=list.length;
+  $("spreadWrap").innerHTML=`<div class="note"><strong>Spread across ${esc(F.name)} levels</strong>${other?` (${other} outcome${other>1?"s":""} not counted: other framework or verb not in the list)`:""}</div>
+    <div class="spread">${counts.map((c,i)=>c?`<span style="width:${c/tot*100}%;background:${F.levels[i].color}" title="${esc(F.levels[i].name)}: ${c}"></span>`:"").join("")}</div>
+    <div class="spread-key" style="margin-bottom:12px">${F.levels.map((L,i)=>`<span><i style="background:${L.color}"></i>${esc(L.name)} ${counts[i]}</span>`).join("")}</div>
+    <p class="note" style="margin:-6px 0 12px">Verbs at several levels are counted at their lowest level. Check the object makes the intended level clear.</p>`;
+}
+
+// ---- persistence
+function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));$("autosave").textContent="✓ Autosaved in this browser";$("autosave").classList.remove("warn")}catch(e){$("autosave").textContent="Not saved: use Save to file";$("autosave").classList.add("warn")}}
+function load(){try{const s=JSON.parse(localStorage.getItem(STORAGE_KEY));if(s&&Array.isArray(s.outcomes))state={...state,...s}}catch(e){}if(!FW[state.fw])state.fw="revised"}
+function toast(t){const el=$("toast");el.textContent=t;el.classList.remove("hidden");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.add("hidden"),2400)}
+
+// ---- events
+$("fwSwitch").addEventListener("click",e=>{const b=e.target.closest("[data-fw]");if(!b)return;state.fw=b.dataset.fw;save();renderAll()});
+$("search").addEventListener("input",renderLevels);
+$("ladder").addEventListener("click",e=>{const b=e.target.closest("[data-jump]");if(b)$("lvl"+b.dataset.jump)?.scrollIntoView({behavior:"smooth",block:"start"})});
+$("levels").addEventListener("click",e=>{const b=e.target.closest("[data-verb]");if(!b)return;selected=b.dataset.verb;$("verb").value=selected;renderLevels();renderVerbCard();renderBuilder();toast(`"${selected}" is in the outcome builder`)});
+$("vcBody").addEventListener("click",e=>{if(e.target.id==="useVerbBtn"){$("verb").value=selected;renderBuilder();$("builderPanel").scrollIntoView({behavior:"smooth"});setTimeout(()=>$("object").focus(),350)}});
+["stem","verb","object","context","kd"].forEach(id=>$(id).addEventListener("input",()=>{if(id==="verb"){const v=$("verb").value.trim();const e=IDX[state.fw][v.toLowerCase()];if(e){selected=e.verb;renderVerbCard();renderLevels()}}renderBuilder()}));
+$("addBtn").onclick=()=>{const o=readBuilder();if(!o.verb||!o.object.trim())return;
+  if(editing!=null){state.outcomes[editing]=o;toast("Outcome updated")}else{state.outcomes.push(o);toast("Added to my outcomes")}
+  $("verb").value="";$("object").value="";$("context").value="";$("kd").value="";editing=null;save();renderBuilder();renderOutcomes()};
+$("cancelEditBtn").onclick=clearBuilder;$("clearBtn").onclick=clearBuilder;
+$("outcomes").addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;const i=+b.dataset.i,L=state.outcomes;
+  if(b.dataset.act==="up"&&i>0)[L[i-1],L[i]]=[L[i],L[i-1]];
+  if(b.dataset.act==="down"&&i<L.length-1)[L[i+1],L[i]]=[L[i],L[i+1]];
+  if(b.dataset.act==="del"){lastDeleted={o:L[i],i};L.splice(i,1);if(editing!=null)clearBuilder();toast("Outcome deleted. Press Ctrl+Z (⌘Z on Mac) to undo")}
+  if(b.dataset.act==="edit"){const o=L[i];editing=i;if(o.fw!==state.fw){state.fw=o.fw;renderSwitch();renderLadder();renderLevels()}
+    $("stem").value=o.stem;$("verb").value=o.verb;$("object").value=o.object;$("context").value=o.context;$("kd").value=o.kd||"";selected=IDX[o.fw][o.verb.toLowerCase()]?.verb||null;renderVerbCard();renderBuilder();$("builderPanel").scrollIntoView({behavior:"smooth"})}
+  save();renderOutcomes()});
+let lastDeleted=null;
+document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key==="z"&&lastDeleted&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){state.outcomes.splice(lastDeleted.i,0,lastDeleted.o);lastDeleted=null;save();renderOutcomes();toast("Outcome restored")}});
+$("title").addEventListener("input",()=>{state.title=$("title").value;save()});
+$("copyBtn").onclick=async()=>{if(!state.outcomes.length){toast("No outcomes to copy yet");return}
+  const t=state.outcomes.map((o,i)=>`${i+1}. ${sentence(o)}`).join("\n");
+  try{await navigator.clipboard.writeText(t);toast("Copied. Paste it into the lesson planner or your course outline")}catch(e){prompt("Copy your outcomes:",t)}};
+$("newBtn").onclick=()=>{if(state.outcomes.length&&!confirm("Clear all your outcomes and start a new list? Save to file first if you want to keep them."))return;state.outcomes=[];state.title="";$("title").value="";clearBuilder();save();renderOutcomes()};
+$("downloadBtn").onclick=()=>{const blob=new Blob([JSON.stringify({tool:"outcome-verbs",version:1,...state},null,2)],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=((state.title||"learning-outcomes").replace(/[^\w\- ]+/g,"").trim().replace(/\s+/g,"-")||"learning-outcomes")+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+$("uploadBtn").onclick=()=>$("fileInput").click();
+$("fileInput").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d.outcomes))throw 0;
+  state={fw:FW[d.fw]?d.fw:"revised",title:String(d.title||""),outcomes:d.outcomes.filter(o=>o&&o.verb).map(o=>({stem:String(o.stem??""),verb:String(o.verb),object:String(o.object||""),context:String(o.context||""),kd:String(o.kd||""),fw:FW[o.fw]?o.fw:"revised"}))};
+  $("title").value=state.title;save();renderAll();toast("Opened "+f.name)}catch(err){toast("That file isn't an outcomes file from this tool")}};r.readAsText(f);e.target.value=""};
+document.querySelectorAll("[data-help]").forEach(b=>b.addEventListener("click",()=>$(b.dataset.help).showModal()));
+document.querySelectorAll("dialog").forEach(d=>{d.addEventListener("click",e=>{if(e.target===d||e.target.closest("[data-close]"))d.close()})});
+
+// ---- matrix dialog
+$("matrixTable").innerHTML=`<thead><tr><th></th>${MATRIX.kinds.map(k=>`<th>${k}</th>`).join("")}</tr></thead><tbody>${MATRIX.levels.map((l,i)=>{const L=FW.revised.levels[i];return `<tr><th style="background:${L.color};color:${L.ink}">${l}</th>${MATRIX.cells[i].map(c=>{const w=c.split(" ");const n=w[0]==="Carry"?2:1;return `<td><strong>${esc(w.slice(0,n).join(" "))}</strong> ${esc(w.slice(n).join(" "))}</td>`}).join("")}</tr>`}).join("")}</tbody>`;
+
+// ---- print
+const MM=96/25.4,PAGE_H=(297-24)*MM;
+function sheetHTML(){const F=FW[state.fw];
+  return `<div class="p-page sheet"><div class="doc-head"><div><p class="doc-kicker">Learning outcome verbs</p><h1 class="doc-title">${esc(F.name)}</h1></div><div class="doc-src">Lower-order thinking first,<br>higher-order last · ${esc(F.source)}</div></div>
+  ${F.levels.map(L=>`<div class="p-level"><div class="p-level-head" style="background:${L.color};color:${L.ink}">${esc(L.name)}<span>${esc(L.summary)}</span></div><div class="p-verbs">${L.verbs.map(v=>{const n=levelsFor(state.fw,v).length,vg=vagueOf(v);return `<b>${esc(v)}${n>1?"*":""}${vg?"†":""}</b>`}).join("")}</div></div>`).join("")}
+  <p class="p-key">* appears in more than one level: make the object precise so the level is clear. † hard to observe: prefer a more concrete verb.<br>Start outcomes with "Students will be able to…" and use one verb per outcome.</p></div>`}
+function outcomesHTML(){if(!state.outcomes.length)return "";
+  return `<div class="p-page"><div class="doc-head"><div><p class="doc-kicker">Learning outcomes</p><h1 class="doc-title">${esc(state.title||"My learning outcomes")}</h1></div><div class="doc-src">${state.outcomes.length} outcome${state.outcomes.length>1?"s":""}</div></div>
+  <ol class="p-out">${state.outcomes.map((o,i)=>{const F=FW[o.fw],lv=levelsFor(o.fw,o.verb),L=lv.length?F.levels[lv[0]]:{color:"#b9c4cc"};return `<li style="--c:${L.color}"><strong>${i+1}.</strong> ${esc(sentence(o))}<span class="m">${lv.map(j=>F.levels[j].name).join(" / ")||"Level not set"}${o.kd?` · ${esc(o.kd)} knowledge`:""} · ${esc(F.name)}</span></li>`}).join("")}</ol></div>`}
+function buildPrint(withOutcomes){const root=$("printRoot");root.innerHTML=(withOutcomes?outcomesHTML():"")+sheetHTML();
+  root.classList.add("measuring");const sheet=root.querySelector(".sheet");let pf=10;root.style.setProperty("--pf",pf+"pt");
+  while(sheet.offsetHeight>PAGE_H&&pf>6){pf-=.25;root.style.setProperty("--pf",pf+"pt")}
+  root.classList.remove("measuring")}
+let printMode=true;
+window.addEventListener("beforeprint",()=>buildPrint(printMode));
+window.addEventListener("afterprint",()=>{printMode=true});
+$("printBtn").onclick=()=>{printMode=true;buildPrint(true);window.print()};
+$("printSheetBtn").onclick=()=>{printMode=false;buildPrint(false);window.print()};
+
+load();$("title").value=state.title||"";renderAll();
+</script>
+</body>
+</html>

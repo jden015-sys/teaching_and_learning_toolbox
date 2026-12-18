@@ -1,0 +1,956 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programme Map · University</title>
+<style>
+:root{--ink:#172b3a;--muted:#637381;--line:#d8e0e6;--paper:#fff;--bg:#f3f6f8;--blue:#174d6b;--blue2:#e8f1f6;--accent:#287a65;--danger:#a33b3b;--shadow:0 8px 28px rgba(20,43,58,.08)}
+*{box-sizing:border-box}
+html{scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.topbar{background:#102f43;color:#fff;padding:16px max(22px,calc((100vw - 1320px)/2));display:flex;align-items:center;justify-content:space-between;gap:18px;position:sticky;top:0;z-index:10}
+.brand{font-weight:750;letter-spacing:.01em;font-size:18px}.brand small{display:block;color:#c1d3dd;font-size:12px;font-weight:450;margin-top:2px}
+.top-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:flex-end}
+.autosave{font-size:12px;color:#c1d3dd;white-space:nowrap}.autosave.warn{color:#ffd59a}
+.btn-group{display:flex}.btn-group .btn{border-radius:0;margin-left:-1px}.btn-group .btn:first-child{border-radius:7px 0 0 7px;margin-left:0}.btn-group .btn:last-child{border-radius:0 7px 7px 0}
+.howto{margin:0 0 10px;font-size:13px}.howto dt{font-weight:700;margin-top:9px}.howto dd{margin:2px 0 0;color:var(--muted)}
+.shell{max-width:1320px;margin:28px auto;padding:0 22px;display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:22px;align-items:start}
+main{min-width:0}.intro{margin:0 0 18px}.intro h1{font-size:26px;margin:0 0 5px;letter-spacing:-.025em}.intro p{margin:0;color:var(--muted)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:21px;margin-bottom:16px;box-shadow:0 2px 8px rgba(20,43,58,.025)}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.panel h2{font-size:17px;margin:0}.hint{color:var(--muted);font-size:12px;margin:4px 0 0}
+.panel-head .head-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.field{min-width:0}.field label,.field .lbl{display:block;font-size:12px;font-weight:700;color:#4c606e;margin:0 0 5px}
+.field input,.field textarea,.field select{width:100%;border:1px solid #cbd6de;border-radius:7px;padding:9px 10px;background:#fff;color:var(--ink);outline:none}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:#397c9e;box-shadow:0 0 0 3px #e1eff5}
+.field textarea{min-height:72px;resize:vertical}
+.field textarea.short{min-height:58px}
+.span-1{grid-column:span 1}.span-2{grid-column:span 2}.span-3{grid-column:span 3}.span-4{grid-column:span 4}.span-6{grid-column:span 6}
+.item-list{display:grid;gap:10px}
+.item{border:1px solid var(--line);border-radius:9px;padding:13px;background:#fcfdfe}
+.item-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:10px}
+.item-title{font-size:13px;font-weight:750;color:#345264}
+.item-actions{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.icon-btn{border:1px solid var(--line);background:#fff;border-radius:6px;padding:5px 8px;color:#526775;font-size:12px}
+.icon-btn:hover{background:#eef4f7}
+.btn{border:1px solid transparent;border-radius:7px;padding:9px 13px;font-weight:650;font-size:13px}
+.btn-primary{background:#1b5878;color:#fff}.btn-primary:hover{background:#12435e}
+.btn-light{background:#fff;border-color:#cbd6de;color:#244356}.btn-light:hover{background:#f1f6f8}
+.btn-small{padding:7px 10px;font-size:12px}
+.side{position:sticky;top:96px}.side .panel{padding:18px}
+.side h3{font-size:14px;margin:0 0 10px}.side p{font-size:13px;color:var(--muted);margin:0 0 12px}
+.side .btn{width:100%;margin:4px 0}
+.stat{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:9px 0;font-size:13px;gap:10px}.stat strong{font-variant-numeric:tabular-nums;text-align:right}
+.note{font-size:12px;color:var(--muted);line-height:1.5}
+.abc-help{background:none;border:0;padding:0;color:#1b5878;font-size:12px;font-weight:650;text-decoration:underline;cursor:pointer}
+.hint .abc-help{margin-left:6px}
+.label-row{display:flex;justify-content:space-between;align-items:baseline;gap:6px}.label-row label,.label-row .lbl{margin-bottom:5px}
+.abc-dialog{width:min(880px,calc(100vw - 32px));max-height:calc(100vh - 40px);border:0;border-radius:14px;padding:0;color:var(--ink);box-shadow:0 18px 60px rgba(10,30,45,.3)}
+.abc-dialog-body{padding:22px}
+.abc-dialog::backdrop{background:rgba(16,47,67,.45)}
+.abc-dialog-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:14px}
+.abc-dialog h2{margin:0 0 6px;font-size:20px}.abc-dialog-head p{margin:0;color:var(--muted);font-size:13px}
+.abc-types{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.abc-type{border-radius:10px;padding:13px 15px}.abc-type h3{margin:0 0 6px;font-size:15px}.abc-type p{margin:0 0 8px;font-size:13px}
+.abc-type ul{margin:0;padding-left:18px;font-size:13px}.abc-type li{margin-bottom:3px}
+.abc-foot{margin:14px 0 0}
+.help-card{background:#f5f8fa;border:1px solid var(--line)}.span-all{grid-column:1/-1}
+.lane1{background:#e4edf8}.lane2{background:#e0f0e7}
+.help-table{width:100%;border-collapse:collapse;font-size:13px;background:#fff}
+.help-table th,.help-table td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}.help-table th{background:#eaf0f3;font-size:12px}
+@media(max-width:700px){.abc-types{grid-template-columns:1fr}}
+.time-status{margin-top:10px;border-radius:8px;padding:9px 11px;font-size:13px;line-height:1.4;background:#eef2f5;color:#4c606e}
+.time-status strong{display:block;font-size:14px}
+.time-bar{height:6px;border-radius:3px;background:rgba(0,0,0,.08);margin-top:7px;overflow:hidden}.time-bar span{display:block;height:100%;background:currentColor;border-radius:3px}
+.time-badge{font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px;white-space:nowrap;background:#eef2f5;color:#4c606e}
+.ok{background:#e3f2ec!important;color:#1f6b55!important}.under{background:#fff3d6!important;color:#8a5a00!important}.over{background:#fbe5e5!important;color:#a33b3b!important}
+.field-note{font-size:11.5px;margin:4px 0 0;color:var(--muted)}
+.hidden{display:none!important}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#173d52;color:white;padding:10px 15px;border-radius:8px;box-shadow:var(--shadow);font-size:13px;z-index:20}
+.check-list{list-style:none;margin:10px 0 0;padding:0;font-size:13px}
+.check-list li{padding:6px 0 6px 22px;border-top:1px solid var(--line);position:relative;line-height:1.35}
+.check-list li::before{position:absolute;left:2px;top:6px;font-weight:800}
+.check-list li.good::before{content:"✓";color:#1f6b55}.check-list li.warn::before{content:"!";color:#8a5a00;left:6px}
+.graph-empty{padding:30px 16px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:10px}
+@media(max-width:900px){.shell{grid-template-columns:1fr}.side{position:static}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.span-1{grid-column:span 1}.span-2,.span-3,.span-4,.span-6{grid-column:span 2}}
+@media(max-width:560px){.topbar{align-items:flex-start;flex-direction:column;position:static}.top-actions{justify-content:flex-start}.shell{padding:0 12px;margin:18px auto}.panel{padding:15px}.grid{grid-template-columns:1fr}.span-1,.span-2,.span-3,.span-4,.span-6{grid-column:span 1}}
+#printRoot{display:none;font:var(--pf,9pt)/1.28 Arial,Helvetica,sans-serif;color:#172b3a;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#printRoot.measuring{display:block;position:absolute;left:-99999px;top:0;width:273mm;background:#fff}
+#printRoot *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#printRoot .doc-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2em;margin:0 0 .7em;border-bottom:2px solid #163d55;padding-bottom:.4em}
+#printRoot .doc-title{font-size:2em;font-weight:700;margin:0;color:#163d55;line-height:1.15}
+#printRoot .doc-kicker{font-size:.85em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#536572;margin:0 0 .2em}
+#printRoot .doc-time{font-size:.95em;color:#536572;white-space:nowrap;text-align:right}
+#printRoot .doc-time strong{display:block;font-size:1.5em;color:#163d55}
+#printRoot .time-flag{display:inline-block;margin-top:.2em;font-size:.9em;font-weight:700;padding:.1em .6em;border-radius:1em}
+#printRoot .doc-table{width:100%;border-collapse:collapse;table-layout:fixed;margin:0 0 .6em}
+#printRoot .doc-table th,#printRoot .doc-table td{border:1px solid #8b98a1;padding:.45em .6em;vertical-align:top;overflow-wrap:anywhere;text-align:left}
+#printRoot .doc-table thead th{background:#e6eef2;font-weight:700;font-size:.92em}
+#printRoot .doc-table tbody th{background:#f3f6f8}
+#printRoot .sec{margin-top:.75em}
+#printRoot .sec.keep{break-inside:avoid;page-break-inside:avoid}
+#printRoot .sec.new-page{break-before:page;page-break-before:always;margin-top:0}
+#printRoot .section-heading{font-size:1.12em;font-weight:700;color:#173f58;margin:0 0 .35em;border-bottom:1px solid #9eabb3;padding-bottom:.2em;break-after:avoid;page-break-after:avoid}
+#printRoot .lead{font-size:.9em;color:#445762;margin:0 0 .35em;break-after:avoid}
+#printRoot .small{font-size:.88em;color:#445762}
+#printRoot .two-col{display:grid;grid-template-columns:1fr 1fr;gap:0 1.4em;align-items:start}
+#printRoot .two-col>div>.sec:first-child{margin-top:.75em}
+#printRoot .doc-table .num{width:2.4em;text-align:center}
+#printRoot .doc-table .r{text-align:right;white-space:nowrap}
+#printRoot .doc-table .c{text-align:center}
+#printRoot tr{break-inside:avoid;page-break-inside:avoid}
+#printRoot thead{display:table-header-group}
+#printRoot .muted-print{color:#6d7880;font-style:italic}
+#printRoot ol.cell-list{margin:0;padding-left:1.3em}#printRoot ol.cell-list li{margin:0 0 .15em}
+#printRoot .wk-label{font-weight:700}#printRoot .wk-dates{display:block;font-size:.88em;color:#536572;font-weight:400}
+#printRoot tr.brk-row td{background:#f6f8f9}
+/* Programme map specifics */
+.span-5{grid-column:span 5}
+@media(max-width:900px){.span-5{grid-column:span 2}}
+@media(max-width:560px){.span-5{grid-column:span 1}}
+.course{padding:0;overflow:hidden}
+.course>summary{list-style:none;cursor:pointer;padding:11px 13px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.course>summary::-webkit-details-marker{display:none}
+.course>summary::before{content:"▸";color:#637381;font-size:12px;width:10px;transition:transform .15s}
+.course[open]>summary::before{transform:rotate(90deg)}
+.course[open]>summary{border-bottom:1px solid var(--line);background:#f5f9fb}
+.course-name{font-size:13px;font-weight:750;color:#345264}
+.course-meta{font-size:12px;color:var(--muted);flex:1;min-width:120px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.course-body{padding:13px}
+.tag{font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;background:#e8f1f6;color:#1b5878;white-space:nowrap}
+.tag.src{background:#e0f0e7;color:#1f6b55}
+.tag.warn{background:#fff0d9;color:#8a5a00}
+.sub-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:16px 0 8px}
+.sub-head h3{font-size:13px;margin:0;color:#345264}
+.a-row{display:grid;grid-template-columns:minmax(0,2.4fr) 70px 110px 92px minmax(0,1.6fr) auto;gap:6px;align-items:center;margin-bottom:6px}
+.a-row input,.a-row select{width:100%;border:1px solid #cbd6de;border-radius:7px;padding:7px 8px;background:#fff;color:var(--ink);font-size:13px;min-width:0}
+.a-row input:focus,.a-row select:focus{border-color:#397c9e;box-shadow:0 0 0 3px #e1eff5;outline:none}
+.a-head{font-size:11px;font-weight:700;color:#4c606e;margin-bottom:4px}
+.a-head span{padding-left:2px}
+.cm-outcomes{margin:10px 0 0;font-size:12.5px;color:#4c606e;background:#f5f8fa;border:1px solid var(--line);border-radius:8px;padding:9px 12px}
+.cm-outcomes summary{cursor:pointer;font-weight:700;color:#345264}
+.cm-outcomes ol{margin:8px 0 0;padding-left:20px}.cm-outcomes li{margin-bottom:3px}
+.cm-outcomes .gp{color:#1b5878;font-weight:650}
+.import-box{border:1px dashed #9fb6c4;border-radius:10px;padding:14px;background:#f7fafc;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.import-box.drag{background:#e8f1f6;border-color:#1b5878}
+.import-box p{margin:0;font-size:13px;color:#4c606e}
+.code-input{font-weight:700}
+/* Matrix */
+.pm-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:9px}
+.pm-table{border-collapse:collapse;font-size:12px;min-width:100%}
+.pm-table th,.pm-table td{border:1px solid #e3e9ed;text-align:center;vertical-align:middle}
+.pm-table thead th{background:#eaf0f3;font-size:11.5px;font-weight:750;color:#345264;padding:6px 5px;min-width:92px;line-height:1.2;vertical-align:bottom}
+.pm-table thead th small{display:block;font-weight:450;color:#637381;font-size:10.5px;margin-top:2px;max-width:130px;margin-left:auto;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pm-table thead tr.stage th{background:#f5f8fa;font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:#637381;padding:4px}
+.pm-table th.rowh{position:sticky;left:0;z-index:1;background:#fff;text-align:left;padding:7px 10px;font-weight:650;min-width:220px;max-width:300px;color:#244356;vertical-align:top}
+.pm-table thead th.rowh{background:#eaf0f3;vertical-align:bottom}
+.pm-table th.rowh .slo{display:block;font-size:11px;font-weight:800;color:#1b5878;letter-spacing:.02em}
+.pm-table th.rowh .slo-text{display:block;font-weight:450;font-size:12px;color:#345264;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pm-table td.cell{cursor:pointer;padding:5px 4px;height:54px}
+.pm-table td.cell:hover{background:#eef4f7}
+.pm-table td.cell:focus{outline:2px solid #397c9e;outline-offset:-2px}
+.pm-table td.cell .add{color:#b5c2ca;font-size:15px}
+.pm-table td.cell:hover .add{color:#1b5878}
+.pm-table td.total{background:#f8fafb;font-size:11.5px;color:#4c606e;padding:4px 8px;white-space:nowrap}
+.lvl{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;font-weight:800;font-size:12px}
+.lvl-I{background:#dcebf5;color:#1b5878}.lvl-D{background:#7fb0cf;color:#0e3047}.lvl-M{background:#1b5878;color:#fff}
+.amark{display:block;font-size:10.5px;color:#8a5a00;font-weight:700;margin-top:3px;white-space:nowrap}
+.amark.none{color:#9aa7b0;font-weight:500}
+.l1{display:inline-block;font-size:9.5px;font-weight:800;background:#e4edf8;color:#244e7a;border-radius:4px;padding:0 4px;margin-left:3px;vertical-align:1px}
+.pm-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:#4c606e;margin-top:10px;align-items:center}
+.pm-legend .lvl{width:18px;height:18px;font-size:10.5px;margin-right:4px}
+.cov-table{width:100%;border-collapse:collapse;font-size:12.5px}
+.cov-table th,.cov-table td{border:1px solid #e3e9ed;padding:7px 9px;text-align:left;vertical-align:top}
+.cov-table thead th{background:#eaf0f3;font-size:11.5px;color:#345264}
+.cov-table td.n{text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cov-flag{font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 8px;white-space:nowrap;display:inline-block}
+.cov-flag.good{background:#e3f2ec;color:#1f6b55}.cov-flag.warn{background:#fff3d6;color:#8a5a00}.cov-flag.bad{background:#fbe5e5;color:#a33b3b}
+.path{display:flex;gap:3px;flex-wrap:wrap;align-items:center}
+.path .lvl{width:auto;min-width:22px;padding:0 5px;font-size:11px;height:20px}
+/* Cell dialog */
+.cell-dialog{width:min(620px,calc(100vw - 32px))}
+.lvl-pick{display:flex;gap:6px;flex-wrap:wrap}
+.lvl-pick label{position:relative;border:1px solid #cbd6de;border-radius:8px;padding:8px 12px;font-size:13px;font-weight:650;color:#345264;cursor:pointer;background:#fff}
+.lvl-pick input{position:absolute;opacity:0;width:1px;height:1px}
+.lvl-pick label.on{background:#1b5878;border-color:#1b5878;color:#fff}
+.lvl-pick label:focus-within{box-shadow:0 0 0 3px #cfe5ef}
+.a-pick{display:grid;gap:6px;margin-top:4px}
+.a-pick label{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;cursor:pointer;background:#fff}
+.a-pick label.on{border-color:#e9a63c;background:#fff8ea}
+.a-pick input{margin-top:3px}
+.a-pick .meta{display:block;font-size:11.5px;color:var(--muted)}
+.dlg-section{margin-top:16px}
+.dlg-section>.lbl{display:block;font-size:12px;font-weight:700;color:#4c606e;margin:0 0 6px}
+.dlg-foot{display:flex;justify-content:space-between;gap:10px;margin-top:18px;align-items:center;flex-wrap:wrap}
+.slo-quote{background:#f5f8fa;border-left:3px solid #1b5878;padding:8px 12px;font-size:13px;margin:0;border-radius:0 6px 6px 0}
+@media(max-width:700px){.a-row{grid-template-columns:1fr 1fr}.a-row>*{grid-column:span 1}.a-row .a-name,.a-row .a-gp{grid-column:span 2}.a-head{display:none!important}}
+/* Printout additions */
+#printRoot .pm{width:100%;border-collapse:collapse;table-layout:fixed;margin:0 0 .5em;font-size:.92em}
+#printRoot .pm th,#printRoot .pm td{border:1px solid #a9b4bb;padding:.35em .35em;vertical-align:top;overflow-wrap:anywhere;line-height:1.2}
+#printRoot .pm thead th{background:#e6eef2;text-align:center;vertical-align:bottom;font-size:.95em}
+#printRoot .pm thead th small{display:block;font-weight:400;color:#536572;font-size:.85em}
+#printRoot .pm thead tr.stage th{background:#f3f6f8;font-size:.8em;letter-spacing:.05em;text-transform:uppercase;color:#536572;padding:.2em}
+#printRoot .pm th.rowh{text-align:left;background:#fff;font-weight:400}
+#printRoot .pm th.rowh strong{display:block;color:#163d55}
+#printRoot .pm td{text-align:left}
+#printRoot .pm td.empty{background:#fafbfc}
+#printRoot .lvl{width:1.7em;height:1.6em;border-radius:.35em;font-size:.95em}
+#printRoot .pm .an{display:block;font-size:.88em;color:#445762;margin-top:.2em}
+#printRoot .l1{font-size:.75em}
+#printRoot .legend .lvl{width:1.5em;height:1.4em;margin:0 .3em 0 1.2em;font-size:.85em}
+#printRoot .legend .lvl:first-child{margin-left:0}
+#printRoot .path{gap:.25em}#printRoot .path .lvl{width:auto;min-width:1.6em;height:auto;font-size:.85em;padding:.15em .4em;white-space:nowrap;line-height:1.2}
+#printRoot .flag{font-weight:700;font-size:.9em}
+#printRoot .flag.warn{color:#8a5a00}#printRoot .flag.bad{color:#a33b3b}#printRoot .flag.good{color:#1f6b55}
+@page{size:A4 landscape;margin:10mm 12mm 13mm}
+@media print{
+  body{background:#fff}
+  .topbar,.shell,.toast,.abc-dialog{display:none!important}
+  #printRoot{display:block!important}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">Programme Map <small>University programme design</small></div>
+  <div class="top-actions">
+    <span class="autosave" id="autosave" role="status" title="Your programme map is saved automatically in this browser as you type.">✓ Autosaved in this browser</span>
+    <div class="btn-group" role="group" aria-label="Programme map file">
+      <button class="btn btn-light" id="newBtn" title="Clear the form and start a new programme map">New map</button>
+      <button class="btn btn-light" id="uploadBtn" title="Open a .json programme map file you saved earlier">Open saved file</button>
+      <button class="btn btn-light" id="downloadBtn" title="Download this programme map as a .json file you can reopen later">Save to file</button>
+    </div>
+    <button class="btn btn-primary" id="printBtn" title="Open the formatted A4 printout. Choose Save as PDF in the print dialog for a PDF.">Print or save PDF</button>
+    <input type="file" id="fileInput" accept=".json,application/json" class="hidden">
+    <input type="file" id="courseInput" accept=".json,application/json" multiple class="hidden">
+  </div>
+</header>
+
+<div class="shell">
+<main>
+  <div class="intro"><h1>Build a programme assessment map</h1><p>Map the programme's learning outcomes against the courses that teach and assess them. Bring in saved Course Maps, or add courses by hand, then see where each outcome is introduced, developed and assessed across the programme.</p></div>
+
+  <section class="panel">
+    <div class="panel-head"><div><h2>1. Programme details</h2><p class="hint">Identify the programme this map is for.</p></div></div>
+    <div class="grid">
+      <div class="field span-4"><label for="programme">Programme</label><input id="programme" placeholder="e.g. Bachelor of Music"></div>
+      <div class="field span-2"><label for="faculty">Faculty</label><select id="faculty"></select><input id="facultyOther" class="hidden" style="margin-top:6px" placeholder="Faculty or school name" aria-label="Faculty or school name"></div>
+      <div class="field span-2"><label for="major">Major or specialisation</label><input id="major" placeholder="Optional"></div>
+      <div class="field span-2"><label for="lead">Programme lead</label><input id="lead" placeholder="Name or role"></div>
+      <div class="field span-2"><label for="version">Year or version</label><input id="version" placeholder="e.g. 2027 review"></div>
+      <div class="field span-6"><label for="purpose">Purpose of this map</label><textarea id="purpose" class="short" placeholder="e.g. Programme review: check that every graduate profile outcome is assessed securely before graduation"></textarea></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><div><h2>2. Programme learning outcomes</h2><p class="hint">Students who complete the programme are able to: <button type="button" class="abc-help" data-help="sloDialog">How to write programme outcomes</button></p></div><button class="btn btn-light btn-small" id="addOutcome">+ Add outcome</button></div>
+    <div class="item-list" id="outcomes"></div>
+    <p class="note" style="margin:10px 0 0">Give each outcome a short code, such as SLO 1 or GP3. Use the codes your programme already uses in its graduate profile, so imported Course Maps can be linked automatically.</p>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><div><h2>3. Courses</h2><p class="hint">The courses in the programme and their assessments. <button type="button" class="abc-help" data-help="importDialog">Bringing in Course Maps</button></p></div>
+      <div class="head-actions"><button class="btn btn-light btn-small" id="sortCourses" title="Order courses by year of study, then by course code">Sort by year</button><button class="btn btn-light btn-small" id="toggleCourses">Open all</button><button class="btn btn-light btn-small" id="addCourse">+ Add course</button></div></div>
+    <div class="import-box" id="importBox">
+      <p><strong>Import Course Maps.</strong> Choose one or more .json files saved from the Course Map tool, or drop them here. Courses already in the list are updated.</p>
+      <button class="btn btn-primary btn-small" id="importBtn">Import Course Map files</button>
+    </div>
+    <div class="item-list" id="courses"></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><div><h2>4. Assessment map</h2><p class="hint">Click a cell to say how the course contributes to the outcome and which assessments give evidence of it. <button type="button" class="abc-help" data-help="levelDialog">Introduced, developed, mastered</button></p></div>
+      <div class="head-actions"><button class="btn btn-light btn-small" id="relink" title="Link assessments and course outcomes to programme outcomes using the graduate profile codes they list">Link from codes</button><button class="btn btn-light btn-small" id="suggestLevels" title="Fill empty levels from each course's year of study">Suggest levels</button></div></div>
+    <div id="matrixBox"></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><div><h2>5. Coverage by outcome</h2><p class="hint">How each programme outcome builds up across the programme, and whether it is assessed securely. <button type="button" class="abc-help" data-help="laneDialog">Lanes across a programme</button></p></div></div>
+    <div id="coverageBox"></div>
+  </section>
+</main>
+
+<aside class="side">
+  <section class="panel">
+    <h3>Programme summary</h3>
+    <p>Your print document updates from the information entered here.</p>
+    <div class="stat"><span>Programme outcomes</span><strong id="outcomeCount">0</strong></div>
+    <div class="stat"><span>Courses</span><strong id="courseCount">0</strong></div>
+    <div class="stat"><span>Total points</span><strong id="pointsTotal">—</strong></div>
+    <div class="stat"><span>Cells mapped</span><strong id="cellCount">0</strong></div>
+    <div class="stat"><span>Assessments linked</span><strong id="linkCount">0</strong></div>
+    <div id="mapStatus" class="time-status" role="status"></div>
+  </section>
+  <section class="panel">
+    <h3>Programme check</h3>
+    <p>Each outcome should be developed across the programme and assessed securely at least once.</p>
+    <ul class="check-list" id="checks"></ul>
+  </section>
+  <section class="panel">
+    <h3>Saving, opening and printing</h3>
+    <p>Everything is in the bar at the top of the page.</p>
+    <dl class="howto">
+      <dt>Autosave</dt><dd>Your programme map saves in this browser as you type. Come back on the same computer and browser and it will still be here.</dd>
+      <dt>Save to file</dt><dd>Downloads your programme map as a .json file. Keep it, email it, or use it on another computer.</dd>
+      <dt>Open saved file</dt><dd>Loads a programme map .json file you saved earlier. Course Map files go in through Import Course Map files in section 3.</dd>
+      <dt>Print or save PDF</dt><dd>Opens the formatted A4 landscape printout. For a PDF, choose "Save as PDF" in the print dialog. A PDF can't be reopened for editing, so use Save to file as well.</dd>
+    </dl>
+    <p class="note">Nothing is sent to a server.</p>
+  </section>
+  <section class="panel">
+    <h3>Guides</h3>
+    <button class="btn btn-light" type="button" data-help="sloDialog">Writing programme outcomes</button>
+    <button class="btn btn-light" type="button" data-help="levelDialog">Introduced, developed, mastered</button>
+    <button class="btn btn-light" type="button" data-help="importDialog">Bringing in Course Maps</button>
+    <button class="btn btn-light" type="button" data-help="laneDialog">Lanes across a programme</button>
+  </section>
+</aside>
+</div>
+
+<div id="printRoot" aria-hidden="true"></div>
+
+<dialog id="cellDialog" class="abc-dialog cell-dialog" aria-labelledby="cellTitle"><div class="abc-dialog-body">
+  <div class="abc-dialog-head">
+    <div><h2 id="cellTitle">Outcome and course</h2><p id="cellSub"></p></div>
+    <button type="button" class="icon-btn abc-close" data-close aria-label="Close">✕</button>
+  </div>
+  <p class="slo-quote" id="cellSlo"></p>
+  <div class="dlg-section"><span class="lbl">How does this course contribute? <button type="button" class="abc-help" data-help="levelDialog">What do these mean?</button></span><div class="lvl-pick" id="cellLevels" role="radiogroup" aria-label="Level"></div></div>
+  <div class="dlg-section"><span class="lbl">Assessments that give evidence of this outcome</span><div class="a-pick" id="cellAssess"></div></div>
+  <div class="dlg-section field"><label for="cellNote">Note</label><textarea id="cellNote" class="short" placeholder="Optional, e.g. Only the oral part assesses this outcome"></textarea></div>
+  <div class="dlg-foot"><button type="button" class="btn btn-light btn-small" id="cellClear">Clear this cell</button><button type="button" class="btn btn-primary" data-close>Done</button></div>
+</div></dialog>
+
+<dialog id="sloDialog" class="abc-dialog" aria-labelledby="sloDialogTitle"><div class="abc-dialog-body">
+  <div class="abc-dialog-head">
+    <div><h2 id="sloDialogTitle">Writing programme learning outcomes</h2>
+    <p>Programme outcomes (also called student learning outcomes or the graduate profile) say what every graduate of the programme can do. They are broader than course outcomes: each one is built up over several courses and years. Five to eight outcomes is typical.</p></div>
+    <button type="button" class="icon-btn abc-close" data-close aria-label="Close">✕</button>
+  </div>
+  <div class="abc-types">
+    <section class="abc-type help-card span-all"><h3>Weak and stronger examples</h3>
+      <table class="help-table"><thead><tr><th>Weak</th><th>Stronger</th></tr></thead><tbody>
+      <tr><td>Students understand music theory.</td><td>Students are able to analyse and explain the harmonic, melodic and rhythmic structure of music from a range of styles.</td></tr>
+      <tr><td>Students are good communicators.</td><td>Students are able to communicate disciplinary ideas clearly to specialist and general audiences in writing, speech and performance.</td></tr>
+      <tr><td>Students appreciate te ao Māori.</td><td>Students are able to apply principles of Te Tiriti o Waitangi and mātauranga Māori in their professional practice.</td></tr>
+      </tbody></table></section>
+    <section class="abc-type help-card"><h3>Make them assessable</h3>
+      <ul><li>Start with "Students are able to" and an observable verb.</li><li>Pitch them at graduate level: analyse, evaluate, create, design, lead.</li><li>One idea per outcome, so the map can show where each is assessed.</li></ul></section>
+    <section class="abc-type help-card"><h3>Use the programme's codes</h3>
+      <p>Give each outcome the code your programme already uses, such as GP1 or SLO 3. When teachers note those codes against course outcomes and assessments in the Course Map tool, this map can link them automatically.</p></section>
+  </div>
+</div></dialog>
+
+<dialog id="levelDialog" class="abc-dialog" aria-labelledby="levelDialogTitle"><div class="abc-dialog-body">
+  <div class="abc-dialog-head">
+    <div><h2 id="levelDialogTitle">Introduced, developed, mastered</h2>
+    <p>A programme map shows how each outcome builds over the programme. For each course, say at what level it works on the outcome, and which of its assessments give evidence that students have met it.</p></div>
+    <button type="button" class="icon-btn abc-close" data-close aria-label="Close">✕</button>
+  </div>
+  <div class="abc-types">
+    <section class="abc-type help-card span-all"><h3>The levels</h3>
+      <table class="help-table"><thead><tr><th>Level</th><th>What it means</th><th>Typical place</th></tr></thead><tbody>
+      <tr><td><span class="lvl lvl-I">I</span> Introduced</td><td>Students meet the outcome for the first time, with support and simple tasks.</td><td>First-year courses</td></tr>
+      <tr><td><span class="lvl lvl-D">D</span> Developed</td><td>Students practise the outcome in more complex settings, with less support and feedback along the way.</td><td>Second-year courses</td></tr>
+      <tr><td><span class="lvl lvl-M">M</span> Mastered</td><td>Students show the outcome at the level expected of a graduate, often in a capstone or final project.</td><td>Final-year and capstone courses</td></tr>
+      </tbody></table></section>
+    <section class="abc-type help-card"><h3>What a healthy map looks like</h3>
+      <ul><li>Every outcome is introduced, developed and then mastered, in that order.</li><li>Every outcome has at least one assessment as evidence, ideally at the mastered level.</li><li>Not every course needs to touch every outcome. Two or three strong links per course is common.</li><li>A course that maps to every outcome may be claiming more than it can show.</li></ul></section>
+    <section class="abc-type help-card"><h3>Suggest levels</h3>
+      <p><strong>Suggest levels</strong> fills empty cells that already have an assessment: Year 1 courses become Introduced, Year 2 Developed, and Year 3 and later Mastered. It's a starting point. Check each one with the course coordinator.</p></section>
+  </div>
+</div></dialog>
+
+<dialog id="importDialog" class="abc-dialog" aria-labelledby="importDialogTitle"><div class="abc-dialog-body">
+  <div class="abc-dialog-head">
+    <div><h2 id="importDialogTitle">Bringing in Course Maps</h2>
+    <p>Each course coordinator can plan their course in the Course Map tool and use Save to file. Collect those .json files and import them here.</p></div>
+    <button type="button" class="icon-btn abc-close" data-close aria-label="Close">✕</button>
+  </div>
+  <div class="abc-types">
+    <section class="abc-type help-card span-all"><h3>What comes across</h3>
+      <table class="help-table"><thead><tr><th>From the Course Map</th><th>Used here for</th></tr></thead><tbody>
+      <tr><td>Course code, title, semester and points</td><td>The course column. The year of study is worked out from the course code (for example 201 is Year 2) and can be changed.</td></tr>
+      <tr><td>Assessments: name, weighting, purpose and lane</td><td>The assessments you can pick as evidence in each cell.</td></tr>
+      <tr><td>Graduate profile codes on assessments and course outcomes</td><td>Automatic links. An assessment that lists "GP2" is linked to the programme outcome with code GP2.</td></tr>
+      <tr><td>Course learning outcomes</td><td>Shown under the course for reference.</td></tr>
+      </tbody></table></section>
+    <section class="abc-type help-card"><h3>Updating a course</h3>
+      <p>Import a newer file for the same course code and the course is updated. Levels and notes you set here are kept. Links to assessments that no longer exist are removed.</p></section>
+    <section class="abc-type help-card"><h3>No Course Map yet?</h3>
+      <p>Use + Add course and type in the course and its main assessments. You can import its Course Map later.</p></section>
+  </div>
+</div></dialog>
+
+<dialog id="laneDialog" class="abc-dialog" aria-labelledby="laneDialogTitle"><div class="abc-dialog-body">
+  <div class="abc-dialog-head">
+    <div><h2 id="laneDialogTitle">Lanes across a programme</h2>
+    <p>In the two-lane approach to assessment, each assessment is either Lane 1 (secure) or Lane 2 (open). It was first set out at the University of Sydney and is now used by other universities. Check your own institution's policy for how it defines the lanes.</p></div>
+    <button type="button" class="icon-btn abc-close" data-close aria-label="Close">✕</button>
+  </div>
+  <div class="abc-types">
+    <section class="abc-type lane1"><h3>Lane 1 · Secure</h3>
+      <p>Checks, under controlled conditions, that each student has met the outcomes themselves: invigilated exams, oral assessments, supervised practicals and observed performances.</p></section>
+    <section class="abc-type lane2"><h3>Lane 2 · Open</h3>
+      <p>Assessment for and as learning, where students may use AI and other tools as they would outside university, with the process valued as well as the product.</p></section>
+    <section class="abc-type help-card span-all"><h3>Why it matters for the programme</h3>
+      <p>The programme as a whole needs enough Lane 1 assessment to be confident that graduates meet every outcome. Not every course needs the same amount. The coverage table shows, for each outcome, how many linked assessments are Lane 1, so you can see where secure evidence is missing.</p></section>
+  </div>
+</div></dialog>
+<div id="toast" class="toast hidden" role="status"></div>
+
+<script>
+const FACULTIES=["Law","Arts and Education","Business School","Creative Arts and Industries","Engineering and Design","Medical and Health Sciences","Science","Other"];
+const STAGES=["Year 1","Year 2","Year 3","Year 4","Postgraduate"];
+const STATUSES=["Core","Elective"];
+const LEVELS=[["I","Introduced"],["D","Developed"],["M","Mastered"]];
+const LEVEL_NAME=Object.fromEntries(LEVELS);
+const PURPOSES=["","Summative","Formative"];
+const DETAIL_KEYS=["programme","faculty","facultyOther","major","lead","version","purpose"];
+const C_FIELDS=["code","title","stage","semester","points","status","source"];
+const A_FIELDS=["name","grade","purpose","lane","gp"];
+const STORAGE_KEY="programmeMap.map.v1";
+const MM=96/25.4;
+const newId=p=>p+Math.random().toString(36).slice(2,9);
+const blankOutcome=code=>({id:newId("p"),code:code||"",text:""});
+const blankAssessment=()=>({id:newId("a"),name:"",grade:"",purpose:"",lane:"",gp:""});
+const blankCourse=()=>({id:newId("c"),code:"",title:"",stage:"",semester:"",points:"",status:"",source:"",assessments:[],courseOutcomes:[]});
+function blank(){const p={};DETAIL_KEYS.forEach(k=>p[k]="");p.outcomes=[1,2,3,4,5].map(n=>blankOutcome("SLO "+n));p.courses=[];p.cells={};return p}
+// Turn anything loaded from a file or the browser into a well-formed programme map, so bad data can't break the page.
+function normalise(data){
+  const str=v=>v==null?"":typeof v==="object"?"":String(v);
+  const obj=v=>v&&typeof v==="object"&&!Array.isArray(v)?v:{};
+  const arr=v=>Array.isArray(v)?v:[];
+  const d=obj(data),p={},seen=new Set();
+  const id=(v,pre)=>{let s=str(v);if(!s||seen.has(s))s=newId(pre);seen.add(s);return s};
+  DETAIL_KEYS.forEach(k=>p[k]=str(d[k]));
+  p.outcomes=arr(d.outcomes).map(x=>{const o=obj(x);return{id:id(o.id,"p"),code:str(o.code),text:str(o.text)}});
+  p.courses=arr(d.courses).map(x=>{const o=obj(x),c={id:id(o.id,"c")};C_FIELDS.forEach(f=>c[f]=str(o[f]));
+    if(!STAGES.includes(c.stage))c.stage="";if(!STATUSES.includes(c.status))c.status="";
+    const aSeen=new Set();
+    c.assessments=arr(o.assessments).map(y=>{const q=obj(y),a={};let aid=str(q.id);if(!aid||aSeen.has(aid))aid=newId("a");aSeen.add(aid);a.id=aid;A_FIELDS.forEach(f=>a[f]=str(q[f]));
+      if(!PURPOSES.includes(a.purpose))a.purpose="";if(!["","Lane 1","Lane 2"].includes(a.lane))a.lane="";return a});
+    c.courseOutcomes=arr(o.courseOutcomes).map(y=>{const q=obj(y);return{text:str(q.text),gp:str(q.gp)}});
+    return c});
+  p.cells={};
+  const cells=obj(d.cells),oIds=new Set(p.outcomes.map(o=>o.id));
+  p.courses.forEach(c=>{const aIds=new Set(c.assessments.map(a=>a.id));p.outcomes.forEach(o=>{const k=c.id+"|"+o.id,v=obj(cells[k]);
+    const cell={level:LEVEL_NAME[str(v.level)]?str(v.level):"",assess:arr(v.assess).map(str).filter(a=>aIds.has(a)),note:str(v.note)};
+    if(cell.level||cell.assess.length||cell.note)p.cells[k]=cell})});
+  return p;
+}
+const isProgrammeMap=d=>d&&typeof d==="object"&&Array.isArray(d.courses)&&Array.isArray(d.outcomes);
+const isCourseMap=d=>d&&typeof d==="object"&&Array.isArray(d.weeks)&&Array.isArray(d.assessments)&&Array.isArray(d.outcomes);
+function loadSaved(){
+  try{const data=JSON.parse(localStorage.getItem(STORAGE_KEY));if(isProgrammeMap(data))return normalise(data)}catch(err){}
+  return blank();
+}
+function saveLocal(){
+  const el=document.getElementById("autosave");
+  try{
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(map));
+    if(el){el.textContent="✓ Autosaved in this browser · "+new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});el.classList.remove("warn")}
+  }catch(err){
+    if(el){el.textContent="⚠ Autosave is off in this browser. Use Save to file.";el.classList.add("warn")}
+  }
+}
+let map=loadSaved();
+const openCourses=new Set();
+const $=id=>document.getElementById(id);
+const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const has=v=>String(v||"").trim()!=="";
+const num=v=>{const n=Number(String(v||"").replace("%","").trim());return isFinite(n)?n:0};
+const round1=n=>Math.round(n*10)/10;
+let toastTimer;
+function toast(message){$("toast").textContent=message;$("toast").classList.remove("hidden");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.add("hidden"),4200)}
+
+// ---------- Helpers ----------
+const oCode=(o,i)=>has(o.code)?o.code.trim():`SLO ${i+1}`;
+const cName=(c,i)=>has(c.code)?c.code.trim():has(c.title)?c.title.trim():`Course ${i+1}`;
+const aName=(a,i)=>has(a.name)?a.name:`Assessment ${i+1}`;
+const cellKey=(c,o)=>c.id+"|"+o.id;
+const getCell=(p,c,o)=>p.cells[cellKey(c,o)]||{level:"",assess:[],note:""};
+const isMapped=cell=>!!(cell&&(cell.level||cell.assess.length));
+function setCell(c,o,cell){const k=cellKey(c,o);if(cell.level||cell.assess.length||has(cell.note))map.cells[k]=cell;else delete map.cells[k]}
+const stageRank=s=>{const i=STAGES.indexOf(s);return i<0?STAGES.length:i};
+const normCode=s=>String(s||"").toUpperCase().replace(/\s+/g," ").trim();
+// Year of study from a course code: the first digit of the course number (101 → Year 1, 7xx or higher → Postgraduate).
+function stageFromCode(code){
+  const m=String(code||"").match(/(\d)\d{2}[A-Z]?\s*$/i)||String(code||"").match(/\b(\d)\d{2}\b/);
+  if(!m)return "";const n=Number(m[1]);
+  if(n>=1&&n<=4)return "Year "+n;if(n>=7)return "Postgraduate";return "";
+}
+const levelFromStage=s=>s==="Year 1"?"I":s==="Year 2"?"D":s?"M":"";
+// Does a free-text list of graduate profile elements mention this outcome's code? "GP1" matches "GP1 Knowledge" but not "GP10".
+function mentions(text,code){
+  if(!has(code)||!has(text))return false;
+  const c=code.trim().replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replace(/\s+/g,"\\s*");
+  return new RegExp(`(^|[^A-Za-z0-9])${c}(?![0-9A-Za-z])`,"i").test(text);
+}
+// Link a course's assessments to the programme outcomes whose codes they list, and give newly linked cells
+// a level from the course's year of study. Returns how many assessment links were added.
+function autoLink(c){
+  let added=0;
+  map.outcomes.forEach((o,oi)=>{
+    if(!has(o.code))return;
+    const cell=JSON.parse(JSON.stringify(getCell(map,c,o)));
+    const viaA=c.assessments.filter(a=>mentions(a.gp,o.code)).map(a=>a.id);
+    const viaO=c.courseOutcomes.some(co=>mentions(co.gp,o.code));
+    viaA.forEach(a=>{if(!cell.assess.includes(a)){cell.assess.push(a);added++}});
+    if(!cell.level&&(viaA.length||viaO))cell.level=levelFromStage(c.stage);
+    cell.assess.sort((x,y)=>c.assessments.findIndex(a=>a.id===x)-c.assessments.findIndex(a=>a.id===y));
+    setCell(c,o,cell);
+  });
+  return added;
+}
+const allAssessIds=c=>new Set(c.assessments.map(a=>a.id));
+
+// ---------- Form ----------
+function setFields(){
+  $("faculty").innerHTML=`<option value="">Choose a faculty</option>`+FACULTIES.map(f=>`<option>${esc(f)}</option>`).join("");
+  DETAIL_KEYS.forEach(k=>$(k).value=map[k]||"");
+  if(map.faculty&&!FACULTIES.includes(map.faculty)){$("faculty").value="Other";map.facultyOther=map.facultyOther||map.faculty;map.faculty="Other";$("facultyOther").value=map.facultyOther}
+  renderAll();
+}
+function syncFields(){
+  DETAIL_KEYS.forEach(k=>map[k]=$(k).value);
+  $("facultyOther").classList.toggle("hidden",map.faculty!=="Other");
+  updateSummary();
+}
+const moveBtns=`<button class="icon-btn" data-action="up" title="Move up" aria-label="Move up">↑</button><button class="icon-btn" data-action="down" title="Move down" aria-label="Move down">↓</button>`;
+function renderOutcomes(){
+  $("outcomes").innerHTML=map.outcomes.map((o,i)=>`<div class="item" data-index="${i}">
+    <div class="item-top"><span class="item-title">Programme outcome ${i+1}</span><div class="item-actions">${moveBtns}<button class="icon-btn" data-action="remove" title="Remove">Remove</button></div></div>
+    <div class="grid"><div class="field span-1"><label>Code</label><input class="code-input" aria-label="Outcome ${i+1} code" data-key="code" value="${esc(o.code)}" placeholder="SLO ${i+1}"></div>
+    <div class="field span-5"><label>Students are able to…</label><textarea class="short" aria-label="Programme outcome ${i+1}" data-key="text" placeholder="e.g. analyse and explain the structure of music from a range of styles">${esc(o.text)}</textarea></div></div></div>`).join("")
+    ||`<div class="graph-empty">No programme outcomes yet. Use + Add outcome.</div>`;
+}
+function courseSummary(c,i){
+  const n=map.outcomes.filter(o=>isMapped(getCell(map,c,o))).length;
+  const meta=[c.title,c.stage,c.semester,has(c.points)?c.points+" pts":"",c.status].filter(has).join(" · ");
+  return `<span class="course-name">${esc(cName(c,i))}</span><span class="course-meta">${esc(meta)||"No details yet"}</span>${c.source?`<span class="tag src" title="${esc(c.source)}">Course Map</span>`:""}<span class="tag${n?"":" warn"}">${n} of ${map.outcomes.length} outcomes</span><span class="tag">${c.assessments.length} assessment${c.assessments.length===1?"":"s"}</span>`;
+}
+function assessRow(a,j,ci){
+  return `<div class="a-row" data-a="${j}">
+    <input class="a-name" aria-label="Course ${ci+1} assessment ${j+1} name" data-akey="name" value="${esc(a.name)}" placeholder="e.g. Final exam">
+    <input aria-label="Assessment ${j+1} grade percent" data-akey="grade" type="number" min="0" max="100" step="any" value="${esc(a.grade)}" placeholder="%">
+    <select aria-label="Assessment ${j+1} purpose" data-akey="purpose">${PURPOSES.map(x=>`<option value="${x}" ${a.purpose===x?"selected":""}>${x||"Purpose"}</option>`).join("")}</select>
+    <select aria-label="Assessment ${j+1} lane" data-akey="lane">${["","Lane 1","Lane 2"].map(x=>`<option value="${x}" ${a.lane===x?"selected":""}>${x||"Lane"}</option>`).join("")}</select>
+    <input class="a-gp" aria-label="Assessment ${j+1} graduate profile codes" data-akey="gp" value="${esc(a.gp)}" placeholder="Outcome codes, e.g. GP1, GP3">
+    <button class="icon-btn" data-aaction="remove" title="Remove assessment" aria-label="Remove assessment">✕</button></div>`;
+}
+function renderCourses(){
+  $("courses").innerHTML=map.courses.map((c,i)=>`<details class="item course" data-index="${i}" ${openCourses.has(c.id)?"open":""}>
+    <summary>${courseSummary(c,i)}</summary>
+    <div class="course-body">
+      <div class="week-tools" style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px"><span class="item-title">${c.source?esc(c.source):"Added by hand"}</span><div class="item-actions">${moveBtns}<button class="icon-btn" data-action="remove" title="Remove">Remove</button></div></div>
+      <div class="grid">
+        <div class="field span-2"><label>Course code</label><input aria-label="Course ${i+1} code" data-key="code" value="${esc(c.code)}" placeholder="e.g. MUS 103"></div>
+        <div class="field span-4"><label>Course title</label><input aria-label="Course ${i+1} title" data-key="title" value="${esc(c.title)}" placeholder="Full course title"></div>
+        <div class="field span-2"><label>Year of study</label><select aria-label="Course ${i+1} year of study" data-key="stage"><option value="">Not set</option>${STAGES.map(s=>`<option ${c.stage===s?"selected":""}>${s}</option>`).join("")}</select></div>
+        <div class="field span-2"><label>Semester</label><input aria-label="Course ${i+1} semester" data-key="semester" value="${esc(c.semester)}" placeholder="e.g. Semester 1"></div>
+        <div class="field span-1"><label>Points</label><input aria-label="Course ${i+1} points" data-key="points" type="number" min="0" step="1" value="${esc(c.points)}" placeholder="15"></div>
+        <div class="field span-1"><label>Core or elective</label><select aria-label="Course ${i+1} core or elective" data-key="status"><option value="">Not set</option>${STATUSES.map(s=>`<option ${c.status===s?"selected":""}>${s}</option>`).join("")}</select></div>
+      </div>
+      <div class="sub-head"><h3>Assessments</h3><button class="btn btn-light btn-small" data-aaction="add">+ Add assessment</button></div>
+      ${c.assessments.length?`<div class="a-row a-head" aria-hidden="true"><span>Name</span><span>Grade</span><span>Purpose</span><span>Lane</span><span>Programme outcome codes</span><span></span></div>`:""}
+      <div class="a-list">${c.assessments.map((a,j)=>assessRow(a,j,i)).join("")||`<p class="note" style="margin:0">No assessments yet. Add the course's main assessments, or import its Course Map.</p>`}</div>
+      ${c.courseOutcomes.length?`<details class="cm-outcomes"><summary>Course learning outcomes (${c.courseOutcomes.length}) from the Course Map</summary><ol>${c.courseOutcomes.map(co=>`<li>${esc(co.text)}${has(co.gp)?` <span class="gp">· ${esc(co.gp)}</span>`:""}</li>`).join("")}</ol></details>`:""}
+    </div></details>`).join("")||`<div class="graph-empty">No courses yet. Import Course Map files, or use + Add course.</div>`;
+  $("toggleCourses").textContent=map.courses.length&&map.courses.every(c=>openCourses.has(c.id))?"Close all":"Open all";
+}
+function refreshCourseSummaries(){
+  document.querySelectorAll("#courses .course").forEach(el=>{const i=Number(el.dataset.index),c=map.courses[i];if(c)el.querySelector("summary").innerHTML=courseSummary(c,i)});
+}
+
+// ---------- Matrix ----------
+function cellHtml(p,c,o,forPrint){
+  const cell=getCell(p,c,o);
+  if(!isMapped(cell))return forPrint?"":`<span class="add" aria-hidden="true">+</span>`;
+  const A=cell.assess.map(id=>c.assessments.find(a=>a.id===id)).filter(Boolean);
+  const lvl=cell.level?`<span class="lvl lvl-${cell.level}" title="${LEVEL_NAME[cell.level]}">${cell.level}</span>`:"";
+  if(forPrint){
+    const names=A.map(a=>`${esc(aName(a,c.assessments.indexOf(a)))}${has(a.grade)?` (${round1(num(a.grade))}%)`:""}${a.lane==="Lane 1"?'<span class="l1">L1</span>':""}`).join("<br>");
+    return `${lvl}${names?`<span class="an">${names}</span>`:cell.level?"":""}${has(cell.note)?`<span class="an"><em>${esc(cell.note)}</em></span>`:""}`;
+  }
+  const l1=A.some(a=>a.lane==="Lane 1");
+  const mark=A.length?`<span class="amark">◆ ${A.length} assessed${l1?'<span class="l1">L1</span>':""}</span>`:`<span class="amark none">Not assessed</span>`;
+  return lvl+mark;
+}
+function cellTitle(p,c,o,oi,ci){
+  const cell=getCell(p,c,o),A=cell.assess.map(id=>c.assessments.find(a=>a.id===id)).filter(Boolean);
+  return `${oCode(o,oi)} · ${cName(c,ci)}${cell.level?" · "+LEVEL_NAME[cell.level]:""}${A.length?" · Assessed by: "+A.map(a=>aName(a,c.assessments.indexOf(a))+(a.lane?` (${a.lane})`:"")).join(", "):""}${has(cell.note)?" · "+cell.note:""}`;
+}
+function stageHeader(courses,lead,forPrint){
+  const groups=[];courses.forEach(c=>{const s=c.stage||"Year not set";if(groups.length&&groups[groups.length-1].s===s)groups[groups.length-1].n++;else groups.push({s,n:1})});
+  if(groups.length<2&&groups[0]?.s==="Year not set")return "";
+  return `<tr class="stage"><th class="rowh">${lead}</th>${groups.map(g=>`<th colspan="${g.n}">${esc(g.s)}</th>`).join("")}${forPrint?"":"<th></th>"}</tr>`;
+}
+function matrixScreen(p){
+  if(!p.outcomes.length||!p.courses.length)return `<div class="graph-empty">${!p.outcomes.length?"Add programme outcomes in section 2":"Add or import courses in section 3"} to see the map.</div>`;
+  const C=p.courses;
+  const head=`<thead>${stageHeader(C,"",false)}<tr><th class="rowh">Programme outcome</th>${C.map((c,ci)=>`<th title="${esc([c.code,c.title].filter(has).join(" · "))}">${esc(cName(c,ci))}${has(c.title)&&has(c.code)?`<small>${esc(c.title)}</small>`:""}</th>`).join("")}<th>Across the programme</th></tr></thead>`;
+  const body=p.outcomes.map((o,oi)=>{
+    const cells=C.map((c,ci)=>`<td class="cell" tabindex="0" role="button" data-c="${c.id}" data-o="${o.id}" title="${esc(cellTitle(p,c,o,oi,ci))}" aria-label="${esc(cellTitle(p,c,o,oi,ci))}. Click to edit.">${cellHtml(p,c,o,false)}</td>`).join("");
+    const cov=coverage(p,o);
+    return `<tr><th class="rowh" title="${esc(o.text)}"><span class="slo">${esc(oCode(o,oi))}</span><span class="slo-text">${esc(o.text||"No outcome text yet")}</span></th>${cells}<td class="total">${cov.courses.length} course${cov.courses.length===1?"":"s"}<br>${cov.assess.length} assessed${cov.l1?` · ${cov.l1} L1`:""}</td></tr>`;
+  }).join("");
+  const assessedRow=`<tr><th class="rowh"><span class="slo">Outcomes mapped</span></th>${C.map(c=>{const n=p.outcomes.filter(o=>isMapped(getCell(p,c,o))).length;return `<td class="total">${n} of ${p.outcomes.length}</td>`}).join("")}<td class="total"></td></tr>`;
+  return `<div class="pm-scroll"><table class="pm-table">${head}<tbody>${body}${assessedRow}</tbody></table></div>
+    <div class="pm-legend"><span><span class="lvl lvl-I">I</span>Introduced</span><span><span class="lvl lvl-D">D</span>Developed</span><span><span class="lvl lvl-M">M</span>Mastered</span><span><span class="amark" style="display:inline">◆</span> Assessed (number of assessments)</span><span><span class="l1">L1</span> includes a Lane 1 (secure) assessment</span></div>`;
+}
+
+// ---------- Coverage ----------
+function coverage(p,o){
+  const courses=[],assess=[];let l1=0;const levels=new Set();
+  p.courses.forEach(c=>{const cell=getCell(p,c,o);if(!isMapped(cell))return;courses.push({c,level:cell.level});if(cell.level)levels.add(cell.level);
+    cell.assess.forEach(id=>{const a=c.assessments.find(x=>x.id===id);if(a){assess.push({c,a});if(a.lane==="Lane 1")l1++}})});
+  return{courses,assess,l1,levels};
+}
+function covStatus(p,o){
+  const cv=coverage(p,o),usesLanes=p.courses.some(c=>c.assessments.some(a=>has(a.lane))),usesLevels=Object.values(p.cells).some(x=>x.level);
+  if(!cv.courses.length)return{cls:"bad",text:"Not mapped to any course"};
+  if(!cv.assess.length)return{cls:"bad",text:"Not assessed"};
+  if(usesLevels&&!cv.levels.has("M"))return{cls:"warn",text:"Never reaches Mastered"};
+  if(usesLanes&&!cv.l1)return{cls:"warn",text:"No Lane 1 assessment"};
+  return{cls:"good",text:"Covered"};
+}
+function pathHtml(cv){
+  const sorted=[...cv.courses].sort((x,y)=>stageRank(x.c.stage)-stageRank(y.c.stage));
+  return `<span class="path">${sorted.map(({c,level})=>`<span class="lvl lvl-${level||"I"}" style="${level?"":"background:#eef2f5;color:#637381"}" title="${esc(c.code||c.title)}${level?" · "+LEVEL_NAME[level]:""}">${esc(c.code||c.title||"?")}${level?" · "+level:""}</span>`).join("")||"—"}</span>`;
+}
+function renderCoverage(){
+  const p=map;
+  if(!p.outcomes.length){$("coverageBox").innerHTML=`<div class="graph-empty">Add programme outcomes in section 2.</div>`;return}
+  $("coverageBox").innerHTML=`<div class="map-scroll" style="overflow-x:auto;border:1px solid var(--line);border-radius:9px"><table class="cov-table"><thead><tr><th style="width:26%">Outcome</th><th>Courses, in year order</th><th>Assessed</th><th>Lane 1</th><th>Status</th></tr></thead><tbody>${p.outcomes.map((o,oi)=>{const cv=coverage(p,o),st=covStatus(p,o);
+    return `<tr><td><strong>${esc(oCode(o,oi))}</strong> ${esc(o.text)}</td><td>${pathHtml(cv)}</td><td class="n">${cv.assess.length}</td><td class="n">${cv.l1}</td><td><span class="cov-flag ${st.cls}">${esc(st.text)}</span></td></tr>`}).join("")}</tbody></table></div>`;
+}
+
+// ---------- Summary and checks ----------
+function checks(p){
+  const out=[];
+  if(!p.outcomes.length)return[{ok:false,text:"Add the programme learning outcomes in section 2."}];
+  if(!p.courses.length)return[{ok:false,text:"Import Course Maps or add courses in section 3."}];
+  const codes=p.outcomes.map(o=>normCode(o.code)).filter(Boolean),dup=codes.filter((c,i)=>codes.indexOf(c)!==i);
+  if(dup.length)out.push({ok:false,text:`The code ${[...new Set(dup)].join(", ")} is used for more than one outcome.`});
+  const list=n=>n.slice(0,-1).join(", ")+(n.length>1?" and ":"")+n[n.length-1];
+  const notMapped=[],notAssessed=[],noM=[],noL1=[];
+  const usesLanes=p.courses.some(c=>c.assessments.some(a=>has(a.lane))),usesLevels=Object.values(p.cells).some(x=>x.level);
+  p.outcomes.forEach((o,i)=>{const cv=coverage(p,o),n=oCode(o,i);
+    if(!cv.courses.length)notMapped.push(n);else if(!cv.assess.length)notAssessed.push(n);
+    if(cv.courses.length&&usesLevels&&!cv.levels.has("M"))noM.push(n);
+    if(cv.assess.length&&usesLanes&&!cv.l1)noL1.push(n)});
+  out.push(notMapped.length?{ok:false,text:`${list(notMapped)} ${notMapped.length>1?"aren't":"isn't"} mapped to any course.`}:{ok:true,text:"Every outcome is mapped to at least one course."});
+  out.push(notAssessed.length||notMapped.length?{ok:false,text:`${list([...notMapped,...notAssessed])} ${notMapped.length+notAssessed.length>1?"have":"has"} no assessment as evidence.`}:{ok:true,text:"Every outcome is assessed somewhere in the programme."});
+  if(usesLevels)out.push(noM.length?{ok:false,text:`${list(noM)} never ${noM.length>1?"reach":"reaches"} the Mastered level.`}:{ok:true,text:"Every outcome reaches the Mastered level."});
+  if(usesLanes)out.push(noL1.length?{ok:false,text:`${list(noL1)} ${noL1.length>1?"have":"has"} no Lane 1 (secure) assessment.`}:{ok:true,text:"Every assessed outcome has Lane 1 evidence."});
+  // Order: a course that masters an outcome in an earlier year than another course introduces it.
+  if(usesLevels)p.outcomes.forEach((o,i)=>{const cv=coverage(p,o);const firstM=Math.min(...cv.courses.filter(x=>x.level==="M").map(x=>stageRank(x.c.stage)));const lastI=Math.max(...cv.courses.filter(x=>x.level==="I").map(x=>stageRank(x.c.stage)));
+    if(isFinite(firstM)&&isFinite(lastI)&&lastI>firstM&&lastI<STAGES.length)out.push({ok:false,text:`${oCode(o,i)} is mastered in an earlier year than it is introduced.`})});
+  p.courses.forEach((c,i)=>{if(!p.outcomes.some(o=>isMapped(getCell(p,c,o))))out.push({ok:false,text:`${cName(c,i)} isn't linked to any programme outcome.`});
+    else if(p.outcomes.length>=4&&p.outcomes.every(o=>isMapped(getCell(p,c,o))))out.push({ok:false,text:`${cName(c,i)} is linked to every outcome. Check it can show evidence for all of them.`})});
+  const seen={};p.courses.forEach((c,i)=>{const k=normCode(c.code);if(!k)return;if(seen[k])out.push({ok:false,text:`${c.code} appears twice in the course list.`});seen[k]=1});
+  return out;
+}
+function updateSummary(){
+  const p=map;
+  $("outcomeCount").textContent=p.outcomes.length;
+  $("courseCount").textContent=p.courses.length;
+  const pts=round1(p.courses.reduce((s,c)=>s+num(c.points),0));
+  $("pointsTotal").textContent=pts?pts+" pts":"—";
+  const total=p.outcomes.length*p.courses.length,mapped=p.courses.reduce((s,c)=>s+p.outcomes.filter(o=>isMapped(getCell(p,c,o))).length,0);
+  $("cellCount").textContent=total?`${mapped} of ${total}`:"0";
+  $("linkCount").textContent=Object.values(p.cells).reduce((s,x)=>s+x.assess.length,0);
+  const st=$("mapStatus"),stats=p.outcomes.map(o=>covStatus(p,o).cls),good=stats.filter(s=>s==="good").length;
+  if(!p.outcomes.length||!p.courses.length){st.className="time-status";st.innerHTML=`<strong>Map not started</strong>Add outcomes and courses to see coverage.`}
+  else{const cls=good===stats.length?"ok":stats.includes("bad")?"over":"under";st.className="time-status "+cls;
+    st.innerHTML=`<strong>${good===stats.length?"✓ ":""}${good} of ${stats.length} outcomes fully covered</strong>${good<stats.length?"See the programme check below.":""}<div class="time-bar"><span style="width:${Math.round(good/stats.length*100)}%"></span></div>`}
+  $("checks").innerHTML=checks(p).map(c=>`<li class="${c.ok?"good":"warn"}">${esc(c.text)}</li>`).join("");
+  $("matrixBox").innerHTML=matrixScreen(p);
+  renderCoverage();
+  saveLocal();
+}
+function renderAll(){renderOutcomes();renderCourses();updateSummary()}
+
+// ---------- Events ----------
+function listMove(L,i,action){
+  if(action==="remove")L.splice(i,1);
+  if(action==="up"&&i>0)[L[i-1],L[i]]=[L[i],L[i-1]];
+  if(action==="down"&&i<L.length-1)[L[i+1],L[i]]=[L[i],L[i+1]];
+}
+function cleanCells(){
+  const keep={};
+  map.courses.forEach(c=>{const ids=allAssessIds(c);map.outcomes.forEach(o=>{const k=cellKey(c,o),v=map.cells[k];if(!v)return;v.assess=v.assess.filter(a=>ids.has(a));if(v.level||v.assess.length||has(v.note))keep[k]=v})});
+  map.cells=keep;
+}
+$("outcomes").addEventListener("input",e=>{
+  const item=e.target.closest(".item"),k=e.target.dataset.key;if(!item||!k)return;
+  map.outcomes[Number(item.dataset.index)][k]=e.target.value;updateSummary();
+});
+$("outcomes").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-action]");if(!b)return;
+  const i=Number(b.closest(".item").dataset.index),o=map.outcomes[i];
+  if(b.dataset.action==="remove"&&(has(o.text)||map.courses.some(c=>isMapped(getCell(map,c,o))))&&!confirm(`Remove ${oCode(o,i)}? Its row in the assessment map will be cleared.`))return;
+  listMove(map.outcomes,i,b.dataset.action);cleanCells();renderAll();
+});
+$("addOutcome").onclick=()=>{map.outcomes.push(blankOutcome("SLO "+(map.outcomes.length+1)));renderAll();const t=document.querySelectorAll("#outcomes textarea");t[t.length-1]?.focus()};
+const courseEdit=e=>{
+  const item=e.target.closest(".course");if(!item)return;
+  const c=map.courses[Number(item.dataset.index)];if(!c)return;
+  const row=e.target.closest(".a-row");
+  if(row&&e.target.dataset.akey){c.assessments[Number(row.dataset.a)][e.target.dataset.akey]=e.target.value}
+  else if(e.target.dataset.key){c[e.target.dataset.key]=e.target.value}else return;
+  refreshCourseSummaries();updateSummary();
+};
+$("courses").addEventListener("input",courseEdit);
+$("courses").addEventListener("change",e=>{if(e.target.tagName==="SELECT")courseEdit(e)});
+$("courses").addEventListener("click",e=>{
+  const item=e.target.closest(".course");if(!item)return;
+  const i=Number(item.dataset.index),c=map.courses[i];
+  const ab=e.target.closest("button[data-aaction]");
+  if(ab){e.preventDefault();
+    if(ab.dataset.aaction==="add"){c.assessments.push(blankAssessment());openCourses.add(c.id);renderCourses();updateSummary();const rows=document.querySelectorAll(`#courses .course[data-index="${i}"] .a-list .a-name`);rows[rows.length-1]?.focus();return}
+    const j=Number(ab.closest(".a-row").dataset.a),a=c.assessments[j];
+    if(has(a.name)&&!confirm(`Remove "${a.name}"? Its links in the assessment map will be removed.`))return;
+    c.assessments.splice(j,1);cleanCells();renderCourses();updateSummary();return}
+  const b=e.target.closest("button[data-action]");if(!b)return;
+  e.preventDefault();
+  if(b.dataset.action==="remove"&&(has(c.code)||has(c.title))&&!confirm(`Remove ${cName(c,i)} and its column in the assessment map?`))return;
+  listMove(map.courses,i,b.dataset.action);cleanCells();renderAll();
+});
+$("courses").addEventListener("toggle",e=>{
+  const el=e.target;if(!el.classList||!el.classList.contains("course"))return;
+  const c=map.courses[Number(el.dataset.index)];if(!c)return;
+  if(el.open)openCourses.add(c.id);else openCourses.delete(c.id);
+  $("toggleCourses").textContent=map.courses.length&&map.courses.every(x=>openCourses.has(x.id))?"Close all":"Open all";
+},true);
+$("toggleCourses").onclick=()=>{const all=map.courses.every(c=>openCourses.has(c.id));map.courses.forEach(c=>all?openCourses.delete(c.id):openCourses.add(c.id));renderCourses()};
+$("addCourse").onclick=()=>{const c=blankCourse();c.assessments=[blankAssessment()];map.courses.push(c);openCourses.add(c.id);renderAll();const t=document.querySelectorAll('#courses input[data-key="code"]');t[t.length-1]?.focus()};
+$("sortCourses").onclick=()=>{map.courses.sort((a,b)=>stageRank(a.stage)-stageRank(b.stage)||normCode(a.code).localeCompare(normCode(b.code),undefined,{numeric:true}));renderAll();toast("Courses sorted by year of study, then course code.")};
+$("relink").onclick=()=>{
+  if(!map.outcomes.some(o=>has(o.code))){toast("Give the programme outcomes codes first, such as GP1 or SLO 1.");return}
+  const n=map.courses.reduce((s,c)=>s+autoLink(c),0);updateSummary();refreshCourseSummaries();
+  toast(n?`Added ${n} link${n===1?"":"s"} from the outcome codes listed on assessments.`:"No new links found. Assessments need the programme outcome codes in their Programme outcome codes box.");
+};
+$("suggestLevels").onclick=()=>{
+  let n=0,noStage=0;
+  map.courses.forEach(c=>map.outcomes.forEach(o=>{const cell=getCell(map,c,o);if(!cell.assess.length||cell.level)return;const l=levelFromStage(c.stage);if(!l){noStage++;return}setCell(c,o,{...cell,level:l});n++}));
+  updateSummary();refreshCourseSummaries();
+  toast(n?`Suggested ${n} level${n===1?"":"s"} from the year of study. Check them with course coordinators.${noStage?` ${noStage} cell${noStage===1?"":"s"} skipped because the course has no year set.`:""}`:noStage?"Set each course's year of study first.":"No assessed cells without a level.");
+};
+DETAIL_KEYS.forEach(k=>{const el=$(k);el.addEventListener("input",syncFields);el.addEventListener("change",syncFields)});
+
+// ---------- Cell editor ----------
+let cur=null;
+function openCell(cid,oid){
+  const c=map.courses.find(x=>x.id===cid),o=map.outcomes.find(x=>x.id===oid);if(!c||!o)return;
+  cur={c,o};const ci=map.courses.indexOf(c),oi=map.outcomes.indexOf(o);
+  $("cellTitle").textContent=`${oCode(o,oi)} in ${cName(c,ci)}`;
+  $("cellSub").textContent=[c.title,c.stage,c.semester].filter(has).join(" · ");
+  $("cellSlo").textContent=has(o.text)?"Students are able to "+o.text.replace(/^students are able to\s*/i,""):"No outcome text yet.";
+  renderCellBody();
+  $("cellDialog").showModal();
+}
+function renderCellBody(){
+  const {c,o}=cur,cell=getCell(map,c,o);
+  $("cellLevels").innerHTML=[["","Not mapped"],...LEVELS].map(([v,l])=>`<label class="${cell.level===v?"on":""}"><input type="radio" name="cellLevel" value="${v}" ${cell.level===v?"checked":""}>${v?`<span class="lvl lvl-${v}" style="width:18px;height:18px;font-size:10.5px;margin-right:5px">${v}</span>`:""}${l}</label>`).join("");
+  $("cellAssess").innerHTML=c.assessments.length?c.assessments.map((a,j)=>{const on=cell.assess.includes(a.id);const meta=[has(a.grade)?round1(num(a.grade))+"%":"",a.purpose,a.lane,has(a.gp)?"Codes: "+a.gp:""].filter(has).join(" · ");
+    return `<label class="${on?"on":""}"><input type="checkbox" value="${a.id}" ${on?"checked":""}><span><strong>${esc(aName(a,j))}</strong>${meta?`<span class="meta">${esc(meta)}</span>`:""}</span></label>`}).join(""):`<p class="note" style="margin:0">This course has no assessments yet. Add them in section 3.</p>`;
+  $("cellNote").value=cell.note;
+}
+function cellChanged(){
+  const {c,o}=cur,cell=getCell(map,c,o);
+  const level=($("cellLevels").querySelector("input:checked")||{}).value||"";
+  const assess=[...$("cellAssess").querySelectorAll("input:checked")].map(x=>x.value);
+  setCell(c,o,{level,assess,note:$("cellNote").value});
+  $("cellLevels").querySelectorAll("label").forEach(l=>l.classList.toggle("on",l.querySelector("input").checked));
+  $("cellAssess").querySelectorAll("label").forEach(l=>l.classList.toggle("on",l.querySelector("input").checked));
+  updateSummary();refreshCourseSummaries();
+}
+$("cellLevels").addEventListener("change",cellChanged);
+$("cellAssess").addEventListener("change",e=>{
+  // Ticking an assessment on an unmapped cell suggests a level from the year of study.
+  if(e.target.checked&&!($("cellLevels").querySelector("input:checked")||{}).value){const l=levelFromStage(cur.c.stage);if(l){const r=$("cellLevels").querySelector(`input[value="${l}"]`);if(r)r.checked=true}}
+  cellChanged();
+});
+$("cellNote").addEventListener("input",cellChanged);
+$("cellClear").onclick=()=>{setCell(cur.c,cur.o,{level:"",assess:[],note:""});renderCellBody();updateSummary();refreshCourseSummaries()};
+$("cellDialog").addEventListener("close",()=>{const k=cur?`td[data-c="${cur.c.id}"][data-o="${cur.o.id}"]`:"";cur=null;const td=k&&document.querySelector(k);if(td)td.focus()});
+$("matrixBox").addEventListener("click",e=>{const td=e.target.closest("td[data-c]");if(td)openCell(td.dataset.c,td.dataset.o)});
+$("matrixBox").addEventListener("keydown",e=>{const td=e.target.closest("td[data-c]");if(td&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openCell(td.dataset.c,td.dataset.o)}});
+
+// ---------- Importing Course Maps ----------
+function courseFromCourseMap(d,fileName){
+  const str=v=>v==null?"":typeof v==="object"?"":String(v);
+  const arr=v=>Array.isArray(v)?v:[];
+  const seen=new Set();
+  const assessments=arr(d.assessments).filter(a=>a&&typeof a==="object").map((a,j)=>{let id=str(a.id);if(!id||seen.has(id))id=newId("a");seen.add(id);
+    const purpose=/formative/i.test(str(a.purpose))?"Formative":/summative/i.test(str(a.purpose))?"Summative":"";
+    return{id,name:str(a.name)||`Assessment ${j+1}`,grade:str(a.grade),purpose,lane:["Lane 1","Lane 2"].includes(str(a.lane))?str(a.lane):"",gp:str(a.gp)}});
+  const courseOutcomes=arr(d.outcomes).map(o=>typeof o==="string"?{text:o,gp:""}:{text:str(o&&o.text),gp:str(o&&o.gp)}).filter(o=>has(o.text)||has(o.gp));
+  const when=new Date().toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"});
+  return{code:str(d.code).trim(),title:str(d.title).trim(),semester:[str(d.semester),str(d.year)].filter(has).join(" "),points:str(d.points),assessments,courseOutcomes,source:`Imported from ${fileName} on ${when}`,programme:str(d.programme)};
+}
+function importCourseMaps(list){
+  const added=[],updated=[],failed=[],touched=[];let links=0;
+  list.forEach(({name,data})=>{
+    if(!isCourseMap(data)){failed.push(name);return}
+    const n=courseFromCourseMap(data,name);
+    let c=has(n.code)?map.courses.find(x=>normCode(x.code)===normCode(n.code)):null;
+    if(c){
+      // Keep what was set here (year, status, levels, notes); refresh the rest from the file.
+      c.title=n.title||c.title;c.semester=n.semester||c.semester;c.points=n.points||c.points;c.source=n.source;
+      c.assessments=n.assessments;c.courseOutcomes=n.courseOutcomes;if(!c.stage)c.stage=stageFromCode(n.code);
+      updated.push(n.code);
+    }else{
+      c={...blankCourse(),code:n.code,title:n.title,semester:n.semester,points:n.points,source:n.source,assessments:n.assessments,courseOutcomes:n.courseOutcomes,stage:stageFromCode(n.code)};
+      map.courses.push(c);added.push(n.code||n.title||name);
+    }
+    if(!has(map.programme)&&has(n.programme)){map.programme=n.programme;$("programme").value=n.programme}
+    cleanCells();links+=autoLink(c);touched.push(c);
+  });
+  renderAll();
+  const bits=[];
+  if(added.length)bits.push(`Added ${added.join(", ")}.`);
+  if(updated.length)bits.push(`Updated ${updated.join(", ")}.`);
+  if(links)bits.push(`${links} assessment link${links===1?"":"s"} made from outcome codes. Check the levels.`);
+  else if(updated.length&&!added.length&&touched.some(c=>map.outcomes.some(o=>isMapped(getCell(map,c,o)))))bits.push("Existing links and levels were kept.");
+  else if(added.length||updated.length)bits.push(map.outcomes.some(o=>has(o.code))?"No outcome codes matched, so click cells to link assessments.":"Give programme outcomes codes to link them automatically.");
+  if(failed.length)bits.push(`${failed.join(", ")} ${failed.length>1?"aren't Course Map files":"isn't a Course Map file"}.`);
+  toast(bits.join(" "));
+}
+async function readFiles(files){
+  const out=[];
+  for(const f of files){try{out.push({name:f.name,data:JSON.parse(await f.text())})}catch(err){out.push({name:f.name,data:null})}}
+  return out;
+}
+$("importBtn").onclick=()=>$("courseInput").click();
+$("courseInput").onchange=async e=>{const files=[...e.target.files];e.target.value="";if(files.length)importCourseMaps(await readFiles(files))};
+const box=$("importBox");
+["dragenter","dragover"].forEach(t=>box.addEventListener(t,e=>{e.preventDefault();box.classList.add("drag")}));
+["dragleave","drop"].forEach(t=>box.addEventListener(t,e=>{e.preventDefault();box.classList.remove("drag")}));
+box.addEventListener("drop",async e=>{const files=[...(e.dataTransfer?.files||[])].filter(f=>/\.json$/i.test(f.name)||f.type==="application/json");if(files.length)importCourseMaps(await readFiles(files))});
+
+// ---------- Files ----------
+function collect(){syncFields();return JSON.parse(JSON.stringify(map))}
+function download(){
+  const data=collect(),blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob),a=document.createElement("a");
+  const safe=([data.programme,data.major].filter(has).join(" ")||"programme-map").trim().replace(/[^\p{L}\p{N}_-]+/gu,"-").replace(/^-|-$/g,"");
+  a.href=url;a.download=`${safe||"programme-map"} programme map.json`.replace(/ /g,"-");a.click();URL.revokeObjectURL(url);toast(`Saved as ${a.download}. Check your Downloads folder.`);
+}
+$("downloadBtn").onclick=download;
+$("uploadBtn").onclick=()=>$("fileInput").click();
+$("fileInput").onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;
+  e.target.value="";
+  let data;
+  try{data=JSON.parse(await file.text())}catch(err){alert("Couldn't open this file. Please choose a programme map .json file saved from this tool.");return}
+  if(isCourseMap(data)){if(confirm(`"${file.name}" is a Course Map. Import it as a course in this programme map?`))importCourseMaps([{name:file.name,data}]);return}
+  if(!isProgrammeMap(data)){alert("Couldn't open this file. Please choose a programme map .json file saved from this tool.");return}
+  if(mapHasContent()&&!confirm(`Open "${file.name}"? This replaces the programme map you're working on. Use Save to file first if you want to keep it.`))return;
+  map=normalise(data);openCourses.clear();setFields();toast("Saved programme map opened.");
+};
+function mapHasContent(){
+  syncFields();const p=map;
+  return DETAIL_KEYS.some(k=>has(p[k]))||p.outcomes.some(o=>has(o.text))||p.courses.length>0||p.outcomes.length!==5;
+}
+$("newBtn").onclick=()=>{if(!mapHasContent()||confirm("Start a new programme map? This clears the current map from this browser. Use Save to file first if you want to keep it.")){map=blank();openCourses.clear();setFields()}};
+
+// ---------- Printout ----------
+function escPrint(s){return esc(s).replace(/\n/g,"<br>")}
+function table(headers,rows,cls="",widths=null){
+  const cols=widths?`<colgroup>${widths.map(w=>`<col style="width:${w}">`).join("")}</colgroup>`:"";
+  return `<table class="doc-table ${cls}">${cols}<thead><tr>${headers.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table>`;
+}
+const PER_TABLE=8;
+function matrixPrint(p){
+  if(!p.outcomes.length||!p.courses.length)return "";
+  const chunks=[];for(let i=0;i<p.courses.length;i+=PER_TABLE)chunks.push(p.courses.slice(i,i+PER_TABLE));
+  return chunks.map((C,k)=>{
+    const first=Math.min(PER_TABLE,p.courses.length);
+    const rowW=C.length>5?20:24;
+    const colgroup=`<colgroup><col style="width:${rowW}%">${C.map(()=>`<col style="width:${((100-rowW)/first).toFixed(2)}%">`).join("")}</colgroup>`;
+    const head=`<thead>${stageHeader(C,"",true)}<tr><th class="rowh" style="text-align:left">Programme outcome${chunks.length>1?` <span class="small">(courses ${k*PER_TABLE+1}–${k*PER_TABLE+C.length} of ${p.courses.length})</span>`:""}</th>${C.map(c=>`<th>${esc(c.code||c.title||"Course")}${has(c.title)&&has(c.code)?`<small>${esc(c.title)}</small>`:""}${has(c.points)?`<small>${esc(c.points)} pts${c.status?" · "+esc(c.status):""}</small>`:""}</th>`).join("")}</tr></thead>`;
+    const body=p.outcomes.map((o,oi)=>`<tr><th class="rowh"><strong>${esc(oCode(o,oi))}</strong>${esc(o.text)}</th>${C.map(c=>{const h=cellHtml(p,c,o,true);return `<td class="${h?"":"empty"}">${h}</td>`}).join("")}</tr>`).join("");
+    return `<table class="pm" style="${C.length<first?`width:${(rowW+(100-rowW)*C.length/first).toFixed(1)}%`:""}">${colgroup}${head}<tbody>${body}</tbody></table>`;
+  }).join("");
+}
+function buildPrint(p){
+  const faculty=p.faculty==="Other"?(p.facultyOther||"Other"):p.faculty;
+  const pts=round1(p.courses.reduce((s,c)=>s+num(c.points),0));
+  const metaCells=[["Programme",p.programme],["Major or specialisation",p.major],["Faculty",faculty],["Programme lead",p.lead],["Year or version",p.version],["Courses",p.courses.length+(pts?` · ${pts} pts`:"")]].filter(c=>has(c[1]));
+  const meta=metaCells.length?table(metaCells.map(c=>c[0]),[`<tr>${metaCells.map(c=>`<td>${escPrint(c[1])}</td>`).join("")}</tr>`],"meta"):"";
+  const purpose=has(p.purpose)?`<table class="doc-table"><colgroup><col style="width:15%"><col></colgroup><tbody><tr><th>Purpose of this map</th><td>${escPrint(p.purpose)}</td></tr></tbody></table>`:"";
+  const usesLanes=p.courses.some(c=>c.assessments.some(a=>has(a.lane)));
+  // Outcomes and coverage
+  const oRows=p.outcomes.length?p.outcomes.map((o,oi)=>{const cv=coverage(p,o),st=covStatus(p,o);
+    return `<tr><td><strong>${esc(oCode(o,oi))}</strong></td><td>${escPrint(o.text)}</td><td>${pathHtml(cv)}</td><td class="c">${cv.assess.length}</td>${usesLanes?`<td class="c">${cv.l1}</td>`:""}<td><span class="flag ${st.cls}">${esc(st.text)}</span></td></tr>`}):[`<tr><td colspan="${usesLanes?6:5}" class="muted-print">No programme outcomes entered.</td></tr>`];
+  const secO=`<div class="sec keep"><div class="section-heading">Programme learning outcomes and coverage</div><p class="lead">Students who complete the programme are able to:</p>${table(["Code","Outcome","Courses, in year order","Assessed"].concat(usesLanes?["Lane 1"]:[],["Status"]),oRows,"",["6%","auto","30%","8%"].concat(usesLanes?["7%"]:[],["13%"]))}</div>`;
+  const grid=matrixPrint(p);
+  const legend=`<div class="legend"><span class="lvl lvl-I">I</span>Introduced <span class="lvl lvl-D">D</span>Developed <span class="lvl lvl-M">M</span>Mastered &nbsp;&nbsp; Assessments listed in a cell give evidence of the outcome${usesLanes?`; <span class="l1">L1</span> Lane 1 (secure)`:""}.</div>`;
+  const secMap=grid?`<div class="sec keep" id="pMap"><div class="section-heading">Programme assessment map</div>${grid}${legend}</div>`:"";
+  // Courses and their assessments
+  const cRows=p.courses.map((c,ci)=>{const A=c.assessments.filter(a=>A_FIELDS.some(f=>has(a[f])));
+    const aList=A.length?`<ol class="cell-list">${A.map(a=>`<li>${esc(aName(a,c.assessments.indexOf(a)))}${has(a.grade)?` (${round1(num(a.grade))}%)`:""}${[a.purpose,a.lane].filter(has).length?` <span class="small">· ${esc([a.purpose,a.lane].filter(has).join(" · "))}</span>`:""}</li>`).join("")}</ol>`:`<span class="muted-print">None entered</span>`;
+    const links=p.outcomes.map((o,oi)=>{const cell=getCell(p,c,o);return isMapped(cell)?oCode(o,oi)+(cell.level?" ("+cell.level+")":""):null}).filter(Boolean).join(", ");
+    return `<tr><td><strong>${esc(cName(c,ci))}</strong>${has(c.title)&&has(c.code)?`<br>${esc(c.title)}`:""}</td><td>${esc([c.stage,c.semester].filter(has).join(", "))}${has(c.points)?`<br>${esc(c.points)} pts`:""}${c.status?`<br>${esc(c.status)}`:""}</td><td>${aList}</td><td>${esc(links)||'<span class="muted-print">None</span>'}</td></tr>`});
+  const secC=p.courses.length?`<div class="sec" id="pCourses"><div class="section-heading">Courses and assessments</div>${table(["Course","Year, semester, points","Assessments","Programme outcomes (level)"],cRows,"",["22%","15%","auto","22%"])}</div>`:"";
+  const title=[p.programme,p.major].filter(has).join(" · ")||"Untitled programme";
+  const stats=p.outcomes.map(o=>covStatus(p,o).cls),good=stats.filter(s=>s==="good").length;
+  const sideBox=stats.length&&p.courses.length?`<div class="doc-time">Outcomes fully covered<strong>${good} of ${stats.length}</strong></div>`:"";
+  return `<div class="print-page">
+    <div class="doc-head"><div><p class="doc-kicker">Programme assessment map</p><h1 class="doc-title">${esc(title)}</h1></div>${sideBox}</div>
+    ${meta}${purpose}${secO}${secMap}${secC}
+  </div>`;
+}
+const PAGE_H=(210-10-13)*MM; // printable height of A4 landscape in CSS px
+function printDoc(){
+  const p=collect(),root=$("printRoot");
+  root.classList.add("measuring");
+  root.innerHTML=buildPrint(p);
+  const setFont=pt=>root.style.setProperty("--pf",pt+"pt");
+  // Use the largest text size (10pt down to 7.5pt) that doesn't add pages compared with the smallest size.
+  // Pages are estimated by laying the blocks out in order: a section kept whole moves to the next page when it would cross a break.
+  const pages=pt=>{
+    setFont(pt);
+    const PH=PAGE_H*0.96,page=root.querySelector(".print-page");let shift=0,end=0;
+    [...page.children].forEach(el=>{
+      let top=el.offsetTop+shift;const h=el.offsetHeight,pageTop=Math.floor(top/PH)*PH;
+      const keep=el.classList.contains("keep")&&h<=PH*0.85;
+      if((keep&&top+h>pageTop+PH)||(el.id==="pCourses"&&top-pageTop>PH*0.75)){shift+=pageTop+PH-top;top=pageTop+PH}
+      end=Math.max(end,top+h);
+    });
+    return Math.ceil(end/PH);
+  };
+  const sizes=[10,9.5,9,8.5,8,7.5],least=pages(7.5);
+  const chosen=sizes.find(pt=>pages(pt)<=least)||8;
+  setFont(chosen);
+  root.querySelectorAll(".sec").forEach(s=>{if(s.offsetHeight>PAGE_H*0.85)s.classList.remove("keep")});
+  const pc=$("pCourses");
+  if(pc){const top=pc.offsetTop%PAGE_H;if(top>PAGE_H*0.75)pc.classList.add("new-page")}
+  root.classList.remove("measuring");
+  const cssStr=v=>'"'+String(v||"").replace(/[\\"]/g,"\\$&").replace(/[\n\r]/g," ")+'"';
+  let st=$("printPageStyle");if(!st){st=document.createElement("style");st.id="printPageStyle";document.head.appendChild(st)}
+  st.textContent=`@page{size:A4 landscape;margin:10mm 12mm 13mm;@bottom-left{content:${cssStr(["Programme map",p.programme,p.major].filter(has).join(" · "))};font:7pt Arial,sans-serif;color:#667680}@bottom-right{content:"Page " counter(page) " of " counter(pages);font:7pt Arial,sans-serif;color:#667680}}`;
+}
+window.addEventListener("beforeprint",printDoc);
+$("printBtn").onclick=()=>window.print();
+// Help pop-ups: any element with data-help="<dialog id>" opens that dialog.
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-help]");if(!b)return;
+  e.preventDefault();
+  const d=$(b.dataset.help);if(!d)return;
+  if(d.open)return;
+  if(d.showModal)d.showModal();else d.setAttribute("open","");
+});
+document.querySelectorAll("dialog.abc-dialog").forEach(d=>d.addEventListener("click",e=>{if(e.target===d||e.target.closest("[data-close]"))d.close()}));
+// If the programme map is open in another tab, both tabs autosave to the same place, so warn.
+window.addEventListener("storage",e=>{if(e.key!==STORAGE_KEY)return;const el=$("autosave");el.textContent="⚠ Changed in another tab. The last tab you type in is the one kept.";el.classList.add("warn")});
+setFields();
+</script>
+</body>
+</html>

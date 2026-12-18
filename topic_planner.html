@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topic Planner · University</title>
+<style>
+:root{--ink:#172b3a;--muted:#637381;--line:#d8e0e6;--paper:#fff;--bg:#f3f6f8;--blue:#174d6b;--blue2:#e8f1f6;--accent:#287a65;--danger:#a33b3b;--shadow:0 8px 28px rgba(20,43,58,.08)}
+*{box-sizing:border-box}
+html{scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.topbar{background:#102f43;color:#fff;padding:16px max(22px,calc((100vw - 1320px)/2));display:flex;align-items:center;justify-content:space-between;gap:18px;position:sticky;top:0;z-index:10}
+.brand{font-weight:750;letter-spacing:.01em;font-size:18px}.brand small{display:block;color:#c1d3dd;font-size:12px;font-weight:450;margin-top:2px}
+.top-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:flex-end}
+.autosave{font-size:12px;color:#c1d3dd;white-space:nowrap}.autosave.warn{color:#ffd59a}
+.btn-group{display:flex}.btn-group .btn{border-radius:0;margin-left:-1px}.btn-group .btn:first-child{border-radius:7px 0 0 7px;margin-left:0}.btn-group .btn:last-child{border-radius:0 7px 7px 0}
+.howto{margin:0 0 10px;font-size:13px}.howto dt{font-weight:700;margin-top:9px}.howto dd{margin:2px 0 0;color:var(--muted)}
+.shell{max-width:1320px;margin:28px auto;padding:0 22px;display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:22px;align-items:start}
+main{min-width:0}.intro{margin:0 0 18px}.intro h1{font-size:26px;margin:0 0 5px;letter-spacing:-.025em}.intro p{margin:0;color:var(--muted)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:21px;margin-bottom:16px;box-shadow:0 2px 8px rgba(20,43,58,.025)}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.panel h2{font-size:17px;margin:0}.hint{color:var(--muted);font-size:12px;margin:4px 0 0}
+.panel-head .head-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.field{min-width:0}.field label{display:block;font-size:12px;font-weight:700;color:#4c606e;margin:0 0 5px}
+.field input,.field textarea,.field select{width:100%;border:1px solid #cbd6de;border-radius:7px;padding:9px 10px;background:#fff;color:var(--ink);outline:none}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:#397c9e;box-shadow:0 0 0 3px #e1eff5}
+.field textarea{min-height:72px;resize:vertical}
+.field textarea.short{min-height:56px}
+.span-1{grid-column:span 1}.span-2{grid-column:span 2}.span-3{grid-column:span 3}.span-4{grid-column:span 4}.span-5{grid-column:span 5}.span-6{grid-column:span 6}
+.item-list{display:grid;gap:10px}
+.item{border:1px solid var(--line);border-radius:9px;padding:13px;background:#fcfdfe}
+.item-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.item-title{font-size:13px;font-weight:750;color:#345264}
+.item-actions{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.icon-btn{border:1px solid var(--line);background:#fff;border-radius:6px;padding:5px 8px;color:#526775;font-size:12px}
+.icon-btn:hover{background:#eef4f7}
+.btn{border:1px solid transparent;border-radius:7px;padding:9px 13px;font-weight:650;font-size:13px}
+.btn-primary{background:#1b5878;color:#fff}.btn-primary:hover{background:#12435e}
+.btn-light{background:#fff;border-color:#cbd6de;color:#244356}.btn-light:hover{background:#f1f6f8}
+.btn-small{padding:7px 10px;font-size:12px;white-space:nowrap}
+.side{position:sticky;top:96px}.side .panel{padding:18px}
+.side h3{font-size:14px;margin:0 0 10px}.side p{font-size:13px;color:var(--muted);margin:0 0 12px}
+.side .btn{width:100%;margin:4px 0}
+.stat{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:9px 0;font-size:13px}.stat strong{font-variant-numeric:tabular-nums}
+.note{font-size:12px;color:var(--muted);line-height:1.5}
+.abc-help{background:none;border:0;padding:0;color:#1b5878;font-size:12px;font-weight:650;text-decoration:underline;cursor:pointer}
+.hint .abc-help{margin-left:6px}
+.label-row{display:flex;justify-content:space-between;align-items:baseline;gap:6px}.label-row label{margin-bottom:5px}
+.abc-dialog{width:min(880px,calc(100vw - 32px));max-height:calc(100vh - 40px);border:0;border-radius:14px;padding:0;color:var(--ink);box-shadow:0 18px 60px rgba(10,30,45,.3)}
+.abc-dialog-body{padding:22px}
+.abc-dialog::backdrop{background:rgba(16,47,67,.45)}
+.abc-dialog-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:14px}
+.abc-dialog h2{margin:0 0 6px;font-size:20px}.abc-dialog-head p{margin:0;color:var(--muted);font-size:13px}
+.abc-types{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.abc-type{border-radius:10px;padding:13px 15px}.abc-type h3{margin:0 0 6px;font-size:15px}.abc-type p{margin:0 0 8px;font-size:13px}
+.abc-type ul,.abc-type ol{margin:0;padding-left:18px;font-size:13px}.abc-type li{margin-bottom:3px}
+.abc-foot{margin:14px 0 0}
+.help-card{background:#f5f8fa;border:1px solid var(--line)}.span-all{grid-column:1/-1}
+.help-table{width:100%;border-collapse:collapse;font-size:13px;background:#fff}
+.help-table th,.help-table td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}.help-table th{background:#eaf0f3;font-size:12px}
+@media(max-width:700px){.abc-types{grid-template-columns:1fr}}
+.hidden{display:none!important}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#173d52;color:white;padding:10px 15px;border-radius:8px;box-shadow:var(--shadow);font-size:13px;z-index:20}
+/* Topic planner additions */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 0}
+.step{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:12.5px;color:#4c606e}.step strong{display:block;color:var(--ink);font-size:13px;margin-bottom:2px}
+.sub-list{display:grid;gap:8px;margin-top:4px}
+.sub{border:1px solid #e3e9ee;border-radius:8px;padding:10px;background:#fff}
+.sub-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px}
+.sub-title{font-size:12px;font-weight:750;color:#345264}
+.sub-row{display:grid;grid-template-columns:4.2em minmax(0,1fr) auto;gap:8px;align-items:start}
+.sub-row .tag{font-size:12px;font-weight:750;color:#345264;padding-top:9px}
+.sub-row textarea{width:100%;border:1px solid #cbd6de;border-radius:7px;padding:8px 10px;min-height:44px;resize:vertical;outline:none}
+.sub-row textarea:focus{border-color:#397c9e;box-shadow:0 0 0 3px #e1eff5}
+.sub-row .item-actions{padding-top:6px}
+.group-head{font-size:13px;font-weight:750;color:#163d55;margin:4px 0 6px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.group-head span{font-weight:450;color:var(--muted)}
+.group+.group{margin-top:16px}
+.crit-text{font-size:13.5px;margin:0 0 8px}
+.crit-text.empty{color:var(--muted);font-style:italic}
+.badge{font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 9px;white-space:nowrap;background:#eef2f5;color:#4c606e}
+.ok{background:#e3f2ec!important;color:#1f6b55!important}.under{background:#fff3d6!important;color:#8a5a00!important}.over{background:#fbe5e5!important;color:#a33b3b!important}
+.sched{font-size:11.5px;color:var(--muted);margin:2px 0 0 4.9em}
+.empty-box{padding:18px 16px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:10px;font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:5px;border:1px solid #cbd6de;border-radius:999px;padding:4px 10px 4px 7px;font-size:12px;background:#fff;cursor:pointer;user-select:none}
+.chip input,.field .chip input{margin:0;width:auto;padding:0;border:0;box-shadow:none}
+.chip.on{background:#e8f1f6;border-color:#8fb6cb;color:#12435e;font-weight:650}
+.chip-none{font-size:12px;color:var(--muted)}
+.week-acts{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+.week-acts-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.week-acts-head span{font-size:12px;font-weight:700;color:#4c606e}
+.checks{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.checks li{font-size:12.5px;line-height:1.4;border-radius:7px;padding:7px 9px;background:#eef2f5;color:#4c606e}
+.checks li.good{background:#e3f2ec;color:#1f6b55}.checks li.warn{background:#fff3d6;color:#7a5000}.checks li.bad{background:#fbe5e5;color:#a33b3b}
+@media(max-width:900px){.shell{grid-template-columns:1fr}.side{position:static}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.span-1,.span-2,.span-3,.span-4,.span-5,.span-6{grid-column:span 2}.steps{grid-template-columns:1fr}}
+@media(max-width:560px){.topbar{align-items:flex-start;flex-direction:column;position:static}.top-actions{justify-content:flex-start}.shell{padding:0 12px;margin:18px auto}.panel{padding:15px}.grid{grid-template-columns:1fr}.span-1,.span-2,.span-3,.span-4,.span-5,.span-6{grid-column:span 1}.sub-row{grid-template-columns:1fr}.sub-row .tag{padding-top:0}.sched{margin-left:0}}
+/* Print document. Styles are scoped to #printRoot and also apply on screen (off-screen) so the layout can be measured before printing. */
+#printRoot{display:none;font:var(--pf,9pt)/1.28 Arial,Helvetica,sans-serif;color:#172b3a;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#printRoot.measuring{display:block;position:absolute;left:-99999px;top:0;width:273mm;background:#fff}
+#printRoot *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#printRoot .doc-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2em;margin:0 0 .7em;border-bottom:2px solid #163d55;padding-bottom:.4em}
+#printRoot .doc-title{font-size:2em;font-weight:700;margin:0;color:#163d55;line-height:1.15}
+#printRoot .doc-kicker{font-size:.85em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#536572;margin:0 0 .2em}
+#printRoot .doc-time{font-size:.95em;color:#536572;white-space:nowrap;text-align:right}
+#printRoot .doc-time strong{display:block;font-size:1.5em;color:#163d55}
+#printRoot .doc-table{width:100%;border-collapse:collapse;table-layout:fixed;margin:0 0 .6em}
+#printRoot .doc-table th,#printRoot .doc-table td{border:1px solid #8b98a1;padding:.45em .6em;vertical-align:top;overflow-wrap:anywhere;text-align:left}
+#printRoot .doc-table thead th{background:#e6eef2;font-weight:700;font-size:.92em}
+#printRoot .doc-table tbody th{background:#f3f6f8}
+#printRoot .doc-table td.cont{border-top:hidden}
+#printRoot .doc-table tr.wk-first td{border-top:1.5px solid #5d6d78}
+#printRoot .doc-table .lbl{font-weight:700;color:#163d55}
+#printRoot .doc-table .crit-line{margin:0 0 .35em}#printRoot .doc-table .crit-line:last-child{margin:0}
+#printRoot .sec{margin-top:.75em}
+#printRoot .sec.keep{break-inside:avoid;page-break-inside:avoid}
+#printRoot .section-heading{font-size:1.12em;font-weight:700;color:#173f58;margin:0 0 .35em;border-bottom:1px solid #9eabb3;padding-bottom:.2em;break-after:avoid;page-break-after:avoid}
+#printRoot .lead{font-size:.9em;color:#445762;margin:0 0 .35em;break-after:avoid}
+#printRoot .small{font-size:.88em;color:#445762}
+#printRoot .tag{font-weight:700;color:#163d55;white-space:nowrap}
+#printRoot .flag{display:inline-block;font-size:.85em;font-weight:700;padding:0 .45em;border-radius:1em;margin-left:.3em}
+#printRoot tr{break-inside:avoid;page-break-inside:avoid}
+#printRoot thead{display:table-header-group}
+#printRoot .muted-print{color:#6d7880;font-style:italic}
+#printRoot .check-list{margin:0;padding-left:1.2em}#printRoot .check-list li{margin:0 0 .2em}
+@page{size:A4 landscape;margin:10mm 12mm 13mm}
+@media print{
+  body{background:#fff}
+  .topbar,.shell,.toast,.abc-dialog{display:none!important}
+  #printRoot{display:block!important}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">Topic Planner <small>University course design</small></div>
+  <div class="top-actions">
+    <span class="autosave" id="autosave" role="status" title="Your plan is saved automatically in this browser as you type.">✓ Autosaved in this browser</span>
+    <div class="btn-group" role="group" aria-label="Plan file">
+      <button class="btn btn-light" id="newBtn" title="Clear the form and start a new topic plan">New plan</button>
+      <button class="btn btn-light" id="uploadBtn" title="Open a .json topic plan file you saved earlier">Open saved file</button>
+      <button class="btn btn-light" id="downloadBtn" title="Download this topic plan as a .json file you can reopen later">Save to file</button>
+    </div>
+    <button class="btn btn-primary" id="printBtn" title="Open the formatted A4 printout. Choose Save as PDF in the print dialog for a PDF.">Print or save PDF</button>
+    <input type="file" id="fileInput" accept=".json,application/json" class="hidden">
+  </div>
+</header>
+
+<div class="shell">
+<main>
+  <div class="intro"><h1>Build a topic plan</h1><p>Work through the three steps below to line up outcomes, assessment criteria, learning activities and timing. Each step can also be used on its own. The print layout is generated automatically. <button type="button" class="abc-help" data-help="processDialog">How the steps fit together</button></p>
+    <div class="steps">
+      <div class="step"><strong>Step 1 · Outcomes + criteria</strong>Decide how you will measure each intended learning outcome.</div>
+      <div class="step"><strong>Step 2 · Criteria + activities</strong>Plan activities that build the skills and knowledge each criterion needs.</div>
+      <div class="step"><strong>Step 3 · Weekly timeline</strong>Schedule activities, resources and feedback before each assessment is due.</div>
+    </div>
+  </div>
+
+  <section class="panel">
+    <div class="panel-head"><div><h2>Topic details</h2><p class="hint">Identify the topic and when it is taught.</p></div></div>
+    <div class="grid">
+      <div class="field span-2"><label for="code">Topic code</label><input id="code" placeholder="e.g. EDUC 210"></div>
+      <div class="field span-4"><label for="title">Topic title</label><input id="title" placeholder="e.g. Technology for Teaching"></div>
+      <div class="field span-2"><label for="period">Teaching period</label><input id="period" placeholder="e.g. Semester 1, 2027"></div>
+      <div class="field span-2"><label for="teachers">Coordinator / teacher(s)</label><input id="teachers" placeholder="Name(s)"></div>
+      <div class="field span-2"><label for="level">Level / programme</label><input id="level" placeholder="e.g. Year 2, Bachelor of Education"></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><div><h2>1. Intended learning outcomes + assessment criteria</h2><p class="hint">Map out the criteria that will measure students' attainment of each intended learning outcome (ILO), so every important part of the ILO is measured. <button type="button" class="abc-help" data-help="iloDialog">Writing ILOs and criteria</button></p></div><button class="btn btn-light btn-small" id="addIlo">+ Add ILO</button></div>
+    <div class="item-list" id="ilos"></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><div><h2>2. Assessment criteria + learning activities</h2><p class="hint">Plan learning activities that help students develop the skills and knowledge each criterion asks for. Aim for at least three activities per criterion. <button type="button" class="abc-help" data-help="activityDialog">Ideas and examples</button></p></div></div>
+    <div id="ideas"></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><div><h2>3. Weekly timeline: activities, resources and feedback</h2><p class="hint">Develop each activity more fully and place it in the week it happens, so it comes before the assessment that measures its criteria. <button type="button" class="abc-help" data-help="timelineDialog">Resources and feedback ideas</button></p></div><button class="btn btn-light btn-small" id="addWeek">+ Add week</button></div>
+    <div class="item-list" id="weeks"></div>
+  </section>
+</main>
+
+<aside class="side">
+  <section class="panel">
+    <h3>Plan summary</h3>
+    <p>Your print document updates from the information entered here.</p>
+    <div class="stat"><span>Intended learning outcomes</span><strong id="sIlo">0</strong></div>
+    <div class="stat"><span>Assessment criteria</span><strong id="sCrit">0</strong></div>
+    <div class="stat"><span>Criteria with 3+ activities</span><strong id="sThree">0</strong></div>
+    <div class="stat"><span>Criteria assessed</span><strong id="sAssessed">0</strong></div>
+    <div class="stat"><span>Weeks · scheduled activities</span><strong id="sWeeks">0</strong></div>
+    <h3 style="margin-top:12px">Alignment check</h3>
+    <ul class="checks" id="checks" role="status"></ul>
+    <label style="display:block;font-size:12px;color:#526775;margin-top:10px"><input type="checkbox" id="includeCheck" checked> Include alignment check in printout</label>
+  </section>
+  <section class="panel">
+    <h3>Saving, opening and printing</h3>
+    <p>Everything is in the bar at the top of the page.</p>
+    <dl class="howto">
+      <dt>Autosave</dt><dd>Your plan saves in this browser as you type. Come back on the same computer and browser and it will still be here.</dd>
+      <dt>Save to file</dt><dd>Downloads your plan as a .json file. Keep it, email it, or use it on another computer.</dd>
+      <dt>Open saved file</dt><dd>Loads a .json file you saved earlier so you can keep editing.</dd>
+      <dt>Print or save PDF</dt><dd>Opens the formatted A4 printout of all three tables. For a PDF, choose "Save as PDF" in the print dialog. A PDF can't be reopened for editing, so use Save to file as well.</dd>
+    </dl>
+    <p class="note">Nothing is sent to a server.</p>
+  </section>
+</aside>
+</div>
+
+<div id="printRoot" aria-hidden="true"></div>
+
+<dialog id="processDialog" class="abc-dialog" aria-labelledby="processDialogTitle"><div class="abc-dialog-body">
+  <div class="abc-dialog-head">
+    <div><h2 id="processDialogTitle">How the three steps fit together</h2>
+    <p>The three steps are a process for developing a topic. Each one builds on the one before, but each can also be used on its own.</p></div>
+    <button type="button" class="icon-btn" data-close aria-label="Close">✕</button>
+  </div>
+  <div class="abc-types">
+    <section class="abc-type help-card span-all"><h3>The process</h3>
+      <ol><li><strong>ILO + assessment criteria.</strong> For each intended learning outcome, decide the criteria you will use to measure whether students have attained it.</li>
+      <li><strong>Assessment criterion + learning activities.</strong> For each criterion, plan learning activities that support students to develop the skills and knowledge they need to meet it.</li>
+      <li><strong>Learning activities + resources and feedback, timed.</strong> Develop each activity with the resources it needs and the feedback students will get, and schedule it so it happens before the assessment task that measures the related criteria.</li></ol></section>
+    <section class="abc-type help-card"><h3>Constructive alignment</h3>
+      <p>This is John Biggs' idea that outcomes, learning activities and assessment should all match. If an ILO asks students to <em>justify</em>, the criteria should measure justifying, and the activities should give students practice at justifying before they are assessed on it.</p></section>
+    <section class="abc-type help-card"><h3>How this tool helps</h3>
+      <p>Criteria you write in step 1 appear automatically in step 2. Activities you plan in step 2 can be picked in step 3, so the tool can check that each criterion has activities scheduled before it is assessed. The <strong>Alignment check</strong> panel shows any gaps.</p></section>
+  </div>
+</div></dialog>
+
+<dialog id="iloDialog" class="abc-dialog" aria-labelledby="iloDialogTitle"><div class="abc-dialog-body">
+  <div class="abc-dialog-head">
+    <div><h2 id="iloDialogTitle">Writing ILOs and assessment criteria</h2>
+    <p>An intended learning outcome (ILO) says what students will be able to do at the completion of the topic. Assessment criteria break each ILO into the parts you will actually measure, so that all of its important aspects are assessed and met by students.</p></div>
+    <button type="button" class="icon-btn" data-close aria-label="Close">✕</button>
+  </div>
+  <div class="abc-types">
+    <section class="abc-type help-card span-all"><h3>Worked example</h3>
+      <table class="help-table"><thead><tr><th style="width:34%">Intended learning outcome</th><th>Assessment criteria used to measure attainment of the ILO</th></tr></thead><tbody>
+      <tr><td>ILO1: Select technologies appropriate for your teaching context(s), and justify their use.</td><td><strong>1.1</strong> Explain how the specified use of technology is appropriate for your context, students and discipline.<br><strong>1.2</strong> Explain how and why specified technologies are or could be used by you in your teaching.</td></tr>
+      </tbody></table></section>
+    <section class="abc-type help-card"><h3>Good ILOs</h3>
+      <ul><li>Start with "At the completion of this topic, you will be able to…".</li>
+      <li>Use one clear, observable action verb, such as <em>select</em>, <em>explain</em>, <em>design</em> or <em>evaluate</em>. Avoid <em>understand</em>, <em>know</em> or <em>appreciate</em>.</li>
+      <li>Four to six ILOs is usual for a topic.</li>
+      <li>The Outcome Verbs tool in this toolbox can help you choose verbs at the right level.</li></ul></section>
+    <section class="abc-type help-card"><h3>Good criteria</h3>
+      <ul><li>Each criterion measures one part of the ILO. If an ILO has two verbs (select <em>and</em> justify), make sure both are measured.</li>
+      <li>Write criteria as something you could see in student work, so students and markers can tell when it has been met.</li>
+      <li>Two or three criteria per ILO is common. Numbering (1.1, 1.2…) is added for you.</li></ul></section>
+  </div>
+</div></dialog>
+
+<dialog id="activityDialog" class="abc-dialog" aria-labelledby="activityDialogTitle"><div class="abc-dialog-body">
+  <div class="abc-dialog-head">
+    <div><h2 id="activityDialogTitle">Planning learning activities for each criterion</h2>
+    <p>Each criterion should have learning activities that let students build and practise what it measures before they are assessed. Aim for a minimum of three activities per criterion, and vary them so students meet the idea in different ways.</p></div>
+    <button type="button" class="icon-btn" data-close aria-label="Close">✕</button>
+  </div>
+  <div class="abc-types">
+    <section class="abc-type help-card span-all"><h3>Worked example</h3>
+      <table class="help-table"><thead><tr><th style="width:22%">Assessment criterion</th><th>Learning activity 1</th><th>Learning activity 2</th><th>Learning activity 3</th></tr></thead><tbody>
+      <tr><td>AC 1.1 Explain how the specified use of technology is appropriate for your context, students and discipline.</td><td>Select from a list of tools (organised in learning and teaching categories), perhaps one from each category, and reflect on how it could be used in your teaching.</td><td>Identify a small number of educational technology (ed tech) blogs, and read and reflect on their relevance to your teaching now and into the future.</td><td>Complete a compare-and-contrast template to evaluate several educational tools.</td></tr>
+      <tr><td>AC 1.2 Explain how and why specified technologies are or could be used by you in your teaching.</td><td>Describe the teaching context, student cohort and particular features of your teaching environment (may be part of your personal introduction).</td><td>A multiple-choice quiz, perhaps with immediate feedback, on choosing appropriate media formats. First define media and file formats. Given a set of specifications (e.g. time-based, demonstration of something practical), select the appropriate medium. Later, given a medium (e.g. video), select the appropriate file format for your learning platform.</td><td>Pose a set of criteria to evaluate a particular tool and decide whether it suits your teaching context.</td></tr>
+      </tbody></table></section>
+    <section class="abc-type help-card span-all"><h3>Tips</h3>
+      <ul><li>Write each activity as something students do, such as <em>compare</em>, <em>reflect on</em>, <em>complete</em> or <em>evaluate</em>.</li>
+      <li>Build up: an early activity might introduce the idea, a later one has students practise it, and a final one is close to what the assessment asks for.</li>
+      <li>One activity can support more than one criterion. Add it under each criterion it supports.</li>
+      <li>Activities you add here can be picked in step 3 and placed in a week.</li></ul></section>
+  </div>
+</div></dialog>
+
+<dialog id="timelineDialog" class="abc-dialog" aria-labelledby="timelineDialogTitle"><div class="abc-dialog-body">
+  <div class="abc-dialog-head">
+    <div><h2 id="timelineDialogTitle">Developing and timing activities</h2>
+    <p>This step turns the activity ideas from step 2 into a clear weekly timeline. For each activity, note the resources you need to find or develop and how students will get feedback. Then check each activity happens before the assessment task that measures its criteria.</p></div>
+    <button type="button" class="icon-btn" data-close aria-label="Close">✕</button>
+  </div>
+  <div class="abc-types">
+    <section class="abc-type help-card span-all"><h3>Worked example</h3>
+      <table class="help-table"><thead><tr><th style="width:15%">Week + weekly topic</th><th style="width:14%">Assessment due</th><th>Learning activities</th><th>Resources / development</th><th>Feedback</th></tr></thead><tbody>
+      <tr><td>1 · Introductions</td><td></td><td>LA1. Describe the teaching context, student cohort and particular features of your teaching environment (as part of your personal introduction video).</td><td>Instructions for the activity; discussion topic for posting; technical help on how to create a video discussion post.</td><td>Peer responses to the question posed; view classmates' videos; overview at the end of the week from the teacher.</td></tr>
+      <tr><td></td><td></td><td>LA2. Identify a small number of ed tech blogs, and read and reflect on their relevance to your teaching now and into the future.</td><td>Article defining "educational technology"; short instructional content on the use and value of ed tech blogs; short list of useful ed tech blogs; instructions for the activity; optional discussion topic to share reflections and suggested blogs.</td><td>Individual activity, no explicit feedback.</td></tr>
+      <tr><td>2 · Evaluating technology for teaching</td><td></td><td>LA4. Read and engage with several sets of standards and principles for teaching online, and make a list of "best practice" recommendations relevant to you and your teaching context.</td><td>Published standards and rubrics for online and blended course quality (for example, the Quality Matters rubric); technical help on accessing the rubric; instructions for the activity.</td><td>Opportunity to test ideas in the weekly seminar discussion; option to add the best-practice list to an ePortfolio and share with the teacher or peers for comment.</td></tr>
+      <tr><td>3 · Defining problems and identifying possible technology-related solutions</td><td>Technology compare and contrast (AC 1.1, 1.2)</td><td>LA8. …</td><td></td><td></td></tr>
+      </tbody></table></section>
+    <section class="abc-type help-card"><h3>Resources and development</h3>
+      <ul><li>Readings, videos, articles or websites students use.</li>
+      <li>Instructions for the activity, and any template or worksheet.</li>
+      <li>Discussion topics or forum posts to set up.</li>
+      <li>Technical help, such as how to record a video post.</li>
+      <li>Anything you still need to write, record or build.</li></ul></section>
+    <section class="abc-type help-card"><h3>Feedback opportunities</h3>
+      <ul><li>Peer responses in a discussion or seminar.</li>
+      <li>Automatic feedback from a quiz.</li>
+      <li>A teacher summary or overview at the end of the week.</li>
+      <li>Comments on a draft or a shared ePortfolio entry.</li>
+      <li>It's fine to record "individual activity, no explicit feedback", as long as feedback comes somewhere before the assessment.</li></ul></section>
+  </div>
+</div></dialog>
+<div id="toast" class="toast hidden" role="status"></div>
+
+<script>
+const STORAGE_KEY = "topicPlanner.plan.v1";
+const TARGET = 3; // suggested minimum activities per criterion
+let idSeq = 0;
+const uid = p => p + Date.now().toString(36) + (idSeq++).toString(36) + Math.random().toString(36).slice(2,6);
+const newCrit = () => ({id:uid("c"),text:"",activities:[]});
+const newIlo = () => ({id:uid("o"),text:"",criteria:[newCrit()]});
+const newIdea = () => ({id:uid("a"),text:""});
+const newWeekAct = () => ({id:uid("w"),ideaId:"",text:"",resources:"",feedback:""});
+const newWeek = n => ({id:uid("k"),week:String(n),topic:"",assessment:"",assessed:[],activities:[]});
+const blank = () => ({code:"",title:"",period:"",teachers:"",level:"",ilos:[newIlo()],weeks:Array.from({length:12},(_,i)=>newWeek(i+1)),includeCheck:true});
+const DETAIL_KEYS = ["code","title","period","teachers","level"];
+
+// Turn anything loaded from a file or the browser into a well-formed plan, so bad data can't break the page.
+function normalise(data){
+  const str=v=>v==null?"":typeof v==="object"?"":String(v);
+  const obj=v=>v&&typeof v==="object"&&!Array.isArray(v)?v:{};
+  const arr=v=>Array.isArray(v)?v:[];
+  const id=(v,p)=>{const s=str(v);return /^[\w-]{1,60}$/.test(s)?s:uid(p)};
+  const d=obj(data),p={};
+  DETAIL_KEYS.forEach(k=>p[k]=str(d[k]));
+  p.ilos=arr(d.ilos).map(o=>{o=obj(o);return{id:id(o.id,"o"),text:str(o.text),criteria:arr(o.criteria).map(c=>{c=obj(c);return{id:id(c.id,"c"),text:str(c.text),activities:arr(c.activities).map(a=>{a=obj(typeof a==="string"?{text:a}:a);return{id:id(a.id,"a"),text:str(a.text)}})}})}});
+  p.weeks=arr(d.weeks).map((w,i)=>{w=obj(w);return{id:id(w.id,"k"),week:w.week==null?String(i+1):str(w.week),topic:str(w.topic),assessment:str(w.assessment),assessed:arr(w.assessed).map(str).filter(Boolean),activities:arr(w.activities).map(a=>{a=obj(a);return{id:id(a.id,"w"),ideaId:str(a.ideaId),text:str(a.text),resources:str(a.resources),feedback:str(a.feedback)}})}});
+  p.includeCheck=d.includeCheck!==false;
+  return p;
+}
+const isPlan = d => d && Array.isArray(d.ilos) && Array.isArray(d.weeks);
+function loadSaved(){
+  try{const data=JSON.parse(localStorage.getItem(STORAGE_KEY));if(isPlan(data))return normalise(data)}catch(err){}
+  return blank();
+}
+function saveLocal(){
+  const el=document.getElementById("autosave");
+  try{
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(plan));
+    if(el){el.textContent="✓ Autosaved in this browser · "+new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});el.classList.remove("warn")}
+  }catch(err){
+    if(el){el.textContent="⚠ Autosave is off in this browser. Use Save to file.";el.classList.add("warn")}
+  }
+}
+let plan = loadSaved();
+let blankSnapshot = JSON.stringify(stripIds(blank()));
+const $ = id => document.getElementById(id);
+const esc = value => String(value ?? "").replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const has = v => String(v||"").trim()!=="";
+let toastTimer;
+function toast(message){$("toast").textContent=message;$("toast").classList.remove("hidden");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.add("hidden"),3200)}
+
+// ---------- Derived information ----------
+// Everything the page and the printout need to know about how the plan lines up.
+function analyse(p){
+  const crit={},idea={};
+  p.ilos.forEach((o,i)=>o.criteria.forEach((c,j)=>{
+    crit[c.id]={c,ilo:o,iloNo:i+1,no:`${i+1}.${j+1}`,ideas:c.activities,scheduled:[],assessedIn:[]};
+    c.activities.forEach((a,k)=>idea[a.id]={a,crit:c,critNo:`${i+1}.${j+1}`,k:k+1,weeks:[]});
+  }));
+  let la=0;
+  const laNo={};
+  p.weeks.forEach((w,wi)=>{
+    w.activities.forEach(a=>{
+      laNo[a.id]=++la;
+      const id=idea[a.ideaId];
+      if(id){id.weeks.push(wi);crit[id.crit.id].scheduled.push(wi)}
+    });
+    w.assessed.forEach(cid=>{if(crit[cid])crit[cid].assessedIn.push(wi)});
+  });
+  return{crit,idea,laNo,critList:Object.values(crit),ideaList:Object.values(idea)};
+}
+const weekName = (p,wi) => { const w=p.weeks[wi]; return w ? (has(w.week) ? (/^\d+$/.test(w.week.trim()) ? "Week "+w.week.trim() : w.week.trim()) : "Week "+(wi+1)) : "" };
+function checks(p,an){
+  const out=[];
+  const list=(xs,max=4)=>xs.length<=max?xs.join(", "):xs.slice(0,max).join(", ")+` and ${xs.length-max} more`;
+  if(!p.ilos.length){out.push({cls:"",text:"Add intended learning outcomes in step 1 to start."});return out}
+  const noCrit=p.ilos.map((o,i)=>o.criteria.length?null:"ILO"+(i+1)).filter(Boolean);
+  if(noCrit.length)out.push({cls:"bad",text:`${list(noCrit)} ${noCrit.length===1?"has":"have"} no assessment criteria yet.`});
+  const C=an.critList;
+  if(!C.length)return out;
+  const few=C.filter(c=>c.ideas.filter(a=>has(a.text)).length<TARGET).map(c=>"AC "+c.no);
+  if(few.length)out.push({cls:"warn",text:`${list(few)} ${few.length===1?"has":"have"} fewer than ${TARGET} learning activities.`});
+  const late=[];
+  C.forEach(c=>c.assessedIn.forEach(wi=>{if(!c.scheduled.some(s=>s<=wi))late.push(`AC ${c.no} (${weekName(p,wi)})`)}));
+  if(late.length)out.push({cls:"bad",text:`No activities are scheduled by the time ${list(late,3)} ${late.length===1?"is":"are"} assessed.`});
+  const notAssessed=C.filter(c=>!c.assessedIn.length).map(c=>"AC "+c.no);
+  if(notAssessed.length)out.push({cls:"warn",text:`${list(notAssessed)} ${notAssessed.length===1?"isn't":"aren't"} linked to an assessment in step 3.`});
+  const unscheduled=an.ideaList.filter(x=>has(x.a.text)&&!x.weeks.length).length;
+  if(unscheduled)out.push({cls:"",text:`${unscheduled} learning ${unscheduled===1?"activity from step 2 isn't":"activities from step 2 aren't"} scheduled in a week yet.`});
+  if(!out.length)out.push({cls:"good",text:"✓ Every criterion has at least three activities, is assessed, and has activities scheduled before it is assessed."});
+  return out;
+}
+
+// ---------- Rendering ----------
+const moveBtns = (list,i,label) => `<button class="icon-btn" data-act="up" data-list="${list}" data-i="${i}" title="Move up" aria-label="Move ${label} up">↑</button><button class="icon-btn" data-act="down" data-list="${list}" data-i="${i}" title="Move down" aria-label="Move ${label} down">↓</button><button class="icon-btn" data-act="remove" data-list="${list}" data-i="${i}" title="Remove" aria-label="Remove ${label}">Remove</button>`;
+function renderIlos(){
+  $("ilos").innerHTML=plan.ilos.length?plan.ilos.map((o,i)=>`<div class="item">
+    <div class="item-top"><span class="item-title">ILO${i+1}</span><div class="item-actions">${moveBtns("ilos",i,"ILO"+(i+1))}</div></div>
+    <div class="field"><label>Intended learning outcome</label><textarea class="short" aria-label="ILO${i+1}" data-path="ilos.${i}.text" placeholder="${i===0?"e.g. Select technologies appropriate for your teaching context(s), and justify their use.":"At the completion of this topic, you will be able to…"}">${esc(o.text)}</textarea></div>
+    <div class="label-row" style="margin-top:10px"><label style="font-size:12px;font-weight:700;color:#4c606e">Assessment criteria used to measure attainment of ILO${i+1}</label></div>
+    <div class="sub-list">${o.criteria.map((c,j)=>`<div class="sub-row"><span class="tag">AC ${i+1}.${j+1}</span><textarea aria-label="Assessment criterion ${i+1}.${j+1}" data-path="ilos.${i}.criteria.${j}.text" placeholder="${i===0&&j===0?"e.g. Explain how the specified use of technology is appropriate for your context, students and discipline.":"Criterion used to measure this ILO"}">${esc(c.text)}</textarea><div class="item-actions">${moveBtns(`ilos.${i}.criteria`,j,"criterion "+(i+1)+"."+(j+1))}</div></div>`).join("")}</div>
+    <button class="btn btn-light btn-small" style="margin-top:8px" data-act="add" data-list="ilos.${i}.criteria" data-kind="crit">+ Add criterion</button>
+  </div>`).join(""):`<div class="empty-box">No intended learning outcomes yet. Use + Add ILO to start.</div>`;
+}
+function renderIdeas(an){
+  if(!an.critList.length){$("ideas").innerHTML=`<div class="empty-box">Add assessment criteria in step 1. They'll appear here so you can plan activities for each one.</div>`;return}
+  $("ideas").innerHTML=plan.ilos.map((o,i)=>o.criteria.length?`<div class="group"><div class="group-head">ILO${i+1} <span>${has(o.text)?esc(o.text):"(no outcome text yet)"}</span></div><div class="item-list">${o.criteria.map((c,j)=>{
+    const n=c.activities.filter(a=>has(a.text)).length,cls=n>=TARGET?"ok":n?"under":"";
+    return `<div class="item"><div class="item-top"><span class="item-title">AC ${i+1}.${j+1}</span><span class="badge ${cls}">${n} of ${TARGET} activities${n>=TARGET?" ✓":""}</span></div>
+    <p class="crit-text${has(c.text)?"":" empty"}">${has(c.text)?esc(c.text):"No criterion text yet. Write it in step 1."}</p>
+    <div class="sub-list">${c.activities.map((a,k)=>{const wk=an.idea[a.id].weeks;return `<div><div class="sub-row"><span class="tag">Activity ${k+1}</span><textarea aria-label="AC ${i+1}.${j+1} learning activity ${k+1}" data-path="ilos.${i}.criteria.${j}.activities.${k}.text" placeholder="${i===0&&j===0&&k===0?"e.g. Select from a list of tools (organised in learning and teaching categories) and reflect on how one could be used in your teaching.":"What students will do"}">${esc(a.text)}</textarea><div class="item-actions">${moveBtns(`ilos.${i}.criteria.${j}.activities`,k,"activity "+(k+1))}</div></div>${wk.length?`<p class="sched">Scheduled in ${esc([...new Set(wk)].map(w=>weekName(plan,w)).join(", "))}</p>`:""}</div>`}).join("")}</div>
+    <button class="btn btn-light btn-small" style="margin-top:8px" data-act="add" data-list="ilos.${i}.criteria.${j}.activities" data-kind="idea">+ Add learning activity</button></div>`}).join("")}</div></div>`:"").join("");
+}
+function ideaOptions(an,selected){
+  let html=`<option value="">— Not linked to a planned activity —</option>`;
+  plan.ilos.forEach((o,i)=>o.criteria.forEach((c,j)=>{
+    if(!c.activities.length)return;
+    html+=`<optgroup label="${esc(`AC ${i+1}.${j+1} ${c.text}`.slice(0,90))}">${c.activities.map((a,k)=>`<option value="${a.id}" ${a.id===selected?"selected":""}>${esc(`${i+1}.${j+1} · Activity ${k+1}: ${a.text||"(blank)"}`.slice(0,110))}</option>`).join("")}</optgroup>`;
+  }));
+  if(selected&&!an.idea[selected])html+=`<option value="${esc(selected)}" selected>(Linked activity was removed)</option>`;
+  return html;
+}
+function renderWeeks(an){
+  $("weeks").innerHTML=plan.weeks.length?plan.weeks.map((w,wi)=>{
+    const chips=an.critList.length?an.critList.map(c=>{const on=w.assessed.includes(c.c.id);return `<label class="chip${on?" on":""}" title="${esc(c.c.text)}"><input type="checkbox" data-assess="${wi}" value="${c.c.id}" ${on?"checked":""}>AC ${c.no}</label>`}).join(""):`<span class="chip-none">Criteria from step 1 will appear here.</span>`;
+    return `<div class="item">
+    <div class="item-top"><span class="item-title">${esc(weekName(plan,wi))}${has(w.topic)?" · "+esc(w.topic):""}</span><div class="item-actions">${moveBtns("weeks",wi,weekName(plan,wi))}</div></div>
+    <div class="grid">
+      <div class="field span-1"><label>Week</label><input aria-label="Week label" data-path="weeks.${wi}.week" value="${esc(w.week)}" placeholder="${wi+1}"></div>
+      <div class="field span-3"><label>Weekly topic</label><input aria-label="${esc(weekName(plan,wi))} topic" data-path="weeks.${wi}.topic" value="${esc(w.topic)}" placeholder="${wi===0?"e.g. Introductions":"Topic for this week"}"></div>
+      <div class="field span-2"><label>Assessment due</label><input aria-label="${esc(weekName(plan,wi))} assessment due" data-path="weeks.${wi}.assessment" value="${esc(w.assessment)}" placeholder="e.g. Compare and contrast task"></div>
+      <div class="field span-6"><label>Criteria assessed this week</label><div class="chips">${chips}</div></div>
+    </div>
+    <div class="week-acts"><div class="week-acts-head"><span>Learning activities</span><button class="btn btn-light btn-small" data-act="add" data-list="weeks.${wi}.activities" data-kind="wact">+ Add activity</button></div>
+    <div class="sub-list">${w.activities.map((a,k)=>`<div class="sub"><div class="sub-top"><span class="sub-title">LA${an.laNo[a.id]}${an.idea[a.ideaId]?` · supports AC ${an.idea[a.ideaId].critNo}`:""}</span><div class="item-actions">${moveBtns(`weeks.${wi}.activities`,k,"LA"+an.laNo[a.id])}</div></div>
+      <div class="grid">
+        <div class="field span-6"><label>Planned activity from step 2</label><select aria-label="LA${an.laNo[a.id]} planned activity" data-path="weeks.${wi}.activities.${k}.ideaId">${ideaOptions(an,a.ideaId)}</select></div>
+        <div class="field span-2"><label>Learning activity</label><textarea class="short" aria-label="LA${an.laNo[a.id]} learning activity" data-path="weeks.${wi}.activities.${k}.text" placeholder="Describe the activity">${esc(a.text)}</textarea></div>
+        <div class="field span-2"><label>Resources / development</label><textarea class="short" aria-label="LA${an.laNo[a.id]} resources" data-path="weeks.${wi}.activities.${k}.resources" placeholder="e.g. Instructions; reading; discussion topic">${esc(a.resources)}</textarea></div>
+        <div class="field span-2"><label>Feedback</label><textarea class="short" aria-label="LA${an.laNo[a.id]} feedback" data-path="weeks.${wi}.activities.${k}.feedback" placeholder="e.g. Peer responses; teacher overview">${esc(a.feedback)}</textarea></div>
+      </div></div>`).join("")||`<p class="note" style="margin:0">No activities this week.</p>`}</div></div>
+  </div>`}).join(""):`<div class="empty-box">No weeks yet. Use + Add week to build the timeline.</div>`;
+}
+function updateSummary(an){
+  an=an||analyse(plan);
+  const C=an.critList;
+  $("sIlo").textContent=plan.ilos.length;
+  $("sCrit").textContent=C.length;
+  $("sThree").textContent=C.length?`${C.filter(c=>c.ideas.filter(a=>has(a.text)).length>=TARGET).length} of ${C.length}`:"0";
+  $("sAssessed").textContent=C.length?`${C.filter(c=>c.assessedIn.length).length} of ${C.length}`:"0";
+  $("sWeeks").textContent=`${plan.weeks.length} · ${plan.weeks.reduce((s,w)=>s+w.activities.length,0)}`;
+  $("checks").innerHTML=checks(plan,an).map(c=>`<li class="${c.cls}">${esc(c.text)}</li>`).join("");
+  saveLocal();
+}
+// Re-render every section except the one being typed in, so the cursor never jumps.
+function renderAll(skip){
+  const an=analyse(plan);
+  if(skip!=="ilos")renderIlos();
+  if(skip!=="ideas")renderIdeas(an);
+  if(skip!=="weeks")renderWeeks(an);
+  updateSummary(an);
+}
+function setFields(){
+  DETAIL_KEYS.forEach(k=>$(k).value=plan[k]||"");
+  $("includeCheck").checked=plan.includeCheck!==false;
+  renderAll();
+}
+
+// ---------- Editing ----------
+function resolve(path){const parts=path.split(".");let o=plan;for(let i=0;i<parts.length-1;i++){o=o[parts[i]];if(o==null)return null}return{o,k:parts[parts.length-1]}}
+const sectionOf = el => el.closest("#ilos")?"ilos":el.closest("#ideas")?"ideas":el.closest("#weeks")?"weeks":"";
+function onEdit(e){
+  const t=e.target;
+  // Text boxes are handled as you type. Ignoring their change event (fired on blur) stops a re-render from swallowing the button click that caused the blur.
+  if(e.type==="change"&&(t.tagName==="TEXTAREA"||(t.tagName==="INPUT"&&t.type!=="checkbox")))return;
+  if(e.type==="input"&&t.type==="checkbox")return;
+  if(t.dataset.assess!=null){
+    const w=plan.weeks[Number(t.dataset.assess)];if(!w)return;
+    w.assessed=w.assessed.filter(x=>x!==t.value);if(t.checked)w.assessed.push(t.value);
+    t.closest(".chip").classList.toggle("on",t.checked);
+    renderAll("weeks");return;
+  }
+  if(!t.dataset.path)return;
+  const r=resolve(t.dataset.path);if(!r)return;
+  r.o[r.k]=t.value;
+  const sec=sectionOf(t);
+  if(r.k==="ideaId"){
+    // Copy the planned activity's wording in when the description is still empty.
+    if(e.type!=="change")return;
+    const an=analyse(plan),idea=an.idea[t.value];
+    if(idea&&!has(r.o.text))r.o.text=idea.a.text;
+    renderAll();return;
+  }
+  // Week labels and topics show in headings in the same section, so refresh those in place.
+  if(sec==="weeks"&&(r.k==="week"||r.k==="topic")){const item=t.closest(".item"),wi=Number(t.dataset.path.split(".")[1]);item.querySelector(".item-title").textContent=weekName(plan,wi)+(has(plan.weeks[wi].topic)?" · "+plan.weeks[wi].topic:"")}
+  if(sec==="ideas"){const n=Number(t.dataset.path.split(".")[1]),j=Number(t.dataset.path.split(".")[3]),c=plan.ilos[n].criteria[j],cnt=c.activities.filter(a=>has(a.text)).length,b=t.closest(".item").querySelector(".badge");b.className="badge "+(cnt>=TARGET?"ok":cnt?"under":"");b.textContent=`${cnt} of ${TARGET} activities${cnt>=TARGET?" ✓":""}`}
+  renderAll(sec);
+}
+["ilos","ideas","weeks"].forEach(id=>{$(id).addEventListener("input",onEdit);$(id).addEventListener("change",onEdit)});
+const factories={crit:newCrit,idea:newIdea,wact:newWeekAct};
+document.querySelector("main").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-act]");if(!b)return;
+  const parts=b.dataset.list.split(".");let list=plan;parts.forEach(p=>list=list[p]);
+  const i=Number(b.dataset.i),act=b.dataset.act;
+  if(act==="add")list.push(factories[b.dataset.kind]());
+  if(act==="remove"){
+    const item=list[i];
+    const filled=JSON.stringify(item).replace(/"(id|ideaId|week)":"[^"]*"/g,"").match(/"(text|topic|assessment|resources|feedback)":"[^"]+"/);
+    if(filled&&!confirm("Remove this item and everything in it?"))return;
+    list.splice(i,1);
+  }
+  if(act==="up"&&i>0)[list[i-1],list[i]]=[list[i],list[i-1]];
+  if(act==="down"&&i<list.length-1)[list[i+1],list[i]]=[list[i],list[i+1]];
+  renderAll();
+  if(act==="add"){const sel=`[data-path^="${b.dataset.list}.${list.length-1}."]`;const el=document.querySelector(`${sel}:not(select)`)||document.querySelector(sel);if(el)el.focus()}
+});
+$("addIlo").onclick=()=>{plan.ilos.push(newIlo());renderAll();const t=document.querySelector(`[data-path="ilos.${plan.ilos.length-1}.text"]`);if(t)t.focus()};
+$("addWeek").onclick=()=>{
+  const last=plan.weeks[plan.weeks.length-1],n=last&&/^\d+$/.test(last.week.trim())?Number(last.week)+1:plan.weeks.length+1;
+  plan.weeks.push(newWeek(n));renderAll();
+};
+DETAIL_KEYS.forEach(k=>$(k).addEventListener("input",()=>{plan[k]=$(k).value;updateSummary()}));
+$("includeCheck").addEventListener("change",()=>{plan.includeCheck=$("includeCheck").checked;updateSummary()});
+
+// ---------- Files ----------
+function stripIds(p){return JSON.parse(JSON.stringify(p,(k,v)=>k==="id"?undefined:v))}
+function collect(){return JSON.parse(JSON.stringify(plan))}
+function download(){
+  const data=collect(),blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob),a=document.createElement("a");
+  const safe=([data.code,data.title].filter(has).join(" ")||"topic-plan").trim().replace(/[^\p{L}\p{N}_-]+/gu,"-").replace(/^-|-$/g,"");
+  a.href=url;a.download=`${safe||"topic-plan"}.json`;a.click();URL.revokeObjectURL(url);toast(`Saved as ${a.download}. Check your Downloads folder.`);
+}
+$("downloadBtn").onclick=download;
+$("uploadBtn").onclick=()=>$("fileInput").click();
+$("fileInput").onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;
+  e.target.value="";
+  let next;
+  try{const data=JSON.parse(await file.text());if(!isPlan(data))throw Error("Not a topic plan");next=normalise(data)}
+  catch(err){alert("Couldn't open this file. Please choose a topic plan .json file saved from this planner.");return}
+  if(planHasContent()&&!confirm(`Open "${file.name}"? This replaces the plan you're working on. Use Save to file first if you want to keep it.`))return;
+  plan=next;setFields();toast("Saved topic plan opened.");
+};
+function planHasContent(){return JSON.stringify(stripIds(plan))!==blankSnapshot}
+$("newBtn").onclick=()=>{if(!planHasContent()||confirm("Start a new topic plan? This clears the current plan from this browser. Use Save to file first if you want to keep it.")){plan=blank();setFields()}};
+
+// ---------- Printout ----------
+function escPrint(s){return esc(s).replace(/\n/g,"<br>")}
+function table(headers,rows,cls="",widths=null){
+  const cols=widths?`<colgroup>${widths.map(w=>`<col style="width:${w}">`).join("")}</colgroup>`:"";
+  return `<table class="doc-table ${cls}">${cols}<thead><tr>${headers.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table>`;
+}
+function buildPrint(p){
+  const an=analyse(p);
+  const meta=[["Topic code",p.code],["Teaching period",p.period],["Coordinator / teacher(s)",p.teachers],["Level / programme",p.level]];
+  const metaT=table(meta.map(m=>m[0]),[`<tr>${meta.map(m=>`<td>${escPrint(m[1])}</td>`).join("")}</tr>`],"meta");
+  const iloCell=(o,i)=>`<span class="tag">ILO${i+1}:</span> ${escPrint(o.text)}`;
+  // Table 1: ILO + criteria
+  const t1rows=p.ilos.length?p.ilos.map((o,i)=>`<tr><td>${iloCell(o,i)}</td><td>${o.criteria.length?o.criteria.map((c,j)=>`<p class="crit-line"><span class="tag">${i+1}.${j+1}</span> ${escPrint(c.text)}</p>`).join(""):`<span class="muted-print">No criteria yet.</span>`}</td></tr>`):[`<tr><td colspan="2" class="muted-print">No intended learning outcomes entered.</td></tr>`];
+  const t1=table(["Intended learning outcome","Assessment criteria used to measure attainment of the ILO"],t1rows,"",["38%","62%"]);
+  // Table 2: ILO > criterion + activities (at least three activity columns, up to five; any more are listed in the last column)
+  const maxA=Math.max(TARGET,...an.critList.map(c=>c.ideas.length));
+  const nCols=Math.min(5,maxA);
+  const t2head=["At the completion of this topic, you will be able to:","Assessment criterion"].concat(Array.from({length:nCols},(_,k)=>`Learning activity ${k+1}${k===nCols-1&&maxA>nCols?"+":""}`));
+  const t2rows=[];
+  p.ilos.forEach((o,i)=>{
+    if(!o.criteria.length){t2rows.push(`<tr class="wk-first"><td>${iloCell(o,i)}</td><td class="muted-print">No criteria yet.</td>${"<td></td>".repeat(nCols)}</tr>`);return}
+    o.criteria.forEach((c,j)=>{
+      const cells=Array.from({length:nCols},(_,k)=>{
+        const xs=k===nCols-1?c.activities.slice(k):c.activities.slice(k,k+1);
+        return `<td>${xs.map(a=>escPrint(a.text)).join("<br><br>")}</td>`;
+      }).join("");
+      t2rows.push(`<tr${j===0?' class="wk-first"':""}><td${j?' class="cont"':""}>${j===0?iloCell(o,i):""}</td><td><span class="tag">AC ${i+1}.${j+1}</span> ${escPrint(c.text)}</td>${cells}</tr>`);
+    });
+  });
+  const aw=(100-36)/nCols;
+  const t2=table(t2head,t2rows.length?t2rows:[`<tr><td colspan="${t2head.length}" class="muted-print">No criteria entered.</td></tr>`],"",["18%","18%"].concat(Array(nCols).fill(aw.toFixed(1)+"%")));
+  // Table 3: weekly timeline
+  const t3rows=[];
+  p.weeks.forEach((w,wi)=>{
+    const crits=w.assessed.map(id=>an.crit[id]).filter(Boolean).sort((a,b)=>a.no.localeCompare(b.no,undefined,{numeric:true})).map(c=>"AC "+c.no);
+    const assess=[has(w.assessment)?escPrint(w.assessment):"",crits.length?`<span class="small">(${esc(crits.join(", "))})</span>`:""].filter(Boolean).join(" ");
+    const wk=`<span class="tag">${esc(has(w.week)?w.week:String(wi+1))}</span>${has(w.topic)?" "+escPrint(w.topic):""}`;
+    const acts=w.activities.length?w.activities:[null];
+    acts.forEach((a,k)=>{
+      const idea=a&&an.idea[a.ideaId];
+      const text=a?`${a.id in an.laNo?`<span class="tag">LA${an.laNo[a.id]}.</span> `:""}${escPrint(a.text)}${idea?` <span class="small">(AC ${idea.critNo})</span>`:""}`:"";
+      t3rows.push(`<tr${k===0?' class="wk-first"':""}><td${k?' class="cont"':""}>${k===0?wk:""}</td><td${k?' class="cont"':""}>${k===0?assess:""}</td><td>${text}</td><td>${a?escPrint(a.resources):""}</td><td>${a?escPrint(a.feedback):""}</td></tr>`);
+    });
+  });
+  const t3=table(["Week + weekly topic","Assessment due (criteria assessed)","Learning activities","Resources / development","Feedback"],t3rows.length?t3rows:[`<tr><td colspan="5" class="muted-print">No weeks entered.</td></tr>`],"",["13%","14%","29%","24%","20%"]);
+  const ch=p.includeCheck?`<div class="sec keep"><div class="section-heading">Alignment check</div><ul class="check-list">${checks(p,an).map(c=>`<li>${esc(c.text)}</li>`).join("")}</ul></div>`:"";
+  const C=an.critList;
+  const stats=`<div class="doc-time">${p.ilos.length} ILO${p.ilos.length===1?"":"s"} · ${C.length} criteri${C.length===1?"on":"a"}<strong>${p.weeks.reduce((s,w)=>s+w.activities.length,0)} activities over ${p.weeks.length} week${p.weeks.length===1?"":"s"}</strong></div>`;
+  return `<div class="print-page">
+    <div class="doc-head"><div><p class="doc-kicker">Topic plan</p><h1 class="doc-title">${esc([p.code,p.title].filter(has).join(" · ")||"Untitled topic")}</h1></div>${stats}</div>
+    ${metaT}
+    <div class="sec keep"><div class="section-heading">1. Intended learning outcomes + assessment criteria</div><p class="lead">The criteria that will measure students' attainment of each intended learning outcome.</p>${t1}</div>
+    <div class="sec keep"><div class="section-heading">2. Assessment criteria + learning activities</div><p class="lead">Learning activities that support students to develop the skills and knowledge each criterion asks for.</p>${t2}</div>
+    <div class="sec keep"><div class="section-heading">3. Weekly timeline: learning activities, resources and feedback</div><p class="lead">Activities timed to happen before the assessment tasks that measure their criteria.</p>${t3}</div>
+    ${ch}
+  </div>`;
+}
+const MM=96/25.4, PAGE_H=(210-10-13)*MM; // printable height of A4 landscape in CSS px
+function printDoc(){
+  const p=collect(),root=$("printRoot");
+  root.classList.add("measuring");
+  const setFont=pt=>root.style.setProperty("--pf",pt+"pt");
+  root.innerHTML=buildPrint(p);
+  // Use the largest text size (10pt down to 7.5pt) at which the whole plan fits on one page.
+  // Longer plans use the largest size from 9pt to 8pt at which each table fits on a page of its own, otherwise 8pt.
+  const fits=pt=>{setFont(pt);return root.scrollHeight<=PAGE_H*0.97};
+  const secs=[...root.querySelectorAll(".sec")];
+  const eachFits=pt=>{setFont(pt);return secs.every(s=>s.offsetHeight<=PAGE_H*0.9)};
+  const chosen=[10,9.5,9,8.5,8,7.5].find(fits)||[9,8.5,8].find(eachFits)||8;
+  setFont(chosen);
+  // Keep short sections whole; let longer ones flow across pages (rows are never split) so pages aren't left half empty.
+  secs.forEach(s=>{if(s.offsetHeight>PAGE_H*0.5)s.classList.remove("keep")});
+  root.classList.remove("measuring");
+  // Footer on every page with the topic and page numbers.
+  const cssStr=v=>'"'+String(v||"").replace(/[\\"]/g,"\\$&").replace(/[\n\r]/g," ")+'"';
+  let st=$("printPageStyle");if(!st){st=document.createElement("style");st.id="printPageStyle";document.head.appendChild(st)}
+  st.textContent=`@page{@bottom-left{content:${cssStr([p.code,p.title].filter(Boolean).join(" · ")||"Topic plan")};font:7pt Arial,sans-serif;color:#667680}@bottom-right{content:"Page " counter(page) " of " counter(pages);font:7pt Arial,sans-serif;color:#667680}}`;
+}
+function doPrint(){printDoc();window.print()}
+window.addEventListener("beforeprint",printDoc);
+
+// Help pop-ups: any element with data-help="<dialog id>" opens that dialog.
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-help]");if(!b)return;
+  const d=$(b.dataset.help);if(!d)return;
+  if(d.showModal)d.showModal();else d.setAttribute("open","");
+});
+document.querySelectorAll("dialog.abc-dialog").forEach(d=>d.addEventListener("click",e=>{if(e.target===d||e.target.closest("[data-close]"))d.close()}));
+$("printBtn").onclick=doPrint;
+// If the planner is open in another tab, both tabs autosave to the same place, so warn.
+window.addEventListener("storage",e=>{if(e.key!==STORAGE_KEY)return;const el=$("autosave");el.textContent="⚠ Changed in another tab. The last tab you type in is the one kept.";el.classList.add("warn")});
+setFields();
+</script>
+</body>
+</html>

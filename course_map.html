@@ -1,0 +1,1168 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course Map · University</title>
+<style>
+:root{--ink:#172b3a;--muted:#637381;--line:#d8e0e6;--paper:#fff;--bg:#f3f6f8;--blue:#174d6b;--blue2:#e8f1f6;--accent:#287a65;--danger:#a33b3b;--shadow:0 8px 28px rgba(20,43,58,.08)}
+*{box-sizing:border-box}
+html{scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.topbar{background:#102f43;color:#fff;padding:16px max(22px,calc((100vw - 1320px)/2));display:flex;align-items:center;justify-content:space-between;gap:18px;position:sticky;top:0;z-index:10}
+.brand{font-weight:750;letter-spacing:.01em;font-size:18px}.brand small{display:block;color:#c1d3dd;font-size:12px;font-weight:450;margin-top:2px}
+.top-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:flex-end}
+.autosave{font-size:12px;color:#c1d3dd;white-space:nowrap}.autosave.warn{color:#ffd59a}
+.btn-group{display:flex}.btn-group .btn{border-radius:0;margin-left:-1px}.btn-group .btn:first-child{border-radius:7px 0 0 7px;margin-left:0}.btn-group .btn:last-child{border-radius:0 7px 7px 0}
+.howto{margin:0 0 10px;font-size:13px}.howto dt{font-weight:700;margin-top:9px}.howto dd{margin:2px 0 0;color:var(--muted)}
+.shell{max-width:1320px;margin:28px auto;padding:0 22px;display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:22px;align-items:start}
+main{min-width:0}.intro{margin:0 0 18px}.intro h1{font-size:26px;margin:0 0 5px;letter-spacing:-.025em}.intro p{margin:0;color:var(--muted)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:21px;margin-bottom:16px;box-shadow:0 2px 8px rgba(20,43,58,.025)}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.panel h2{font-size:17px;margin:0}.hint{color:var(--muted);font-size:12px;margin:4px 0 0}
+.panel-head .head-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.field{min-width:0}.field label,.field .lbl{display:block;font-size:12px;font-weight:700;color:#4c606e;margin:0 0 5px}
+.field input,.field textarea,.field select{width:100%;border:1px solid #cbd6de;border-radius:7px;padding:9px 10px;background:#fff;color:var(--ink);outline:none}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:#397c9e;box-shadow:0 0 0 3px #e1eff5}
+.field textarea{min-height:72px;resize:vertical}
+.field textarea.short{min-height:58px}
+.span-1{grid-column:span 1}.span-2{grid-column:span 2}.span-3{grid-column:span 3}.span-4{grid-column:span 4}.span-6{grid-column:span 6}
+.item-list{display:grid;gap:10px}
+.item{border:1px solid var(--line);border-radius:9px;padding:13px;background:#fcfdfe}
+.item-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:10px}
+.item-title{font-size:13px;font-weight:750;color:#345264}
+.item-actions{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.icon-btn{border:1px solid var(--line);background:#fff;border-radius:6px;padding:5px 8px;color:#526775;font-size:12px}
+.icon-btn:hover{background:#eef4f7}
+.btn{border:1px solid transparent;border-radius:7px;padding:9px 13px;font-weight:650;font-size:13px}
+.btn-primary{background:#1b5878;color:#fff}.btn-primary:hover{background:#12435e}
+.btn-light{background:#fff;border-color:#cbd6de;color:#244356}.btn-light:hover{background:#f1f6f8}
+.btn-small{padding:7px 10px;font-size:12px}
+.side{position:sticky;top:96px}.side .panel{padding:18px}
+.side h3{font-size:14px;margin:0 0 10px}.side p{font-size:13px;color:var(--muted);margin:0 0 12px}
+.side .btn{width:100%;margin:4px 0}
+.stat{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:9px 0;font-size:13px;gap:10px}.stat strong{font-variant-numeric:tabular-nums;text-align:right}
+.note{font-size:12px;color:var(--muted);line-height:1.5}
+.abc-help{background:none;border:0;padding:0;color:#1b5878;font-size:12px;font-weight:650;text-decoration:underline;cursor:pointer}
+.hint .abc-help{margin-left:6px}
+.label-row{display:flex;justify-content:space-between;align-items:baseline;gap:6px}.label-row label,.label-row .lbl{margin-bottom:5px}
+.abc-dialog{width:min(880px,calc(100vw - 32px));max-height:calc(100vh - 40px);border:0;border-radius:14px;padding:0;color:var(--ink);box-shadow:0 18px 60px rgba(10,30,45,.3)}
+.abc-dialog-body{padding:22px}
+.abc-dialog::backdrop{background:rgba(16,47,67,.45)}
+.abc-dialog-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:14px}
+.abc-dialog h2{margin:0 0 6px;font-size:20px}.abc-dialog-head p{margin:0;color:var(--muted);font-size:13px}
+.abc-types{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.abc-type{border-radius:10px;padding:13px 15px}.abc-type h3{margin:0 0 6px;font-size:15px}.abc-type p{margin:0 0 8px;font-size:13px}
+.abc-type ul{margin:0;padding-left:18px;font-size:13px}.abc-type li{margin-bottom:3px}
+.abc-foot{margin:14px 0 0}
+.help-card{background:#f5f8fa;border:1px solid var(--line)}.span-all{grid-column:1/-1}
+.lane1{background:#e4edf8}.lane2{background:#e0f0e7}
+.help-table{width:100%;border-collapse:collapse;font-size:13px;background:#fff}
+.help-table th,.help-table td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}.help-table th{background:#eaf0f3;font-size:12px}
+@media(max-width:700px){.abc-types{grid-template-columns:1fr}}
+.time-status{margin-top:10px;border-radius:8px;padding:9px 11px;font-size:13px;line-height:1.4;background:#eef2f5;color:#4c606e}
+.time-status strong{display:block;font-size:14px}
+.time-bar{height:6px;border-radius:3px;background:rgba(0,0,0,.08);margin-top:7px;overflow:hidden}.time-bar span{display:block;height:100%;background:currentColor;border-radius:3px}
+.time-badge{font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px;white-space:nowrap;background:#eef2f5;color:#4c606e}
+.ok{background:#e3f2ec!important;color:#1f6b55!important}.under{background:#fff3d6!important;color:#8a5a00!important}.over{background:#fbe5e5!important;color:#a33b3b!important}
+.field-note{font-size:11.5px;margin:4px 0 0;color:var(--muted)}
+.hidden{display:none!important}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#173d52;color:white;padding:10px 15px;border-radius:8px;box-shadow:var(--shadow);font-size:13px;z-index:20}
+/* Course map specifics */
+.chips{display:flex;flex-wrap:wrap;gap:5px;min-height:38px;align-items:center}
+.chip{position:relative;display:inline-flex;align-items:center;border:1px solid #cbd6de;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700;background:#fff;color:#345264;cursor:pointer;user-select:none}
+.chip input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.chip:hover{background:#eef4f7}
+.chip.on{background:#1b5878;border-color:#1b5878;color:#fff}
+.chip:focus-within{box-shadow:0 0 0 3px #cfe5ef}
+.chips .none{font-size:12px;color:var(--muted)}
+.check-list{list-style:none;margin:10px 0 0;padding:0;font-size:13px}
+.check-list li{padding:6px 0 6px 22px;border-top:1px solid var(--line);position:relative;line-height:1.35}
+.check-list li::before{position:absolute;left:2px;top:6px;font-weight:800}
+.check-list li.good::before{content:"✓";color:#1f6b55}.check-list li.warn::before{content:"!";color:#8a5a00;left:6px}
+.week{padding:0;overflow:hidden}
+.week>summary{list-style:none;cursor:pointer;padding:11px 13px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.week>summary::-webkit-details-marker{display:none}
+.week>summary::before{content:"▸";color:#637381;font-size:12px;width:10px;transition:transform .15s}
+.week[open]>summary::before{transform:rotate(90deg)}
+.week[open]>summary{border-bottom:1px solid var(--line);background:#f5f9fb}
+.week-name{font-size:13px;font-weight:750;color:#345264}
+.week-dates{font-size:12px;color:var(--muted)}
+.week-preview{font-size:12px;color:#4c606e;flex:1;min-width:120px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.week-preview.empty{color:#9aa7b0;font-style:italic}
+.tag{font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;background:#e8f1f6;color:#1b5878;white-space:nowrap}
+.tag.due{background:#fff0d9;color:#8a5a00}
+.week-body{padding:13px}
+.week.break>summary .week-name{color:#637381}
+.week-tools{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.break-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:-4px 0 12px;font-size:13px}.break-row label{font-weight:700;color:#4c606e;font-size:12px}.break-row select{border:1px solid #cbd6de;border-radius:7px;padding:6px 9px;background:#fff;color:var(--ink)}
+.derived{font-size:12px;color:#4c606e;background:#f5f8fa;border:1px solid var(--line);border-radius:7px;padding:8px 10px;min-height:38px}
+.map-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:9px}
+.map-table{border-collapse:collapse;font-size:12px;min-width:100%}
+.map-table th,.map-table td{border:1px solid #e3e9ed;padding:0;text-align:center;height:30px}
+.map-table thead th{background:#eaf0f3;font-size:11px;font-weight:700;color:#345264;padding:5px 3px;min-width:46px;line-height:1.15;vertical-align:bottom}
+.map-table thead th.brk{background:#f1f3f5;color:#637381}
+.map-table td.brk{background:#f8f9fa}
+.map-table th.rowh{position:sticky;left:0;z-index:1;background:#fff;text-align:left;padding:4px 10px;font-weight:650;min-width:170px;max-width:240px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#244356}
+.map-table thead th.rowh{background:#eaf0f3;vertical-align:bottom}
+.map-table tr.grp th{background:#f5f8fa;text-align:left;padding:4px 10px;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#637381;position:sticky;left:0}
+.map-table td.ilo{cursor:pointer}
+.map-table td.ilo:hover{background:#eef4f7}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;background:#1b5878;vertical-align:middle}
+.dia{display:inline-block;width:11px;height:11px;background:#c27a12;transform:rotate(45deg);vertical-align:middle;margin-left:2px}
+.map-table td.bar{background:#fbe9c8}
+.map-table td.bar.due{background:#e9a63c;color:#fff;font-weight:800}
+.map-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:#4c606e;margin-top:10px;align-items:center}
+.map-legend .sw{display:inline-block;width:16px;height:11px;border-radius:2px;vertical-align:middle;margin-right:4px}
+.graph-empty{padding:30px 16px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:10px}
+@media(max-width:900px){.shell{grid-template-columns:1fr}.side{position:static}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.span-1{grid-column:span 1}.span-2,.span-3,.span-4,.span-6{grid-column:span 2}}
+@media(max-width:560px){.topbar{align-items:flex-start;flex-direction:column;position:static}.top-actions{justify-content:flex-start}.shell{padding:0 12px;margin:18px auto}.panel{padding:15px}.grid{grid-template-columns:1fr}.span-1,.span-2,.span-3,.span-4,.span-6{grid-column:span 1}}
+/* Print document. Styles are scoped to #printRoot and also apply on screen (off-screen) so the layout can be measured before printing. */
+#printRoot{display:none;font:var(--pf,9pt)/1.28 Arial,Helvetica,sans-serif;color:#172b3a;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#printRoot.measuring{display:block;position:absolute;left:-99999px;top:0;width:273mm;background:#fff}
+#printRoot *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#printRoot .doc-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2em;margin:0 0 .7em;border-bottom:2px solid #163d55;padding-bottom:.4em}
+#printRoot .doc-title{font-size:2em;font-weight:700;margin:0;color:#163d55;line-height:1.15}
+#printRoot .doc-kicker{font-size:.85em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#536572;margin:0 0 .2em}
+#printRoot .doc-time{font-size:.95em;color:#536572;white-space:nowrap;text-align:right}
+#printRoot .doc-time strong{display:block;font-size:1.5em;color:#163d55}
+#printRoot .time-flag{display:inline-block;margin-top:.2em;font-size:.9em;font-weight:700;padding:.1em .6em;border-radius:1em}
+#printRoot .doc-table{width:100%;border-collapse:collapse;table-layout:fixed;margin:0 0 .6em}
+#printRoot .doc-table th,#printRoot .doc-table td{border:1px solid #8b98a1;padding:.45em .6em;vertical-align:top;overflow-wrap:anywhere;text-align:left}
+#printRoot .doc-table thead th{background:#e6eef2;font-weight:700;font-size:.92em}
+#printRoot .doc-table tbody th{background:#f3f6f8}
+#printRoot .sec{margin-top:.75em}
+#printRoot .sec.keep{break-inside:avoid;page-break-inside:avoid}
+#printRoot .sec.new-page{break-before:page;page-break-before:always;margin-top:0}
+#printRoot .section-heading{font-size:1.12em;font-weight:700;color:#173f58;margin:0 0 .35em;border-bottom:1px solid #9eabb3;padding-bottom:.2em;break-after:avoid;page-break-after:avoid}
+#printRoot .lead{font-size:.9em;color:#445762;margin:0 0 .35em;break-after:avoid}
+#printRoot .small{font-size:.88em;color:#445762}
+#printRoot .two-col{display:grid;grid-template-columns:1fr 1fr;gap:0 1.4em;align-items:start}
+#printRoot .two-col>div>.sec:first-child{margin-top:.75em}
+#printRoot .doc-table .num{width:2.4em;text-align:center}
+#printRoot .doc-table .r{text-align:right;white-space:nowrap}
+#printRoot .doc-table .c{text-align:center}
+#printRoot tr{break-inside:avoid;page-break-inside:avoid}
+#printRoot thead{display:table-header-group}
+#printRoot .muted-print{color:#6d7880;font-style:italic}
+#printRoot ol.cell-list{margin:0;padding-left:1.3em}#printRoot ol.cell-list li{margin:0 0 .15em}
+#printRoot .wk-label{font-weight:700}#printRoot .wk-dates{display:block;font-size:.88em;color:#536572;font-weight:400}
+#printRoot tr.brk-row td{background:#f6f8f9}
+#printRoot .pmap{width:100%;border-collapse:collapse;table-layout:fixed;margin:0 0 .5em;font-size:.9em}
+#printRoot .pmap th,#printRoot .pmap td{border:1px solid #a9b4bb;text-align:center;padding:.3em .1em;line-height:1.15}
+#printRoot .pmap thead th{background:#e6eef2;font-size:.85em;vertical-align:bottom;font-weight:700}
+#printRoot .pmap thead th.brk,#printRoot .pmap td.brk{background:#f1f3f5}
+#printRoot .pmap th.rowh{text-align:left;padding:.3em .5em;background:#fff;font-weight:600;overflow-wrap:anywhere}
+#printRoot .pmap tr.grp th{background:#f3f6f8;text-align:left;padding:.25em .5em;font-size:.85em;letter-spacing:.05em;text-transform:uppercase;color:#536572}
+#printRoot .pmap td.bar{background:#fbe9c8}#printRoot .pmap td.bar.due{background:#e9a63c;color:#fff;font-weight:700}
+#printRoot .dot{width:.9em;height:.9em}#printRoot .dia{width:.8em;height:.8em}
+#printRoot .legend{font-size:.88em;color:#445762}
+#printRoot .legend .sw{display:inline-block;width:1.4em;height:.9em;vertical-align:middle;margin:0 .3em 0 1em;border:1px solid #c9b07a}
+#printRoot .legend .sw:first-child{margin-left:0}
+@page{size:A4 landscape;margin:10mm 12mm 13mm}
+/* Sequence view: bars across weeks, on screen and on the A3 printout */
+.seq-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:9px;background:#fff}
+.seq{display:grid;font-size:12px;line-height:1.25;position:relative}
+.seq .sh{background:#eaf0f3;font-weight:700;color:#345264;font-size:11px;text-align:center;padding:6px 3px;border-right:1px solid #dde5ea;border-bottom:1px solid #cfd9e0;line-height:1.15}
+.seq .sh small{display:block;font-weight:450;color:#637381;font-size:10px;margin-top:2px}
+.seq .sh.brk{background:#f1f3f5;color:#637381}
+.seq .sh.corner{text-align:left;padding-left:10px}
+.seq .gl{padding:6px 10px;font-weight:700;color:#244356;background:#f5f8fa;border-right:1px solid #cfd9e0;border-top:1px solid #cfd9e0;font-size:12px;display:flex;align-items:flex-start;position:sticky;left:0;z-index:2}
+.seq .gl.loc{font-weight:600;color:#637381;font-style:italic;background:#fafbfc;border-top:1px dashed #dde5ea;font-size:11px}
+.seq .bg{border-right:1px solid #edf1f4;border-top:1px solid #cfd9e0}
+.seq .bg.loc{border-top:1px dashed #e3e9ed}
+.seq .bg.brk{background:#f8f9fa}
+.seq .bar{margin:3px 2px;border-radius:6px;padding:4px 7px;font-size:11.5px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;border-left:3px solid rgba(0,0,0,.18);min-height:22px;overflow-wrap:break-word;hyphens:auto}
+.seq .bar[data-go]{cursor:pointer}.seq .bar[data-go]:hover{filter:brightness(.96)}
+.seq .b-ilo{background:#e4edf8}.seq .b-assess{background:#fbe2b8}.seq .b-feedback{background:#f8e1e7}.seq .b-activities{background:#e0f0e7}.seq .b-instruction{background:#e1ecf7}.seq .b-topics{background:#eef1f3}.seq .b-modules{background:#e9e2f5}
+.seq .bar.l-campus{background:#d7efe9;border-left-color:#2a8a74}.seq .bar.l-online{background:#e6e0f6;border-left-color:#6c55b5}.seq .bar.l-both{background:linear-gradient(90deg,#d7efe9,#e6e0f6);border-left-color:#4b6f99}.seq .bar.l-none{background:#f1f3f5;border-left-color:#b8c2c9}
+.seq .bar.loc{font-style:italic;-webkit-line-clamp:2}
+.seq .bar.b-ilo{display:block;white-space:nowrap;text-overflow:ellipsis}
+#seqRoot .seq .bar.b-ilo{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#seqRoot .ilo-key{columns:2;column-gap:2em;font-size:.92em;margin:.6em 0 0;padding:0;list-style:none}#seqRoot .ilo-key li{break-inside:avoid;margin:0 0 .2em}#seqRoot .ilo-key-h{font-weight:700;color:#173f58;margin:.7em 0 0;font-size:.95em}
+.seq-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:#4c606e;margin-top:10px;align-items:center}
+.seq-legend .sw{display:inline-block;width:16px;height:11px;border-radius:2px;vertical-align:middle;margin-right:4px}
+.seq-sub{margin-top:18px}.seq-sub h3{font-size:14px;margin:0;color:#244356}
+.seq-sub .panel-head{margin-bottom:10px}
+.item.compact{padding:10px 12px}.item.compact .grid{gap:8px;align-items:end}.item.compact .field input,.item.compact .field select{padding:7px 9px}
+.item.flash{box-shadow:0 0 0 3px #f0c36d}
+#seqRoot{display:none;font:var(--sf,8pt)/1.25 Arial,Helvetica,sans-serif;color:#172b3a;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#seqRoot.measuring{display:block;position:absolute;left:-99999px;top:0;width:404mm;background:#fff}
+#seqRoot *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#seqRoot .seq{font-size:1em;border:1px solid #8b98a1}
+#seqRoot .seq .sh{font-size:.9em;border-color:#a9b4bb}#seqRoot .seq .sh small{font-size:.85em}
+#seqRoot .seq .gl{font-size:1em;position:static;border-color:#a9b4bb}#seqRoot .seq .gl.loc{font-size:.9em}
+#seqRoot .seq .bg{border-color:#d0d7dc}#seqRoot .seq .bar{font-size:.95em;-webkit-line-clamp:unset;display:block;padding:.3em .5em;margin:.2em .15em}
+#seqRoot .doc-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2em;margin:0 0 .6em;border-bottom:2px solid #163d55;padding-bottom:.35em}
+#seqRoot .doc-title{font-size:1.9em;font-weight:700;margin:0;color:#163d55;line-height:1.15}
+#seqRoot .doc-kicker{font-size:.85em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#536572;margin:0 0 .2em}
+#seqRoot .seq-meta{display:flex;gap:2.2em;flex-wrap:wrap;font-size:.95em;color:#445762;text-align:right;justify-content:flex-end}
+#seqRoot .seq-meta strong{display:block;color:#163d55;font-size:.9em;text-transform:uppercase;letter-spacing:.05em}
+#seqRoot .seq-legend{font-size:.9em;margin-top:.5em;color:#445762}
+#seqRoot .seq-legend .sw{width:1.4em;height:.9em}
+@media print{
+  body{background:#fff}
+  .topbar,.shell,.toast,.abc-dialog{display:none!important}
+  body:not(.print-seq) #printRoot{display:block!important}
+  body.print-seq #seqRoot{display:block!important}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">Course Map <small>University course design</small></div>
+  <div class="top-actions">
+    <span class="autosave" id="autosave" role="status" title="Your course map is saved automatically in this browser as you type.">✓ Autosaved in this browser</span>
+    <div class="btn-group" role="group" aria-label="Course map file">
+      <button class="btn btn-light" id="newBtn" title="Clear the form and start a new course map">New map</button>
+      <button class="btn btn-light" id="uploadBtn" title="Open a .json course map file you saved earlier">Open saved file</button>
+      <button class="btn btn-light" id="downloadBtn" title="Download this course map as a .json file you can reopen later">Save to file</button>
+    </div>
+    <button class="btn btn-light" id="printSeqBtn" title="Print the sequence view on one A3 landscape sheet. Choose Save as PDF in the print dialog for a PDF.">Print sequence (A3)</button>
+    <button class="btn btn-primary" id="printBtn" title="Open the formatted A4 printout. Choose Save as PDF in the print dialog for a PDF.">Print or save PDF</button>
+    <input type="file" id="fileInput" accept=".json,application/json" class="hidden">
+  </div>
+</header>
+
+<div class="shell">
+<main>
+  <div class="intro"><h1>Build a course map</h1><p>Plan a whole course in one place: outcomes, assessment and the week-by-week plan. The map shows how they line up, and the print layout is generated automatically.</p></div>
+
+  <section class="panel">
+    <div class="panel-head"><div><h2>1. Course details</h2><p class="hint">Identify the course and describe what it covers.</p></div></div>
+    <div class="grid">
+      <div class="field span-2"><label for="faculty">Faculty</label><select id="faculty"></select><input id="facultyOther" class="hidden" style="margin-top:6px" placeholder="Faculty or school name" aria-label="Faculty or school name"></div>
+      <div class="field span-4"><label for="programme">Programme</label><input id="programme" placeholder="e.g. Bachelor of Science"></div>
+      <div class="field span-2"><label for="code">Course code</label><input id="code" placeholder="e.g. BIOL 101"></div>
+      <div class="field span-4"><label for="title">Course title</label><input id="title" placeholder="Full course title"></div>
+      <div class="field span-2"><label for="year">Year</label><input id="year" placeholder="e.g. 2027"></div>
+      <div class="field span-2"><label for="semester">Semester</label><input id="semester" placeholder="e.g. Semester 1" list="semesterList"></div>
+      <div class="field span-2"><label for="points">Points</label><input id="points" type="number" min="0" step="1" placeholder="e.g. 15"><p class="field-note" id="pointsNote"></p></div>
+      <div class="field span-4"><label for="team">Teaching team</label><input id="team" placeholder="Coordinator and others who design or teach the course"></div>
+      <div class="field span-2"><label for="studyMode">Study mode(s)</label><input id="studyMode" list="modeList" placeholder="e.g. On campus"></div>
+      <div class="field span-6"><label for="prescription">Course prescription</label><textarea id="prescription" class="short" placeholder="The official course description from the calendar"></textarea></div>
+      <div class="field span-6"><label for="overview">Course overview</label><textarea id="overview" placeholder="What the course is about, who it is for and how it fits the programme. You can list the main topics, one per line."></textarea></div>
+      <div class="field span-3"><label for="prereqs">Prerequisites</label><input id="prereqs" placeholder="e.g. MATHS 101, or None"></div>
+      <div class="field span-3"><label for="leadsTo">Prepares students for</label><input id="leadsTo" placeholder="e.g. MATHS 201 and further study"></div>
+    </div>
+    <datalist id="modeList"><option>On campus</option><option>Online</option><option>Blended</option><option>On campus and online</option></datalist>
+    <datalist id="semesterList"><option>Semester 1</option><option>Semester 2</option><option>Summer School</option><option>Quarter 1</option><option>Quarter 2</option><option>Quarter 3</option><option>Quarter 4</option></datalist>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><div><h2>2. Intended learning outcomes</h2><p class="hint">By the end of this course, students will be able to: <button type="button" class="abc-help" data-help="iloDialog">How to write course outcomes</button></p></div><button class="btn btn-light btn-small" id="addOutcome">+ Add outcome</button></div>
+    <div class="item-list" id="outcomes"></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><div><h2>3. Assessment</h2><p class="hint">Add each assessment, when it runs and which outcomes it assesses. <button type="button" class="abc-help" data-help="assessDialog">Planning assessment</button><button type="button" class="abc-help" data-help="laneDialog">Lane 1 or 2?</button></p></div><div class="head-actions"><span class="time-badge hidden" id="gradeBadge"></span><button class="btn btn-light btn-small" id="addAssessment">+ Add assessment</button></div></div>
+    <div class="item-list" id="assessments"></div>
+    <datalist id="typeList"></datalist>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><div><h2>4. Teaching and learning methods</h2><p class="hint">How the course is taught and how students learn. <button type="button" class="abc-help" data-help="methodsDialog">Ideas and examples</button></p></div></div>
+    <div class="field"><label for="methods" class="hidden">Teaching and learning methods</label><textarea id="methods" style="min-height:100px" placeholder="e.g. Two 1-hour interactive lectures and one 2-hour tutorial each week, with online pre-class readings and quizzes"></textarea></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><div><h2>5. Week by week</h2><p class="hint">Open a week to plan it. Assessments appear automatically in the weeks they run. <button type="button" class="abc-help" data-help="weeksDialog">What goes in each week</button></p></div>
+      <div class="head-actions"><button class="btn btn-light btn-small" id="toggleWeeks">Open all</button><button class="btn btn-light btn-small" id="addWeek">+ Add week</button></div></div>
+    <div class="break-row"><label for="breakAfter">Mid-semester break comes after</label><select id="breakAfter"></select><span class="note" id="breakNote">Dates stay with their place in the calendar.</span></div>
+    <div class="item-list" id="weeks"></div>
+    <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center">
+      <label style="font-size:12px;color:#526775"><input type="checkbox" id="includeEmptyWeeks"> Include weeks with nothing planned in the printout</label>
+      <button class="btn btn-light btn-small" id="resetWeeks" title="Replace the week list with the standard 12-week semester">Reset to standard semester</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><div><h2>6. Course map at a glance</h2><p class="hint">Which outcomes each week covers, and when each assessment runs. Click a cell in an outcome row to add or remove that outcome for the week.</p></div></div>
+    <div id="mapBox"></div>
+  </section>
+
+  <section class="panel" id="seqPanel">
+    <div class="panel-head"><div><h2>7. Sequence view</h2><p class="hint">The whole course on one page: each element is a bar across the weeks it runs, with where or how it happens underneath. <button type="button" class="abc-help" data-help="seqDialog">How to use this view</button></p></div>
+      <div class="head-actions"><button class="btn btn-light btn-small" id="fillSeq" title="Create instruction, activity and feedback bars from what you wrote in the weekly plan">Fill from weekly plan</button><button class="btn btn-primary btn-small" id="printSeqBtn2">Print sequence (A3)</button></div></div>
+    <div id="seqBox"></div>
+    <p class="note" style="margin:8px 0 0">Outcomes come from the weeks they're covered in (section 5), assessments from their start and due weeks (section 3) and topics from the weekly plan. Add modules, instruction, learning activities and feedback below. Click a bar to edit it.</p>
+    <div id="seqEditors"></div>
+  </section>
+</main>
+
+<aside class="side">
+  <section class="panel">
+    <h3>Course summary</h3>
+    <p>Your print document updates from the information entered here.</p>
+    <div class="stat"><span>Learning outcomes</span><strong id="outcomeCount">0</strong></div>
+    <div class="stat"><span>Assessments</span><strong id="assessmentCount">0</strong></div>
+    <div class="stat"><span>Total weighting</span><strong id="gradeTotal">0%</strong></div>
+    <div class="stat"><span>Assessment hours</span><strong id="hoursTotal">—</strong></div>
+    <div class="stat"><span>Weeks planned</span><strong id="weekCount">0</strong></div>
+    <div id="gradeStatus" class="time-status" role="status"></div>
+  </section>
+  <section class="panel">
+    <h3>Alignment check</h3>
+    <p>Each outcome should be taught in at least one week and assessed at least once.</p>
+    <ul class="check-list" id="checks"></ul>
+  </section>
+  <section class="panel">
+    <h3>Saving, opening and printing</h3>
+    <p>Everything is in the bar at the top of the page.</p>
+    <dl class="howto">
+      <dt>Autosave</dt><dd>Your course map saves in this browser as you type. Come back on the same computer and browser and it will still be here.</dd>
+      <dt>Save to file</dt><dd>Downloads your course map as a .json file. Keep it, email it, or use it on another computer.</dd>
+      <dt>Open saved file</dt><dd>Loads a .json file you saved earlier so you can keep editing.</dd>
+      <dt>Print or save PDF</dt><dd>Opens the formatted A4 printout. For a PDF, choose "Save as PDF" in the print dialog. A PDF can't be reopened for editing, so use Save to file as well.</dd>
+    </dl>
+    <p class="note">Nothing is sent to a server.</p>
+  </section>
+  <section class="panel">
+    <h3>Guides</h3>
+    <button class="btn btn-light" type="button" data-help="iloDialog">Writing course outcomes</button>
+    <button class="btn btn-light" type="button" data-help="assessDialog">Planning assessment</button>
+    <button class="btn btn-light" type="button" data-help="laneDialog">The two-lane approach</button>
+    <button class="btn btn-light" type="button" data-help="weeksDialog">Planning the weeks</button>
+    <button class="btn btn-light" type="button" data-help="seqDialog">Using the sequence view</button>
+  </section>
+</aside>
+</div>
+
+<div id="printRoot" aria-hidden="true"></div>
+<div id="seqRoot" aria-hidden="true"></div>
+
+<dialog id="iloDialog" class="abc-dialog" aria-labelledby="iloDialogTitle"><div class="abc-dialog-body">
+  <div class="abc-dialog-head">
+    <div><h2 id="iloDialogTitle">Writing course learning outcomes</h2>
+    <p>Course outcomes say what students will be able to <strong>do</strong> by the end of the whole course, in a way that assessment can show. They are broader than session outcomes: each one is built up over several weeks. Four to six outcomes is typical for a 15-point course.</p></div>
+    <button type="button" class="icon-btn abc-close" data-close aria-label="Close">✕</button>
+  </div>
+  <div class="abc-types">
+    <section class="abc-type help-card span-all"><h3>Pick a verb at the right level (Bloom's revised taxonomy)</h3>
+      <table class="help-table"><thead><tr><th>Level</th><th>What students do</th><th>Useful verbs</th></tr></thead><tbody>
+      <tr><td>Remember</td><td>Recall facts and terms</td><td>define, list, identify, label</td></tr>
+      <tr><td>Understand</td><td>Explain ideas in their own words</td><td>explain, summarise, classify, describe</td></tr>
+      <tr><td>Apply</td><td>Use a method in a new situation</td><td>calculate, use, apply, demonstrate</td></tr>
+      <tr><td>Analyse</td><td>Break things down and find relationships</td><td>compare, differentiate, examine, interpret</td></tr>
+      <tr><td>Evaluate</td><td>Make and justify a judgement</td><td>assess, critique, justify, recommend</td></tr>
+      <tr><td>Create</td><td>Put ideas together into something new</td><td>design, develop, propose, formulate</td></tr>
+      </tbody></table>
+      <p style="margin-top:8px">Avoid verbs you can't observe, such as <em>understand</em>, <em>know</em>, <em>appreciate</em> or <em>be aware of</em>. First-year courses usually need more Understand and Apply outcomes; later courses lean towards Analyse, Evaluate and Create.</p></section>
+    <section class="abc-type help-card span-all"><h3>Weak and stronger examples</h3>
+      <table class="help-table"><thead><tr><th>Weak</th><th>Stronger</th></tr></thead><tbody>
+      <tr><td>Understand the principles of ecology.</td><td>Explain how energy flow and nutrient cycling shape the structure of a local ecosystem.</td></tr>
+      <tr><td>Know about research methods.</td><td>Select and justify a research design that suits a given question in education.</td></tr>
+      <tr><td>Appreciate cultural perspectives in practice.</td><td>Analyse a professional scenario from more than one cultural perspective and propose a culturally responsive approach.</td></tr>
+      <tr><td>Be able to write well.</td><td>Write a structured academic argument that uses and correctly cites peer-reviewed evidence.</td></tr>
+      </tbody></table></section>
+    <section class="abc-type help-card"><h3>Line it up (constructive alignment)</h3>
+      <p>John Biggs' idea of constructive alignment is that outcomes, teaching activities and assessment should all match. If an outcome says <em>evaluate</em>, students need weeks where they practise evaluating, and an assessment that asks them to evaluate.</p>
+      <p>The course map shows this: every outcome row should have dots in some weeks and at least one assessment.</p></section>
+    <section class="abc-type help-card"><h3>Link to the programme</h3>
+      <p>Each course outcome should contribute to the programme's graduate profile (sometimes called graduate capabilities or attributes). Next to each outcome, note the elements it builds towards, using the codes or names from your programme documents, such as "GP1, GP3". Do the same for each assessment in section 3.</p><p>Use the same codes as the programme does. The Programme Map tool can then read this file and show where each programme outcome is taught and assessed.</p></section>
+  </div>
+</div></dialog>
+
+<dialog id="assessDialog" class="abc-dialog" aria-labelledby="assessDialogTitle"><div class="abc-dialog-body">
+  <div class="abc-dialog-head">
+    <div><h2 id="assessDialogTitle">Planning assessment across a course</h2>
+    <p>Assessment drives what students spend their time on. Plan it across the whole semester so that it covers every outcome, gives feedback early and doesn't overload students in the same weeks.</p></div>
+    <button type="button" class="icon-btn abc-close" data-close aria-label="Close">✕</button>
+  </div>
+  <div class="abc-types">
+    <section class="abc-type help-card"><h3>Weightings and timing</h3>
+      <ul><li>Weightings of graded assessments should add up to <strong>100%</strong>. Formative tasks can be listed with 0%.</li>
+      <li>Give an early, low-stakes task (around weeks 2 to 4) so students get feedback before the big pieces.</li>
+      <li>Avoid stacking several due dates in one week, especially just before the mid-semester break. The map shows clusters.</li>
+      <li>Leave time for feedback on one task to help with the next.</li></ul></section>
+    <section class="abc-type help-card"><h3>Summative and formative</h3>
+      <p><strong>Summative</strong> assessment counts towards the final grade and judges what students have achieved.</p>
+      <p><strong>Formative</strong> assessment gives feedback so students can improve, and usually carries little or no weight. Practice quizzes, draft feedback and peer review are common examples.</p><p>Set each assessment's <strong>Purpose</strong> to show which it is. Use <strong>What students do</strong> for the parts of a task, the tools students use and any sub-weightings.</p></section>
+    <section class="abc-type help-card"><h3>Individual or group</h3>
+      <p>Group work builds teamwork and is closer to many workplaces, but makes individual achievement harder to judge. Many courses add an individual part to a group task, such as a reflection or peer evaluation, so each student's mark reflects their own contribution.</p></section>
+    <section class="abc-type help-card"><h3>Graduate profile elements</h3>
+      <p>The graduate profile lists the qualities a programme aims to develop in its graduates, such as critical thinking, communication or cultural competence. Note the elements each assessment gives evidence of, using the codes or names from your programme.</p></section>
+    <section class="abc-type help-card span-all"><h3>Learning hours</h3>
+      <p>In New Zealand, one point (credit) usually means about <strong>10 hours</strong> of student learning, so a 15-point course is about 150 hours in total. That includes classes, independent study and assessment work. The hours you give each assessment are the preparation and work time you expect for it, and the summary panel shows how much of the course total they take up. Check your institution's own guidance.</p></section>
+  </div>
+</div></dialog>
+
+<dialog id="laneDialog" class="abc-dialog" aria-labelledby="laneDialogTitle"><div class="abc-dialog-body">
+  <div class="abc-dialog-head">
+    <div><h2 id="laneDialogTitle">The two-lane approach to assessment</h2>
+    <p>A way of designing assessment now that generative AI is widely available, first set out at the University of Sydney and since used by other universities. Each assessment sits in one of two lanes. Check your own institution's policy for how it defines the lanes and what it expects.</p></div>
+    <button type="button" class="icon-btn abc-close" data-close aria-label="Close">✕</button>
+  </div>
+  <div class="abc-types">
+    <section class="abc-type lane1"><h3>Lane 1 · Secure</h3>
+      <p>Assessment <em>of</em> learning that checks, under controlled conditions, that each student has met the outcomes themselves. Use of AI and other help is controlled or not allowed.</p>
+      <ul><li>Invigilated tests and exams.</li><li>Oral exams, vivas or interactive orals.</li><li>Supervised practical, lab or clinical assessments.</li><li>In-class tasks done under observation.</li></ul></section>
+    <section class="abc-type lane2"><h3>Lane 2 · Open</h3>
+      <p>Assessment <em>for</em> and <em>as</em> learning, where students may use AI and other tools as they would outside university. Teachers support students to use them well, and the task values the process as well as the product.</p>
+      <ul><li>Essays, reports and projects with AI use acknowledged.</li><li>Portfolios that show drafts and decisions.</li><li>Group projects and presentations.</li><li>Reflective tasks on how students used tools.</li></ul></section>
+    <section class="abc-type help-card span-all"><h3>Lanes across the programme</h3>
+      <p><strong>The programme as a whole</strong> needs enough Lane 1 assessment to be confident that students can meet the graduate outcomes. Not every course has to carry the same amount: some courses may focus on Lane 2 tasks that build skills and give feedback, as long as Lane 1 assessment elsewhere in the programme verifies the graduate profile.</p>
+      <p>When you plan this course, check with your programme lead how it contributes. A useful question: which graduate profile elements does this course's Lane 1 assessment verify for the programme?</p></section>
+  </div>
+</div></dialog>
+
+<dialog id="methodsDialog" class="abc-dialog" aria-labelledby="methodsDialogTitle"><div class="abc-dialog-body">
+  <div class="abc-dialog-head">
+    <div><h2 id="methodsDialogTitle">Teaching and learning methods</h2>
+    <p>Describe the overall pattern of teaching and what students are expected to do each week. Mention class types and hours, online parts, and how students prepare and follow up.</p></div>
+    <button type="button" class="icon-btn abc-close" data-close aria-label="Close">✕</button>
+  </div>
+  <div class="abc-types">
+    <section class="abc-type help-card"><h3>Class formats</h3>
+      <ul><li><strong>Interactive lectures</strong> with polls, short problems or pair discussion.</li>
+      <li><strong>Tutorials or workshops</strong> for practice, discussion and feedback in smaller groups.</li>
+      <li><strong>Labs, studios and practicals</strong> for hands-on skills.</li>
+      <li><strong>Seminars</strong> where students lead or present.</li>
+      <li><strong>Fieldwork, placements or site visits.</strong></li></ul></section>
+    <section class="abc-type help-card"><h3>Approaches</h3>
+      <ul><li><strong>Flipped learning:</strong> content before class, active work in class.</li>
+      <li><strong>Problem- or case-based learning</strong> built around realistic problems.</li>
+      <li><strong>Team-based learning</strong> with readiness checks and team applications.</li>
+      <li><strong>Blended or online modules</strong> students work through at their own pace.</li>
+      <li><strong>Peer learning</strong> and peer feedback.</li></ul></section>
+    <section class="abc-type help-card span-all"><h3>Example</h3>
+      <p>"Each week has a 2-hour interactive lecture and a 1-hour tutorial. Students prepare by reading the set text and completing a short online quiz. Tutorials focus on applying the week's ideas to case studies in small groups. Weekly discussion forums continue the conversation online, and teaching staff give feedback on draft assignments in week 5."</p></section>
+  </div>
+</div></dialog>
+
+<dialog id="weeksDialog" class="abc-dialog" aria-labelledby="weeksDialogTitle"><div class="abc-dialog-body">
+  <div class="abc-dialog-head">
+    <div><h2 id="weeksDialogTitle">Planning the weeks</h2>
+    <p>The week list starts with a standard 12-week semester, including the weeks before teaching starts, the mid-semester break, study week and exams. Rename, add or remove weeks to match your course. Put one item per line in each box; the printout numbers them.</p></div>
+    <button type="button" class="icon-btn abc-close" data-close aria-label="Close">✕</button>
+  </div>
+  <div class="abc-types">
+    <section class="abc-type help-card span-all"><h3>What goes in each box</h3>
+      <table class="help-table"><thead><tr><th>Box</th><th>What to write</th></tr></thead><tbody>
+      <tr><td>Outcomes covered</td><td>The course learning outcomes the week builds towards. The course map uses these.</td></tr>
+      <tr><td>Weekly learning objectives</td><td>What students should be able to do by the end of the week. These are smaller steps towards the course outcomes.</td></tr>
+      <tr><td>Topics covered</td><td>The content or themes of the week.</td></tr>
+      <tr><td>Readings</td><td>Set readings, videos or other preparation.</td></tr>
+      <tr><td>Learning activities</td><td>What students do, and whether it is synchronous (live, at the same time) or asynchronous (in their own time).</td></tr>
+      <tr><td>Evaluation and feedback</td><td>How you'll check learning and give feedback that week, such as quizzes, exit tickets, draft feedback or student surveys.</td></tr>
+      <tr><td>Location / tool</td><td>Where or how each part of the week happens, such as "Lecture: Canvas video; Tutorial: Zoom" or "Lab B201".</td></tr>
+      </tbody></table></section>
+    <section class="abc-type help-card"><h3>Before teaching starts</h3>
+      <p>Use the "Before publish", "2 weeks prior" and "1 week prior" weeks for set-up: publishing the course page, a welcome message, releasing week 1 readings and checking reading lists and rooms.</p></section>
+    <section class="abc-type help-card"><h3>Breaks, study week and exams</h3>
+      <p>Use "Mid-semester break comes after" at the top of the week list to put the break where it falls in your semester. The break weeks move with anything planned in them, and the dates stay in calendar order.</p><p>Mid-semester breaks are a good time for catch-up, feedback on early assessment or optional revision. Study week and exam weeks hold the final exam and any revision support. Leave a week empty and it is left out of the printout, unless you tick the option to include empty weeks.</p></section>
+  </div>
+</div></dialog>
+<dialog id="seqDialog" class="abc-dialog" aria-labelledby="seqDialogTitle"><div class="abc-dialog-body">
+  <div class="abc-dialog-head">
+    <div><h2 id="seqDialogTitle">Using the sequence view</h2>
+    <p>The sequence view lays the whole course out on one A3 sheet, so that anyone can see how outcomes, assessment and teaching line up over the semester. It is useful for planning with a teaching team, for course reviews, and as a starting point when designing blended or online courses.</p></div>
+    <button type="button" class="icon-btn abc-close" data-close aria-label="Close">✕</button>
+  </div>
+  <div class="abc-types">
+    <section class="abc-type help-card span-all"><h3>The rows</h3>
+      <table class="help-table"><thead><tr><th>Row</th><th>What it shows</th><th>Where it comes from</th></tr></thead><tbody>
+      <tr><td>Intended learning outcomes</td><td>The weeks in which each outcome is developed.</td><td>Outcomes covered in each week (section 5). Consecutive weeks join into one bar.</td></tr>
+      <tr><td>Assessment</td><td>Formal, graded tasks, from when students start to when they are due.</td><td>Start and due weeks, location / tool (section 3).</td></tr>
+      <tr><td>Feedback</td><td>Points where students find out how they are going. Feedback can come from teachers, peers, automated quizzes, model answers or self-review.</td><td>Added here.</td></tr>
+      <tr><td>Learning activities</td><td>Non-assessed tasks that need students to take part actively, and that build towards the assessment.</td><td>Added here.</td></tr>
+      <tr><td>Instruction</td><td>Where students listen, read or watch: lectures, demonstrations, readings and videos.</td><td>Added here.</td></tr>
+      <tr><td>Topics</td><td>The main concepts covered each week.</td><td>Topics covered in each week (section 5).</td></tr>
+      <tr><td>Modules</td><td>Blocks of several weeks with one overall focus. Many courses have three to six.</td><td>Added here.</td></tr>
+      </tbody></table></section>
+    <section class="abc-type help-card"><h3>Location / tool</h3>
+      <p>Under assessment, feedback, activities and instruction, a second row says where or how each one happens: a lab, lecture theatre or tutorial room, or an online tool such as a discussion board, quiz or video platform.</p>
+      <p>Mark each one as on campus, online or both. The colours then show the course's blend of on-campus and online learning at a glance.</p></section>
+    <section class="abc-type help-card"><h3>Reading the sheet</h3>
+      <ul><li>Each outcome bar should overlap with at least one assessment bar, plus activities that let students practise before the assessment.</li>
+      <li>Feedback should arrive before the next assessment that builds on it.</li>
+      <li>Long runs of instruction with no activities suggest adding something more active.</li>
+      <li>Fill from weekly plan turns what you wrote in section 5 into bars to start from. Weeks in a row with the same text become one bar.</li></ul></section>
+  </div>
+</div></dialog>
+<div id="toast" class="toast hidden" role="status"></div>
+
+<script>
+const FACULTIES=["Law","Arts and Education","Business School","Engineering and Design","Medical and Health Sciences","Science","Other"];
+const ASSESS_TYPES=["Assignment","Essay","Report","Test","Quiz","Exam","Presentation","Project","Portfolio","Practical or lab","Reflection","Participation","Formative task"];
+const DEFAULT_WEEKS=["Before publish","2 weeks prior","1 week prior","Week 1","Week 2","Week 3","Week 4","Week 5","Week 6","Mid-sem. 1","Mid-sem. 2","Week 7","Week 8","Week 9","Week 10","Week 11","Week 12","Study week","Exam Week 1","Exam Week 2"];
+const DETAIL_KEYS=["faculty","facultyOther","programme","code","title","year","semester","points","team","studyMode","prescription","overview","prereqs","leadsTo","methods"];
+const A_FIELDS=["name","type","purpose","desc","start","due","dueDate","grade","mode","gp","lane","hours","location","where"];
+const SEQ_ROWS=[["modules","Modules","e.g. Module 1: How people learn","module"],["instruction","Instruction","e.g. Weekly lecture","instruction"],["activities","Learning activities","e.g. Case study tutorials","activity"],["feedback","Feedback","e.g. Quiz feedback (automated)","feedback"]];
+const S_FIELDS=["row","text","start","end","location","where"];
+const WHERE=[["","Not set"],["campus","On campus"],["online","Online"],["both","Both"]];
+const W_FIELDS=["label","dates","objectives","topics","readings","activities","feedback","location"];
+const W_TEXT=[["objectives","Weekly learning objectives","What students will be able to do by the end of the week",3],["topics","Topics covered","One topic per line",3],["readings","Readings","Set readings or preparation, one per line",2],["activities","Learning activities","e.g. Lecture (sync), online quiz (async)",2],["feedback","Evaluation and feedback","e.g. Exit ticket, feedback on drafts",2],["location","Location / tool","Where each part happens, e.g. Lecture: Canvas video; Tutorial: Zoom",6]];
+const PURPOSES=["","Summative","Formative"];
+const STORAGE_KEY="courseMap.map.v1";
+const MM=96/25.4;
+const newId=p=>p+Math.random().toString(36).slice(2,9);
+const blankOutcome=()=>({id:newId("o"),text:"",gp:""});
+const blankAssessment=()=>({id:newId("a"),name:"",type:"",purpose:"",desc:"",start:"",due:"",dueDate:"",grade:"",mode:"",gp:"",lane:"",hours:"",location:"",where:"",ilos:[]});
+const blankSeq=(row,start,end)=>({id:newId("s"),row,text:"",start:start||"",end:end||start||"",location:"",where:""});
+const blankWeek=label=>({id:newId("w"),label:label||"",dates:"",objectives:"",topics:"",readings:"",activities:"",feedback:"",location:"",ilos:[]});
+function blank(){const p={};DETAIL_KEYS.forEach(k=>p[k]="");p.outcomes=[blankOutcome()];p.assessments=[blankAssessment()];p.weeks=DEFAULT_WEEKS.map(blankWeek);p.sequence=[];p.includeEmptyWeeks=false;return p}
+// Turn anything loaded from a file or the browser into a well-formed course map, so bad data can't break the page.
+function normalise(data){
+  const str=v=>v==null?"":typeof v==="object"?"":String(v);
+  const obj=v=>v&&typeof v==="object"&&!Array.isArray(v)?v:{};
+  const arr=v=>Array.isArray(v)?v:[];
+  const d=obj(data),p={},seen=new Set();
+  const id=(v,pre)=>{let s=str(v);if(!s||seen.has(s))s=newId(pre);seen.add(s);return s};
+  DETAIL_KEYS.forEach(k=>p[k]=str(d[k]));
+  p.outcomes=arr(d.outcomes).map(x=>{const o=obj(typeof x==="string"?{text:x}:x);return{id:id(o.id,"o"),text:str(o.text),gp:str(o.gp)}});
+  const oIds=new Set(p.outcomes.map(o=>o.id));
+  p.weeks=arr(d.weeks).map(x=>{const o=obj(x),w={id:id(o.id,"w")};W_FIELDS.forEach(f=>w[f]=str(o[f]));w.ilos=arr(o.ilos).map(str).filter(i=>oIds.has(i));return w});
+  const wIds=new Set(p.weeks.map(w=>w.id));
+  p.assessments=arr(d.assessments).map(x=>{const o=obj(x),a={id:id(o.id,"a")};A_FIELDS.forEach(f=>a[f]=str(o[f]));
+    if(!wIds.has(a.start))a.start="";if(!wIds.has(a.due))a.due="";a.ilos=arr(o.ilos).map(str).filter(i=>oIds.has(i));return a});
+  const rows=SEQ_ROWS.map(r=>r[0]),wh=WHERE.map(w=>w[0]);
+  p.sequence=arr(d.sequence).map(x=>{const o=obj(x),it={id:id(o.id,"s")};S_FIELDS.forEach(f=>it[f]=str(o[f]));
+    if(!rows.includes(it.row))it.row="activities";if(!wIds.has(it.start))it.start="";if(!wIds.has(it.end))it.end="";if(!wh.includes(it.where))it.where="";return it});
+  p.assessments.forEach(a=>{if(!wh.includes(a.where))a.where="";if(!PURPOSES.includes(a.purpose))a.purpose=/formative/i.test(a.purpose)?"Formative":/summative/i.test(a.purpose)?"Summative":""});
+  p.includeEmptyWeeks=d.includeEmptyWeeks===true;
+  return p;
+}
+const isMap=d=>d&&Array.isArray(d.weeks)&&Array.isArray(d.assessments)&&Array.isArray(d.outcomes);
+function loadSaved(){
+  try{const data=JSON.parse(localStorage.getItem(STORAGE_KEY));if(isMap(data))return normalise(data)}catch(err){}
+  return blank();
+}
+function saveLocal(){
+  const el=document.getElementById("autosave");
+  try{
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(map));
+    if(el){el.textContent="✓ Autosaved in this browser · "+new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});el.classList.remove("warn")}
+  }catch(err){
+    if(el){el.textContent="⚠ Autosave is off in this browser. Use Save to file.";el.classList.add("warn")}
+  }
+}
+let map=loadSaved();
+const openWeeks=new Set();
+const $=id=>document.getElementById(id);
+const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const has=v=>String(v||"").trim()!=="";
+const num=v=>{const n=Number(String(v||"").replace("%","").trim());return isFinite(n)?n:0};
+const round1=n=>Math.round(n*10)/10;
+let toastTimer;
+function toast(message){$("toast").textContent=message;$("toast").classList.remove("hidden");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.add("hidden"),3200)}
+
+// ---------- Helpers about weeks, outcomes and assessments ----------
+const isBreak=w=>!/^\s*week\s*\d+\s*$/i.test(w.label||"");
+const weekIndex=(p,id)=>p.weeks.findIndex(w=>w.id===id);
+const weekName=(p,id)=>{const w=p.weeks.find(x=>x.id===id);return w?(w.label||"Untitled week"):""};
+const iloNums=(p,ids)=>p.outcomes.map((o,i)=>ids.includes(o.id)?i+1:null).filter(Boolean);
+const aName=(a,i)=>has(a.name)?a.name:`Assessment ${i+1}`;
+// Week span of each assessment: start..due when both are set, otherwise just the one set.
+function aSpan(p,a){
+  const s=weekIndex(p,a.start),d=weekIndex(p,a.due);
+  if(s<0&&d<0)return null;
+  if(s<0)return{from:d,to:d,due:d};
+  if(d<0)return{from:s,to:s,due:-1};
+  return{from:Math.min(s,d),to:Math.max(s,d),due:d};
+}
+// What each week holds from the assessment plan.
+function weekAssessments(p,wi){
+  const due=[],running=[];
+  p.assessments.forEach((a,i)=>{const sp=aSpan(p,a);if(!sp)return;if(sp.due===wi)due.push(i);else if(wi>=sp.from&&wi<=sp.to)running.push(i)});
+  return{due,running};
+}
+const weekHasContent=w=>["objectives","topics","readings","activities","feedback","location"].some(f=>has(w[f]))||w.ilos.length>0;
+
+// ---------- Form ----------
+function setFields(){
+  $("faculty").innerHTML=`<option value="">Choose a faculty</option>`+FACULTIES.map(f=>`<option>${esc(f)}</option>`).join("");
+  DETAIL_KEYS.forEach(k=>$(k).value=map[k]||"");
+  if(map.faculty&&!FACULTIES.includes(map.faculty)){$("faculty").value="Other";map.facultyOther=map.facultyOther||map.faculty;map.faculty="Other";$("facultyOther").value=map.facultyOther}
+  $("includeEmptyWeeks").checked=!!map.includeEmptyWeeks;
+  renderAll();
+}
+function syncFields(){
+  DETAIL_KEYS.forEach(k=>map[k]=$(k).value);
+  map.includeEmptyWeeks=$("includeEmptyWeeks").checked;
+  $("facultyOther").classList.toggle("hidden",map.faculty!=="Other");
+  updateSummary();
+}
+function chips(p,ids,label){
+  if(!p.outcomes.length)return `<div class="chips"><span class="none">Add outcomes in section 2 first.</span></div>`;
+  return `<div class="chips" role="group" aria-label="${esc(label)}">${p.outcomes.map((o,i)=>{const on=ids.includes(o.id);return `<label class="chip${on?" on":""}" title="${esc(o.text||"Outcome "+(i+1))}"><input type="checkbox" data-ilo="${o.id}" ${on?"checked":""}>${i+1}</label>`}).join("")}</div>`;
+}
+const moveBtns=`<button class="icon-btn" data-action="up" title="Move up" aria-label="Move up">↑</button><button class="icon-btn" data-action="down" title="Move down" aria-label="Move down">↓</button>`;
+function renderOutcomes(){
+  $("outcomes").innerHTML=map.outcomes.map((o,i)=>`<div class="item" data-index="${i}">
+    <div class="item-top"><span class="item-title">Outcome ${i+1}</span><div class="item-actions">${moveBtns}<button class="icon-btn" data-action="remove" title="Remove">Remove</button></div></div>
+    <div class="grid"><div class="field span-4"><textarea class="short" aria-label="Learning outcome ${i+1}" data-key="text" placeholder="e.g. Explain how...">${esc(o.text)}</textarea></div>
+    <div class="field span-2"><div class="label-row"><label>Graduate profile / capabilities</label><button type="button" class="abc-help" data-help="assessDialog" title="What is the graduate profile?">?</button></div><input aria-label="Outcome ${i+1} graduate profile elements" data-key="gp" value="${esc(o.gp)}" placeholder="e.g. GP1, GP3"></div></div></div>`).join("")
+    ||`<div class="graph-empty">No outcomes yet. Use + Add outcome.</div>`;
+}
+function weekOptions(sel,emptyLabel){
+  return `<option value="">${emptyLabel}</option>`+map.weeks.map(w=>`<option value="${w.id}" ${w.id===sel?"selected":""}>${esc(w.label||"Untitled week")}${has(w.dates)?" · "+esc(w.dates):""}</option>`).join("");
+}
+function renderAssessments(){
+  $("typeList").innerHTML=ASSESS_TYPES.map(t=>`<option>${esc(t)}</option>`).join("");
+  $("assessments").innerHTML=map.assessments.map((a,i)=>`<div class="item" data-index="${i}">
+    <div class="item-top"><span class="item-title">Assessment ${i+1}</span><div class="item-actions">${moveBtns}<button class="icon-btn" data-action="duplicate" title="Duplicate">Duplicate</button><button class="icon-btn" data-action="remove" title="Remove">Remove</button></div></div>
+    <div class="grid">
+      <div class="field span-4"><label>Name</label><input aria-label="Assessment ${i+1} name" data-key="name" value="${esc(a.name)}" placeholder="e.g. Research essay"></div>
+      <div class="field span-1"><label>Type</label><input aria-label="Assessment ${i+1} type" data-key="type" value="${esc(a.type)}" list="typeList" placeholder="Choose or type"></div>
+      <div class="field span-1"><label>Purpose</label><select aria-label="Assessment ${i+1} summative or formative" data-key="purpose">${PURPOSES.map(x=>`<option value="${x}" ${a.purpose===x?"selected":""}>${x||"Not set"}</option>`).join("")}</select></div>
+      <div class="field span-6"><label>What students do</label><textarea class="short" aria-label="Assessment ${i+1} description" data-key="desc" placeholder="Parts of the task, tools used and any sub-weightings, e.g. Written task, aural test and performance (10% each), open for 2 weeks">${esc(a.desc)}</textarea></div>
+      <div class="field span-2"><label>Start week</label><select aria-label="Assessment ${i+1} start week" data-key="start">${weekOptions(a.start,"Not set")}</select></div>
+      <div class="field span-2"><label>Due week</label><select aria-label="Assessment ${i+1} due week" data-key="due">${weekOptions(a.due,"Not set")}</select></div>
+      <div class="field span-2"><label>Due date</label><input aria-label="Assessment ${i+1} due date" data-key="dueDate" value="${esc(a.dueDate)}" placeholder="e.g. Fri 27 Mar, 11.59pm"></div>
+      <div class="field span-1"><label>Grade (%)</label><input aria-label="Assessment ${i+1} grade percent" data-key="grade" type="number" min="0" max="100" step="any" value="${esc(a.grade)}" placeholder="e.g. 30"></div>
+      <div class="field span-2"><label>Individual or group</label><select aria-label="Assessment ${i+1} individual or group" data-key="mode">${["","Individual","Group","Individual and group"].map(x=>`<option value="${x}" ${a.mode===x?"selected":""}>${x||"Not set"}</option>`).join("")}</select></div>
+      <div class="field span-1"><div class="label-row"><label>Lane</label><button type="button" class="abc-help" data-help="laneDialog">?</button></div><select aria-label="Assessment ${i+1} lane" data-key="lane">${["","Lane 1","Lane 2"].map(x=>`<option value="${x}" ${a.lane===x?"selected":""}>${x||"Not set"}</option>`).join("")}</select></div>
+      <div class="field span-2"><label>Learning hours</label><input aria-label="Assessment ${i+1} learning hours" data-key="hours" type="number" min="0" step="any" value="${esc(a.hours)}" placeholder="e.g. 30"></div>
+      <div class="field span-3"><span class="lbl">Learning outcomes assessed</span>${chips(map,a.ilos,`Assessment ${i+1} outcomes`)}</div>
+      <div class="field span-3"><label>Graduate profile elements assessed</label><input aria-label="Assessment ${i+1} graduate profile elements" data-key="gp" value="${esc(a.gp)}" placeholder="e.g. GP1 Disciplinary knowledge, GP3 Communication"></div>
+      <div class="field span-4"><label>Location / tool</label><input aria-label="Assessment ${i+1} location or tool" data-key="location" value="${esc(a.location)}" placeholder="e.g. Exam hall, or submitted online"></div>
+      <div class="field span-2"><label>On campus or online</label><select aria-label="Assessment ${i+1} on campus or online" data-key="where">${WHERE.map(([v,l])=>`<option value="${v}" ${a.where===v?"selected":""}>${l}</option>`).join("")}</select></div>
+    </div></div>`).join("")||`<div class="graph-empty">No assessments yet. Use + Add assessment.</div>`;
+}
+function weekSummaryHtml(w,i){
+  const wa=weekAssessments(map,i),bits=[];
+  const preview=[w.topics,w.objectives,w.activities].map(s=>String(s||"").split("\n").map(x=>x.trim()).filter(Boolean).join("; ")).find(Boolean);
+  const ilos=iloNums(map,w.ilos);
+  if(ilos.length)bits.push(`<span class="tag" title="Outcomes covered">ILO ${ilos.join(", ")}</span>`);
+  wa.due.forEach(j=>bits.push(`<span class="tag due" title="Assessment due">Due: ${esc(aName(map.assessments[j],j))}</span>`));
+  return `<span class="week-name">${esc(w.label||"Untitled week")}</span>${has(w.dates)?`<span class="week-dates">${esc(w.dates)}</span>`:""}<span class="week-preview${preview?"":" empty"}">${preview?esc(preview):"Nothing planned yet"}</span>${bits.join("")}`;
+}
+function weekDerived(i){
+  const wa=weekAssessments(map,i),parts=[];
+  if(wa.due.length)parts.push("<strong>Due:</strong> "+wa.due.map(j=>esc(aName(map.assessments[j],j))).join(", "));
+  if(wa.running.length)parts.push("<strong>In progress:</strong> "+wa.running.map(j=>esc(aName(map.assessments[j],j))).join(", "));
+  return parts.join(" &nbsp;·&nbsp; ")||`<span style="color:var(--muted)">None this week. Set start and due weeks in section 3.</span>`;
+}
+const isMidSem=w=>/mid[\s.-]*sem/i.test(w.label||"");
+const isTeaching=w=>!isBreak(w);
+function renderBreakControl(){
+  const sel=$("breakAfter"),W=map.weeks,first=W.findIndex(isMidSem);
+  if(first<0){sel.innerHTML=`<option>No mid-semester weeks in the list</option>`;sel.disabled=true;$("breakNote").textContent="Add weeks named Mid-sem. 1 and Mid-sem. 2 to use this.";return}
+  sel.disabled=false;$("breakNote").textContent="Dates stay with their place in the calendar.";
+  let cur="";for(let i=first-1;i>=0;i--){if(!isMidSem(W[i])){cur=W[i].id;break}}
+  sel.innerHTML=W.filter(w=>!isMidSem(w)&&(isTeaching(w)||w.id===cur)).map(w=>`<option value="${w.id}" ${w.id===cur?"selected":""}>${esc(w.label||"Untitled week")}</option>`).join("");
+}
+// Move all mid-semester weeks (with their plans) to sit after the chosen week. Dates stay with calendar positions.
+function moveBreak(afterId){
+  const dates=map.weeks.map(w=>w.dates);
+  const mids=map.weeks.filter(isMidSem),rest=map.weeks.filter(w=>!isMidSem(w));
+  const at=rest.findIndex(w=>w.id===afterId);if(at<0)return;
+  map.weeks=[...rest.slice(0,at+1),...mids,...rest.slice(at+1)];
+  map.weeks.forEach((w,i)=>w.dates=dates[i]);
+  renderAll();
+}
+$("breakAfter").addEventListener("change",e=>moveBreak(e.target.value));
+function renderWeeks(){
+  renderBreakControl();
+  $("weeks").innerHTML=map.weeks.map((w,i)=>`<details class="item week${isBreak(w)?" break":""}" data-index="${i}" ${openWeeks.has(w.id)?"open":""}>
+    <summary>${weekSummaryHtml(w,i)}</summary>
+    <div class="week-body">
+      <div class="week-tools"><span class="item-title">Plan for ${esc(w.label||"this week")}</span><div class="item-actions">${moveBtns}<button class="icon-btn" data-action="insert" title="Add a week after this one">+ Week after</button><button class="icon-btn" data-action="remove" title="Remove">Remove</button></div></div>
+      <div class="grid">
+        <div class="field span-2"><label>Week name</label><input aria-label="Week ${i+1} name" data-key="label" value="${esc(w.label)}" placeholder="e.g. Week 1"></div>
+        <div class="field span-2"><label>Dates</label><input aria-label="Week ${i+1} dates" data-key="dates" value="${esc(w.dates)}" placeholder="e.g. 2–6 Mar"></div>
+        <div class="field span-2"><span class="lbl">Outcomes covered</span>${chips(map,w.ilos,`Week ${i+1} outcomes`)}</div>
+        <div class="field span-6"><span class="lbl">Summative / formative assessment this week</span><div class="derived" data-derived>${weekDerived(i)}</div></div>
+        ${W_TEXT.map(([k,l,ph,span])=>span===6?`<div class="field span-6"><label>${l}</label><input aria-label="${esc(w.label||"Week "+(i+1))} ${l}" data-key="${k}" value="${esc(w[k])}" placeholder="${esc(ph)}"></div>`:`<div class="field span-${span}"><label>${l}</label><textarea class="short" aria-label="${esc(w.label||"Week "+(i+1))} ${l}" data-key="${k}" placeholder="${esc(ph)}">${esc(w[k])}</textarea></div>`).join("")}
+      </div>
+    </div></details>`).join("")||`<div class="graph-empty">No weeks yet. Use + Add week or Reset to standard semester.</div>`;
+  $("toggleWeeks").textContent=map.weeks.length&&map.weeks.every(w=>openWeeks.has(w.id))?"Close all":"Open all";
+}
+// Refresh the parts of week cards that depend on other sections, without re-rendering inputs.
+function refreshWeekCards(){
+  document.querySelectorAll("#weeks .week").forEach(el=>{
+    const i=Number(el.dataset.index),w=map.weeks[i];if(!w)return;
+    el.querySelector("summary").innerHTML=weekSummaryHtml(w,i);
+    el.querySelector("[data-derived]").innerHTML=weekDerived(i);
+    el.classList.toggle("break",isBreak(w));
+  });
+}
+// The map grid, shared by the screen and the printout.
+function mapGrid(p,forPrint){
+  const W=p.weeks;
+  if(!W.length)return forPrint?"":`<div class="graph-empty">Add weeks in section 5 to see the map.</div>`;
+  const cls=forPrint?"pmap":"map-table";
+  const brk=W.map(isBreak);
+  const head=`<thead><tr><th class="rowh">${forPrint?"":"Outcome / assessment"}</th>${W.map((w,i)=>`<th class="${brk[i]?"brk":""}" title="${esc(w.label)}${has(w.dates)?" · "+esc(w.dates):""}">${esc(w.label||"—")}</th>`).join("")}</tr></thead>`;
+  const dueByWeek=W.map((_,i)=>weekAssessments(p,i).due);
+  let body="";
+  if(p.outcomes.length){
+    body+=`<tr class="grp"><th colspan="${W.length+1}">Learning outcomes</th></tr>`;
+    p.outcomes.forEach((o,oi)=>{
+      body+=`<tr><th class="rowh" title="${esc(o.text)}">${oi+1}. ${esc(o.text||"Outcome "+(oi+1))}</th>`+W.map((w,i)=>{
+        const cov=w.ilos.includes(o.id),asd=dueByWeek[i].some(j=>p.assessments[j].ilos.includes(o.id));
+        const tip=`${o.text?"Outcome "+(oi+1):""} · ${w.label}${cov?" · covered":""}${asd?" · assessed":""}`;
+        return `<td class="${brk[i]?"brk ":""}${forPrint?"":"ilo"}" ${forPrint?"":`data-o="${o.id}" data-w="${w.id}" title="${esc(tip)}"`}>${cov?'<span class="dot"></span>':""}${asd?'<span class="dia"></span>':""}</td>`}).join("")+`</tr>`;
+    });
+  }
+  const shown=p.assessments.map((a,i)=>[a,i]).filter(([a])=>has(a.name)||aSpan(p,a));
+  if(shown.length){
+    body+=`<tr class="grp"><th colspan="${W.length+1}">Assessment</th></tr>`;
+    shown.forEach(([a,ai])=>{
+      const sp=aSpan(p,a),g=has(a.grade)?` (${round1(num(a.grade))}%)`:"";
+      body+=`<tr><th class="rowh" title="${esc(aName(a,ai)+g)}">${esc(aName(a,ai))}${esc(g)}</th>`+W.map((w,i)=>{
+        const inBar=sp&&i>=sp.from&&i<=sp.to,isDue=sp&&sp.due===i;
+        return `<td class="${inBar?"bar ":brk[i]?"brk ":""}${isDue?"due":""}" ${forPrint?"":`title="${esc(aName(a,ai))}${isDue?" · due":inBar?" · in progress":""}"`}>${isDue?"Due":""}</td>`}).join("")+`</tr>`;
+    });
+  }
+  if(!body)return forPrint?"":`<div class="graph-empty">Add outcomes and assessments to see the map.</div>`;
+  const colW=forPrint?`<colgroup><col style="width:${W.length>14?27:32}%">${W.map(()=>"<col>").join("")}</colgroup>`:"";
+  const table=`<table class="${cls}">${colW}${head}<tbody>${body}</tbody></table>`;
+  const legend=forPrint
+    ?`<div class="legend"><span class="dot"></span> Outcome covered that week &nbsp;&nbsp; <span class="dia"></span> Outcome assessed (assessment due) <span class="sw" style="background:#fbe9c8"></span>Assessment in progress <span class="sw" style="background:#e9a63c"></span>Due</div>`
+    :`<div class="map-legend"><span><span class="dot"></span> Outcome covered that week</span><span><span class="dia"></span> Outcome assessed (assessment due)</span><span><span class="sw" style="background:#fbe9c8"></span>Assessment in progress</span><span><span class="sw" style="background:#e9a63c"></span>Due</span></div>`;
+  return forPrint?table+legend:`<div class="map-scroll">${table}</div>${legend}`;
+}
+function renderMap(){$("mapBox").innerHTML=mapGrid(map,false);renderSeq()}
+function renderAll(){renderOutcomes();renderAssessments();renderWeeks();renderSeqEditors();updateSummary()}
+function gradeCheck(p){
+  const graded=p.assessments.filter(a=>has(a.grade));
+  const total=round1(p.assessments.reduce((s,a)=>s+num(a.grade),0));
+  if(!graded.length)return{state:"",total,title:"No weightings yet",detail:"Add a grade (%) to each assessment in section 3.",badge:""};
+  if(total===100)return{state:"ok",total,title:"✓ Weightings add up to 100%",detail:"",badge:"✓ 100%"};
+  if(total>100)return{state:"over",total,title:`Over by ${round1(total-100)}%`,detail:`Assessment weightings add up to ${total}%.`,badge:`${total}% · over by ${round1(total-100)}%`};
+  return{state:"under",total,title:`${round1(100-total)}% still to allocate`,detail:`Assessment weightings add up to ${total}% of 100%.`,badge:`${total}% of 100%`};
+}
+function alignmentChecks(p){
+  const out=[];
+  if(!p.outcomes.length)return[{ok:false,text:"Add the course learning outcomes in section 2."}];
+  const notTaught=[],notAssessed=[];
+  p.outcomes.forEach((o,i)=>{
+    if(!p.weeks.some(w=>w.ilos.includes(o.id)))notTaught.push(i+1);
+    if(!p.assessments.some(a=>a.ilos.includes(o.id)))notAssessed.push(i+1);
+  });
+  const list=n=>(n.length>1?"Outcomes ":"Outcome ")+n.slice(0,-1).join(", ")+(n.length>1?" and ":"")+n[n.length-1];
+  out.push(notAssessed.length?{ok:false,text:`${list(notAssessed)} ${notAssessed.length>1?"aren't":"isn't"} assessed yet.`}:{ok:true,text:"Every outcome is assessed."});
+  out.push(notTaught.length?{ok:false,text:`${list(notTaught)} ${notTaught.length>1?"aren't":"isn't"} covered in any week yet.`}:{ok:true,text:"Every outcome is covered in at least one week."});
+  p.assessments.forEach((a,i)=>{
+    if(!has(a.name)&&!a.ilos.length&&!has(a.grade))return;
+    if(!a.ilos.length)out.push({ok:false,text:`${aName(a,i)} has no outcomes selected.`});
+    if(!a.due)out.push({ok:false,text:`${aName(a,i)} has no due week.`});
+  });
+  const crowded=p.weeks.map((w,i)=>[w,weekAssessments(p,i).due.length]).filter(([,n])=>n>=3);
+  crowded.forEach(([w,n])=>out.push({ok:false,text:`${n} assessments are due in ${w.label||"one week"}. Consider spreading them out.`}));
+  return out;
+}
+function updateSummary(){
+  const p=map;
+  $("outcomeCount").textContent=p.outcomes.length;
+  $("assessmentCount").textContent=p.assessments.length;
+  const gc=gradeCheck(p);
+  $("gradeTotal").textContent=gc.total+"%";
+  const hrs=round1(p.assessments.reduce((s,a)=>s+num(a.hours),0)),pts=num(p.points),expected=pts>0?pts*10:0;
+  $("hoursTotal").textContent=hrs?(expected?`${hrs} of ${expected} h`:`${hrs} h`):"—";
+  $("pointsNote").textContent=expected?`About ${expected} learning hours in total (1 point ≈ 10 hours).`:"";
+  $("weekCount").textContent=`${p.weeks.filter(weekHasContent).length} of ${p.weeks.length}`;
+  const st=$("gradeStatus");st.className="time-status "+gc.state;
+  st.innerHTML=`<strong>${esc(gc.title)}</strong>${esc(gc.detail)}${gc.state?`<div class="time-bar"><span style="width:${Math.min(100,Math.round(gc.total))}%"></span></div>`:""}`;
+  const badge=$("gradeBadge");badge.className="time-badge "+gc.state+(gc.state?"":" hidden");badge.textContent=gc.badge;
+  $("checks").innerHTML=alignmentChecks(p).map(c=>`<li class="${c.ok?"good":"warn"}">${esc(c.text)}</li>`).join("");
+  renderMap();
+  saveLocal();
+}
+
+// ---------- Events ----------
+function listOps(key,i,action,make){
+  const L=map[key];
+  if(action==="remove")L.splice(i,1);
+  if(action==="up"&&i>0)[L[i-1],L[i]]=[L[i],L[i-1]];
+  if(action==="down"&&i<L.length-1)[L[i+1],L[i]]=[L[i],L[i+1]];
+  if(action==="duplicate")L.splice(i+1,0,{...JSON.parse(JSON.stringify(L[i])),id:newId(key[0])});
+  if(action==="insert"){const w=make();L.splice(i+1,0,w);openWeeks.add(w.id)}
+}
+function cleanRefs(){
+  const oIds=new Set(map.outcomes.map(o=>o.id)),wIds=new Set(map.weeks.map(w=>w.id));
+  map.assessments.forEach(a=>{a.ilos=a.ilos.filter(i=>oIds.has(i));if(!wIds.has(a.start))a.start="";if(!wIds.has(a.due))a.due=""});
+  map.weeks.forEach(w=>w.ilos=w.ilos.filter(i=>oIds.has(i)));
+  (map.sequence||[]).forEach(s=>{if(!wIds.has(s.start))s.start="";if(!wIds.has(s.end))s.end=""});
+}
+function confirmRemove(key,i){
+  const it=map[key][i];
+  if(key==="outcomes"&&has(it.text))return confirm(`Remove outcome ${i+1}? It will also be taken off any weeks and assessments that use it.`);
+  if(key==="assessments"&&(has(it.name)||has(it.grade)))return confirm(`Remove "${aName(it,i)}"?`);
+  if(key==="weeks"&&weekHasContent(it))return confirm(`Remove "${it.label||"this week"}" and everything planned in it?`);
+  return true;
+}
+function handleList(container,key,onText){
+  const box=$(container);
+  const onEdit=e=>{
+    const item=e.target.closest(".item");if(!item)return;
+    const obj=map[key][Number(item.dataset.index)];if(!obj)return;
+    if(e.target.dataset.ilo){
+      const id=e.target.dataset.ilo;
+      obj.ilos=e.target.checked?[...new Set([...obj.ilos,id])].sort((a,b)=>map.outcomes.findIndex(o=>o.id===a)-map.outcomes.findIndex(o=>o.id===b)):obj.ilos.filter(x=>x!==id);
+      e.target.closest(".chip").classList.toggle("on",e.target.checked);
+    }else if(e.target.dataset.key){obj[e.target.dataset.key]=e.target.value}else return;
+    onText(e);updateSummary();
+  };
+  box.addEventListener("input",onEdit);
+  box.addEventListener("change",e=>{if(e.target.tagName==="SELECT")onEdit(e)});
+  box.addEventListener("click",e=>{
+    const b=e.target.closest("button[data-action]");if(!b)return;
+    const i=Number(b.closest(".item").dataset.index),action=b.dataset.action;
+    if(action==="remove"&&!confirmRemove(key,i))return;
+    listOps(key,i,action,()=>blankWeek(""));cleanRefs();renderAll();
+  });
+}
+handleList("outcomes","outcomes",()=>{});
+handleList("assessments","assessments",e=>{if(["start","due","name"].includes(e.target.dataset.key))refreshWeekCards()});
+handleList("weeks","weeks",e=>{
+  const k=e.target.dataset.key;
+  if(k==="label"||k==="dates"){refreshWeekCards();if(k==="label"){renderBreakControl();refreshSeqSelects()}document.querySelectorAll('#assessments select[data-key="start"],#assessments select[data-key="due"]').forEach(s=>{const v=s.value;s.innerHTML=weekOptions(v,"Not set")})}
+  else{const el=e.target.closest(".week"),i=Number(el.dataset.index);el.querySelector("summary").innerHTML=weekSummaryHtml(map.weeks[i],i)}
+});
+$("weeks").addEventListener("toggle",e=>{
+  const el=e.target;if(!el.classList||!el.classList.contains("week"))return;
+  const w=map.weeks[Number(el.dataset.index)];if(!w)return;
+  if(el.open)openWeeks.add(w.id);else openWeeks.delete(w.id);
+  $("toggleWeeks").textContent=map.weeks.length&&map.weeks.every(x=>openWeeks.has(x.id))?"Close all":"Open all";
+},true);
+$("toggleWeeks").onclick=()=>{const all=map.weeks.every(w=>openWeeks.has(w.id));map.weeks.forEach(w=>all?openWeeks.delete(w.id):openWeeks.add(w.id));renderWeeks()};
+$("mapBox").addEventListener("click",e=>{
+  const td=e.target.closest("td[data-o]");if(!td)return;
+  const w=map.weeks.find(x=>x.id===td.dataset.w);if(!w)return;
+  const id=td.dataset.o;
+  w.ilos=w.ilos.includes(id)?w.ilos.filter(x=>x!==id):[...w.ilos,id].sort((a,b)=>map.outcomes.findIndex(o=>o.id===a)-map.outcomes.findIndex(o=>o.id===b));
+  renderWeeks();updateSummary();
+});
+$("addOutcome").onclick=()=>{map.outcomes.push(blankOutcome());renderAll();const t=document.querySelectorAll("#outcomes textarea");t[t.length-1]?.focus()};
+$("addAssessment").onclick=()=>{map.assessments.push(blankAssessment());renderAll();const t=document.querySelectorAll('#assessments input[data-key="name"]');t[t.length-1]?.focus()};
+$("addWeek").onclick=()=>{const w=blankWeek("");map.weeks.push(w);openWeeks.add(w.id);renderAll();const t=document.querySelectorAll('#weeks input[data-key="label"]');t[t.length-1]?.focus()};
+$("resetWeeks").onclick=()=>{
+  if(map.weeks.some(weekHasContent)&&!confirm("Replace the week list with the standard 12-week semester? Everything planned in the weeks will be cleared, and assessment start and due weeks will be unset."))return;
+  map.weeks=DEFAULT_WEEKS.map(blankWeek);openWeeks.clear();cleanRefs();renderAll();
+};
+DETAIL_KEYS.concat(["includeEmptyWeeks"]).forEach(k=>{const el=$(k);el.addEventListener("input",syncFields);el.addEventListener("change",syncFields)});
+
+// ---------- Files ----------
+function collect(){syncFields();return JSON.parse(JSON.stringify(map))}
+function fileBase(p){return [p.code,p.title].filter(has).join(" ")||"course-map"}
+function download(){
+  const data=collect(),blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob),a=document.createElement("a");
+  const safe=fileBase(data).trim().replace(/[^\p{L}\p{N}_-]+/gu,"-").replace(/^-|-$/g,"");
+  a.href=url;a.download=`${safe||"course-map"}.json`;a.click();URL.revokeObjectURL(url);toast(`Saved as ${a.download}. Check your Downloads folder.`);
+}
+$("downloadBtn").onclick=download;
+$("uploadBtn").onclick=()=>$("fileInput").click();
+$("fileInput").onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;
+  e.target.value="";
+  let next;
+  try{const data=JSON.parse(await file.text());if(!isMap(data))throw Error("Not a course map");next=normalise(data)}
+  catch(err){alert("Couldn't open this file. Please choose a course map .json file saved from this tool.");return}
+  if(mapHasContent()&&!confirm(`Open "${file.name}"? This replaces the course map you're working on. Use Save to file first if you want to keep it.`))return;
+  map=next;openWeeks.clear();setFields();toast("Saved course map opened.");
+};
+function mapHasContent(){
+  syncFields();const p=map;
+  return DETAIL_KEYS.some(k=>has(p[k]))||p.outcomes.some(o=>has(o.text)||has(o.gp))||p.assessments.some(a=>A_FIELDS.some(f=>has(a[f]))||a.ilos.length)||p.weeks.some(weekHasContent)||p.sequence.length>0
+    ||p.weeks.length!==DEFAULT_WEEKS.length||p.weeks.some((w,i)=>w.label!==DEFAULT_WEEKS[i]);
+}
+$("newBtn").onclick=()=>{if(!mapHasContent()||confirm("Start a new course map? This clears the current map from this browser. Use Save to file first if you want to keep it.")){map=blank();openWeeks.clear();setFields()}};
+
+
+// ---------- Sequence view ----------
+const WHERE_LABEL=Object.fromEntries(WHERE);
+// Columns: every teaching week and mid-semester week, plus any other week that has something in it.
+function seqColumns(p,bars){
+  const used=new Set();bars.forEach(b=>{for(let i=b.from;i<=b.to;i++)used.add(i)});
+  return p.weeks.map((w,i)=>i).filter(i=>!isBreak(p.weeks[i])||isMidSem(p.weeks[i])||used.has(i));
+}
+// Merge consecutive weeks that hold the same line of text into one bar.
+function runsFromWeeks(p,getLines){
+  const out=[],open={};
+  p.weeks.forEach((w,i)=>{
+    const lines=getLines(w,i),seen=new Set();
+    lines.forEach(t=>{const k=t.toLowerCase();seen.add(k);if(open[k]&&open[k].to===i-1)open[k].to=i;else{open[k]={text:t,from:i,to:i};out.push(open[k])}});
+  });
+  return out;
+}
+function seqData(p){
+  const groups=[];
+  const span=(a,b)=>{const s=weekIndex(p,a),e=weekIndex(p,b);if(s<0&&e<0)return null;const x=s<0?e:s,y=e<0?s:e;return{from:Math.min(x,y),to:Math.max(x,y)}};
+  // Outcomes: one lane per outcome, a bar for each run of consecutive weeks.
+  const ilo=[];
+  p.outcomes.forEach((o,oi)=>{
+    let run=null;
+    p.weeks.forEach((w,i)=>{if(w.ilos.includes(o.id)){if(run&&run.to===i-1)run.to=i;else{run={kind:"ilo",lane:oi,from:i,to:i,text:`ILO ${oi+1}${has(o.text)?": "+o.text:""}`,title:`${oi+1}. ${o.text||"Outcome "+(oi+1)}`};ilo.push(run)}}});
+  });
+  groups.push({key:"ilo",label:"Intended learning outcomes",bars:ilo,lanes:Math.max(1,p.outcomes.length),fixedLanes:true});
+  const assess=p.assessments.map((a,i)=>{const sp=aSpan(p,a);if(!sp)return null;const g=has(a.grade)?` (${round1(num(a.grade))}%)`:"";
+    return{kind:"assess",from:sp.from,to:sp.to,text:aName(a,i)+g+(sp.due>=0?" · due "+(p.weeks[sp.due].label||""):""),loc:a.location,where:a.where,go:"a:"+a.id}}).filter(Boolean);
+  groups.push({key:"assess",label:"Assessment",bars:assess,loc:true});
+  const items=row=>p.sequence.filter(s=>s.row===row).map(s=>{const sp=span(s.start,s.end);return sp?{kind:row,...sp,text:s.text||"(untitled)",loc:s.location,where:s.where,go:"s:"+s.id}:null}).filter(Boolean);
+  groups.push({key:"feedback",label:"Feedback",bars:items("feedback"),loc:true});
+  groups.push({key:"activities",label:"Learning activities",bars:items("activities"),loc:true});
+  groups.push({key:"instruction",label:"Instruction",bars:items("instruction"),loc:true});
+  const topics=runsFromWeeks(p,w=>{const t=String(w.topics||"").split("\n").map(x=>x.trim()).filter(Boolean).join("; ");return t?[t]:[]}).map(r=>({kind:"topics",...r}));
+  groups.push({key:"topics",label:"Topics",bars:topics});
+  groups.push({key:"modules",label:"Modules",bars:items("modules")});
+  return groups;
+}
+// Pack bars into as few lanes as possible without overlaps.
+function packLanes(bars){
+  const ends=[];
+  [...bars].sort((a,b)=>a.from-b.from||b.to-a.to).forEach(b=>{let l=ends.findIndex(e=>e<b.from);if(l<0){l=ends.length;ends.push(-1)}ends[l]=b.to;b.lane=l});
+  return Math.max(1,ends.length);
+}
+function seqGrid(p,forPrint){
+  const groups=seqData(p);
+  const all=groups.flatMap(g=>g.bars);
+  const cols=seqColumns(p,all);
+  if(!cols.length)return `<div class="graph-empty">Add weeks in section 5 to see the sequence.</div>`;
+  const colOf={};cols.forEach((wi,c)=>colOf[wi]=c+2);
+  const W=p.weeks;
+  let html="",r=2;
+  html+=`<div class="sh corner" style="grid-column:1;grid-row:1">${forPrint?"":"Week"}</div>`;
+  cols.forEach((wi,c)=>html+=`<div class="sh${isBreak(W[wi])?" brk":""}" style="grid-column:${c+2};grid-row:1">${esc(W[wi].label||"—")}${has(W[wi].dates)?`<small>${esc(W[wi].dates)}</small>`:""}</div>`);
+  const place=(b,row,cls,text,title,go)=>{
+    // Clip to visible columns (all touched weeks are visible, so this only guards odd data).
+    let a=b.from,z=b.to;while(a<=z&&colOf[a]==null)a++;while(z>=a&&colOf[z]==null)z--;if(a>z)return "";
+    return `<div class="bar ${cls}" style="grid-column:${colOf[a]}/${colOf[z]+1};grid-row:${row}" title="${esc(title)}"${go&&!forPrint?` data-go="${go}"`:""}>${esc(text)}</div>`;
+  };
+  const bgRow=(row,span,extra)=>cols.map((wi,c)=>`<div class="bg${extra}${isBreak(W[wi])?" brk":""}" style="grid-column:${c+2};grid-row:${row}/span ${span}"></div>`).join("");
+  groups.forEach(g=>{
+    const lanes=g.fixedLanes?g.lanes:packLanes(g.bars);
+    html+=`<div class="gl" style="grid-column:1;grid-row:${r}/span ${lanes}">${g.label}</div>`+bgRow(r,lanes,"");
+    g.bars.forEach(b=>html+=place(b,r+b.lane,"b-"+g.key,b.text,b.title||b.text,b.go));
+    r+=lanes;
+    if(g.loc){
+      const withLoc=g.bars;
+      html+=`<div class="gl loc" style="grid-column:1;grid-row:${r}/span ${lanes}">Location / tool</div>`+bgRow(r,lanes," loc");
+      withLoc.forEach(b=>{if(!has(b.loc)&&!b.where)return;const wl=b.where?WHERE_LABEL[b.where]:"";const t=[b.loc,wl&&!has(b.loc)?wl:""].filter(has).join("");
+        html+=place(b,r+b.lane,"loc l-"+(b.where||"none"),t||wl,[b.loc,wl].filter(has).join(" · "),b.go)});
+      r+=lanes;
+    }
+  });
+  const grid=`<div class="seq" style="grid-template-columns:${forPrint?"9em":"150px"} repeat(${cols.length},minmax(${forPrint?"0":"92px"},1fr))">${html}</div>`;
+  const legend=`<div class="seq-legend"><span><b>Location / tool:</b></span><span><span class="sw" style="background:#d7efe9;border-left:3px solid #2a8a74"></span>On campus</span><span><span class="sw" style="background:#e6e0f6;border-left:3px solid #6c55b5"></span>Online</span><span><span class="sw" style="background:linear-gradient(90deg,#d7efe9,#e6e0f6);border-left:3px solid #4b6f99"></span>Both</span><span><span class="sw" style="background:#f1f3f5;border-left:3px solid #b8c2c9"></span>Not set</span></div>`;
+  return forPrint?grid+legend:`<div class="seq-scroll">${grid}</div>${legend}`;
+}
+function renderSeq(){const b=$("seqBox");if(b)b.innerHTML=seqGrid(map,false)}
+function seqItemHtml(s,i){
+  return `<div class="item compact" data-index="${i}" data-id="${s.id}"><div class="grid">
+    <div class="field span-2"><label>Description</label><input data-key="text" aria-label="Description" value="${esc(s.text)}" placeholder="${esc((SEQ_ROWS.find(r=>r[0]===s.row)||[])[2]||"")}"></div>
+    <div class="field span-1"><label>From</label><select data-key="start" aria-label="From week">${weekOptions(s.start,"Not set")}</select></div>
+    <div class="field span-1"><label>To</label><select data-key="end" aria-label="To week">${weekOptions(s.end,"Not set")}</select></div>
+    ${s.row==="modules"?`<div class="field span-2" style="display:flex;justify-content:flex-end;gap:5px">${moveBtns}<button class="icon-btn" data-action="remove">Remove</button></div>`:
+    `<div class="field span-1"><label>Location / tool</label><input data-key="location" aria-label="Location or tool" value="${esc(s.location)}" placeholder="e.g. Lab, Canvas"></div>
+    <div class="field span-1"><label>Where</label><select data-key="where" aria-label="On campus or online">${WHERE.map(([v,l])=>`<option value="${v}" ${s.where===v?"selected":""}>${l}</option>`).join("")}</select></div>
+    <div class="field span-6" style="display:flex;justify-content:flex-end;gap:5px;margin-top:-2px">${moveBtns}<button class="icon-btn" data-action="duplicate">Duplicate</button><button class="icon-btn" data-action="remove">Remove</button></div>`}
+  </div></div>`;
+}
+function renderSeqEditors(){
+  $("seqEditors").innerHTML=SEQ_ROWS.map(([row,label,,one])=>{
+    const list=map.sequence.map((s,i)=>[s,i]).filter(([s])=>s.row===row);
+    return `<div class="seq-sub" data-row="${row}"><div class="panel-head"><h3>${label} <span class="note">(${list.length})</span></h3><button class="btn btn-light btn-small" data-add="${row}">+ Add ${one}</button></div>
+      <div class="item-list">${list.map(([s,i])=>seqItemHtml(s,i)).join("")||`<p class="note" style="margin:0">None yet.</p>`}</div></div>`;
+  }).join("");
+}
+function refreshSeqSelects(){
+  document.querySelectorAll('#seqEditors .item').forEach(el=>{const s=map.sequence[Number(el.dataset.index)];if(!s)return;
+    el.querySelector('[data-key="start"]').innerHTML=weekOptions(s.start,"Not set");el.querySelector('[data-key="end"]').innerHTML=weekOptions(s.end,"Not set")});
+}
+$("seqEditors").addEventListener("input",e=>{
+  const item=e.target.closest(".item"),k=e.target.dataset.key;if(!item||!k)return;
+  const s=map.sequence[Number(item.dataset.index)];if(!s)return;
+  s[k]=e.target.value;
+  // Keep the span sensible: setting From with no To (or To before From) moves To along.
+  if(k==="start"&&s.start&&(!s.end||weekIndex(map,s.end)<weekIndex(map,s.start))){s.end=s.start;item.querySelector('[data-key="end"]').value=s.end}
+  if(k==="end"&&s.end&&!s.start){s.start=s.end;item.querySelector('[data-key="start"]').value=s.start}
+  updateSummary();
+});
+$("seqEditors").addEventListener("click",e=>{
+  const add=e.target.closest("[data-add]");
+  if(add){map.sequence.push(blankSeq(add.dataset.add));renderSeqEditors();updateSummary();const its=document.querySelectorAll(`#seqEditors [data-row="${add.dataset.add}"] .item input[data-key="text"]`);its[its.length-1]?.focus();return}
+  const b=e.target.closest("button[data-action]");if(!b)return;
+  const i=Number(b.closest(".item").dataset.index),s=map.sequence[i],act=b.dataset.action;
+  const same=map.sequence.map((x,j)=>[x,j]).filter(([x])=>x.row===s.row).map(([,j])=>j),pos=same.indexOf(i);
+  if(act==="remove"){if(has(s.text)&&!confirm(`Remove "${s.text}"?`))return;map.sequence.splice(i,1)}
+  if(act==="duplicate")map.sequence.splice(i+1,0,{...s,id:newId("s")});
+  if(act==="up"&&pos>0){const j=same[pos-1];[map.sequence[j],map.sequence[i]]=[map.sequence[i],map.sequence[j]]}
+  if(act==="down"&&pos<same.length-1){const j=same[pos+1];[map.sequence[j],map.sequence[i]]=[map.sequence[i],map.sequence[j]]}
+  renderSeqEditors();updateSummary();
+});
+// Clicking a bar jumps to the thing it came from.
+$("seqBox").addEventListener("click",e=>{
+  const bar=e.target.closest("[data-go]");if(!bar)return;
+  const [t,id]=bar.dataset.go.split(":");
+  let el=null;
+  if(t==="s")el=document.querySelector(`#seqEditors .item[data-id="${id}"]`);
+  if(t==="a"){const i=map.assessments.findIndex(a=>a.id===id);el=document.querySelectorAll("#assessments .item")[i]}
+  if(!el)return;
+  el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),1400);
+  const f=el.querySelector("input");if(f)f.focus({preventScroll:true});
+});
+// Start the sequence from the weekly plan: readings and lecture-type activities become instruction,
+// other activities become learning activities, and the evaluation and feedback box becomes feedback.
+const INSTRUCTION_RE=/lecture|reading|video|demonstrat|presentation by|podcast|recorded/i;
+function fillFromWeeks(){
+  // Set-up weeks before teaching starts hold admin tasks, not teaching, so they're left out.
+  const prep=w=>/prior|before/i.test(w.label||"");
+  const L=(s,w)=>prep(w)?[]:String(s||"").split("\n").map(x=>x.trim()).filter(Boolean);
+  const src={
+    instruction:runsFromWeeks(map,w=>[...L(w.readings,w).map(x=>"Reading: "+x),...L(w.activities,w).filter(x=>INSTRUCTION_RE.test(x))]),
+    activities:runsFromWeeks(map,w=>L(w.activities,w).filter(x=>!INSTRUCTION_RE.test(x))),
+    feedback:runsFromWeeks(map,w=>L(w.feedback,w))
+  };
+  const filled=[],skipped=[];
+  Object.entries(src).forEach(([row,runs])=>{
+    const name=SEQ_ROWS.find(r=>r[0]===row)[1];
+    if(map.sequence.some(s=>s.row===row)){skipped.push(name);return}
+    if(!runs.length)return;
+    runs.forEach(r=>{const where=/\(async\)|online|canvas|forum|quiz/i.test(r.text)?"online":/\(sync\)|lecture|tutorial|lab|workshop|in class|in tutorial/i.test(r.text)?"campus":"";
+      map.sequence.push({...blankSeq(row,map.weeks[r.from].id,map.weeks[r.to].id),text:r.text.replace(/\s*\((a?sync)\)\s*$/i,""),where})});
+    filled.push(name);
+  });
+  renderSeqEditors();updateSummary();
+  if(filled.length)toast(`Added ${filled.join(", ").toLowerCase()} from the weekly plan.${skipped.length?` ${skipped.join(" and ")} already had bars, so ${skipped.length>1?"they were":"it was"} left alone.`:""} Check the on campus / online settings.`);
+  else if(skipped.length)toast("Those rows already have bars. Remove them first to fill from the weekly plan again.");
+  else toast("Nothing to add yet. Fill in readings, activities or feedback in section 5 first.");
+}
+$("fillSeq").onclick=fillFromWeeks;
+// A3 printout of the sequence, scaled to fit on one sheet.
+const SEQ_W=(420-16)*MM,SEQ_H=(297-16)*MM;
+function printSeq(){
+  const p=collect(),root=$("seqRoot");
+  const faculty=p.faculty==="Other"?(p.facultyOther||""):p.faculty;
+  const meta=[["Teaching team",p.team],["Study mode",p.studyMode],["Semester",[p.semester,p.year].filter(has).join(" ")],["Points",p.points],["Faculty",faculty]].filter(m=>has(m[1]));
+  root.innerHTML=`<div class="doc-head"><div><p class="doc-kicker">Course sequence</p><h1 class="doc-title">${esc([p.code,p.title].filter(has).join(" · ")||"Untitled course")}</h1></div><div class="seq-meta">${meta.map(m=>`<div><strong>${m[0]}</strong>${esc(m[1])}</div>`).join("")}</div></div>${seqGrid(p,true)}${p.outcomes.some(o=>has(o.text))?`<p class="ilo-key-h">Intended learning outcomes · by the end of this course, students will be able to:</p><ol class="ilo-key">${p.outcomes.map((o,i)=>`<li><strong>${i+1}.</strong> ${esc(o.text)}</li>`).join("")}</ol>`:""}`;
+  root.classList.add("measuring");root.style.zoom="";
+  const setFont=pt=>root.style.setProperty("--sf",pt+"pt");
+  const sizes=[11,10,9.5,9,8.5,8,7.5,7,6.5,6];
+  const chosen=sizes.find(pt=>{setFont(pt);return root.scrollHeight<=SEQ_H*0.98})||6;
+  setFont(chosen);
+  const h=root.scrollHeight;
+  root.classList.remove("measuring");
+  if(h>SEQ_H*0.98)root.style.zoom=(SEQ_H*0.98/h).toFixed(3);
+  let st=$("printPageStyle");if(!st){st=document.createElement("style");st.id="printPageStyle";document.head.appendChild(st)}
+  st.textContent=`@page{size:A3 landscape;margin:8mm}`;
+}
+
+// ---------- Printout ----------
+function escPrint(s){return esc(s).replace(/\n/g,"<br>")}
+function lines(s){const L=String(s||"").split("\n").map(x=>x.trim()).filter(Boolean);return L.length>1?`<ol class="cell-list">${L.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:esc(L[0]||"")}
+function table(headers,rows,cls="",widths=null){
+  const cols=widths?`<colgroup>${widths.map(w=>`<col style="width:${w}">`).join("")}</colgroup>`:"";
+  return `<table class="doc-table ${cls}">${cols}<thead><tr>${headers.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table>`;
+}
+// Share out column widths by how much text each column holds, within sensible limits.
+function fitWidths(cols,available){
+  const weights=cols.map(c=>Math.max(c.min,Math.min(c.max,Math.pow(c.chars+20,0.75))));
+  const sum=weights.reduce((a,b)=>a+b,0);
+  return weights.map(w=>(available*w/sum).toFixed(1)+"%");
+}
+const avgLen=list=>list.length?list.reduce((s,x)=>s+String(x||"").length,0)/list.length:0;
+const weekWithDates=(p,id)=>{const w=p.weeks.find(x=>x.id===id);return w?esc(w.label||"Untitled week")+(has(w.dates)?`<span class="wk-dates">${esc(w.dates)}</span>`:""):""};
+function buildPrint(p){
+  const faculty=p.faculty==="Other"?(p.facultyOther||"Other"):p.faculty;
+  // Details
+  const metaCells=[["Faculty",faculty],["Programme",p.programme],["Course code",p.code],["Year",p.year],["Semester",p.semester],["Points",p.points]];
+  const meta=table(metaCells.map(c=>c[0]),[`<tr>${metaCells.map(c=>`<td>${escPrint(c[1])}</td>`).join("")}</tr>`],"meta",["22%","26%","13%","11%","15%","13%"]);
+  const descRows=[["Teaching team",p.team],["Study mode(s)",p.studyMode],["Course prescription",p.prescription],["Course overview",p.overview],["Prerequisites",p.prereqs],["Prepares students for",p.leadsTo]].filter(r=>has(r[1]));
+  const desc=descRows.length?`<table class="doc-table">${`<colgroup><col style="width:15%"><col></colgroup>`}<tbody>${descRows.map(r=>`<tr><th>${r[0]}</th><td>${escPrint(r[1])}</td></tr>`).join("")}</tbody></table>`:"";
+  // Outcomes and methods
+  const oGp=p.outcomes.some(o=>has(o.gp));
+  const outcomes=table(["#","Intended learning outcome"].concat(oGp?["Graduate profile"]:[]),p.outcomes.length?p.outcomes.map((o,i)=>`<tr><td class="num">${i+1}</td><td>${escPrint(o.text)}</td>${oGp?`<td>${escPrint(o.gp)}</td>`:""}</tr>`):[`<tr><td colspan="${oGp?3:2}" class="muted-print">No learning outcomes entered.</td></tr>`],"",["2.6em","auto"].concat(oGp?["24%"]:[]));
+  const secO=`<div class="sec keep"><div class="section-heading">Intended learning outcomes</div><p class="lead">By the end of this course, students will be able to:</p>${outcomes}</div>`;
+  const secM=has(p.methods)?`<div class="sec keep"><div class="section-heading">Teaching and learning methods</div><table class="doc-table"><tbody><tr><td>${escPrint(p.methods)}</td></tr></tbody></table></div>`:"";
+  const short=p.outcomes.reduce((s,o)=>s+o.text.length,0)<900&&p.methods.length<900;
+  const middle=secM&&short?`<div class="two-col"><div>${secO}</div><div>${secM}</div></div>`:secO+secM;
+  // Assessment: drop optional columns nobody filled in
+  const A=p.assessments.filter(a=>A_FIELDS.some(f=>has(a[f]))||a.ilos.length);
+  const opt={mode:A.some(a=>has(a.mode)),gp:A.some(a=>has(a.gp)),lane:A.some(a=>has(a.lane)),hours:A.some(a=>has(a.hours)),start:A.some(a=>a.start)};
+  const cols=[["#","2.2em"],["Assessment","auto"]].concat(opt.start?[["Start","9%"]]:[],[["Due","12%"],["Grade","5.5%"]],opt.mode?[["Individual or group","8.5%"]]:[],[["Outcomes","7%"]],opt.gp?[["Graduate profile","15%"]]:[],opt.lane?[["Lane","5.5%"]]:[],opt.hours?[["Hours","5.5%"]]:[]);
+  const aRows=A.map(a=>{const i=p.assessments.indexOf(a);return `<tr><td class="num">${i+1}</td><td><strong>${esc(aName(a,i))}</strong>${has(a.type)||has(a.purpose)?`<br><span class="small">${esc([a.type,a.purpose].filter(has).join(" · "))}</span>`:""}${has(a.desc)?`<div class="small" style="margin-top:.2em">${escPrint(a.desc)}</div>`:""}</td>${opt.start?`<td>${weekWithDates(p,a.start)}</td>`:""}<td>${weekWithDates(p,a.due)}${has(a.dueDate)?`<span class="wk-dates">${esc(a.dueDate)}</span>`:""}</td><td class="r">${has(a.grade)?round1(num(a.grade))+"%":""}</td>${opt.mode?`<td>${esc(a.mode)}</td>`:""}<td>${iloNums(p,a.ilos).join(", ")}</td>${opt.gp?`<td>${escPrint(a.gp)}</td>`:""}${opt.lane?`<td class="c">${esc(a.lane.replace("Lane ",""))}</td>`:""}${opt.hours?`<td class="r">${has(a.hours)?round1(num(a.hours)):""}</td>`:""}</tr>`});
+  if(A.length){
+    const gi=cols.findIndex(c=>c[0]==="Grade"),gc=gradeCheck(p),hrs=round1(A.reduce((s,a)=>s+num(a.hours),0));
+    const tail=cols.slice(gi+1).map(c=>c[0]==="Hours"?`<th class="r">${hrs||""}</th>`:"<th></th>").join("");
+    aRows.push(`<tr><th colspan="${gi}" style="text-align:right">Total</th><th class="r">${gc.total}%</th>${tail}</tr>`);
+  }else aRows.push(`<tr><td colspan="${cols.length}" class="muted-print">No assessments entered.</td></tr>`);
+  const assess=table(cols.map(c=>c[0]),aRows,"",cols.map(c=>c[1]));
+  const gc=gradeCheck(p);
+  const secA=`<div class="sec"><div class="section-heading">Assessment</div>${assess}${opt.lane?`<div class="small">Lane 1: secure, supervised assessment. Lane 2: open assessment where AI and other tools may be used.</div>`:""}</div>`;
+  // Map
+  const grid=mapGrid(p,true);
+  const secMap=grid?`<div class="sec keep" id="pMap"><div class="section-heading">Course map at a glance</div>${grid}</div>`:"";
+  // Weekly plan: hide empty columns and (optionally) empty weeks
+  const W=p.weeks.map((w,i)=>({w,i,wa:weekAssessments(p,i)})).filter(x=>p.includeEmptyWeeks||weekHasContent(x.w)||x.wa.due.length);
+  const wc=[["ilos","Outcomes"],["assess","Assessment"],["objectives","Weekly learning objectives"],["topics","Topics covered"],["readings","Readings"],["activities","Learning activities"],["feedback","Evaluation and feedback"],["location","Location / tool"]]
+    .filter(([k])=>k==="assess"?W.some(x=>x.wa.due.length):k==="ilos"?W.some(x=>x.w.ilos.length):W.some(x=>has(x.w[k])));
+  const fixed={ilos:6,assess:11};
+  const textKeys=wc.map(c=>c[0]).filter(k=>!fixed[k]);
+  const avail=100-9-wc.reduce((s,[k])=>s+(fixed[k]||0),0);
+  const tw=fitWidths(textKeys.map(k=>({chars:avgLen(W.map(x=>x.w[k])),min:14,max:45})),avail);
+  const wWidths=["9%"].concat(wc.map(([k])=>fixed[k]?fixed[k]+"%":tw[textKeys.indexOf(k)]));
+  const wRows=W.map(({w,wa})=>`<tr class="${isBreak(w)?"brk-row":""}"><td><span class="wk-label">${esc(w.label||"Untitled week")}</span>${has(w.dates)?`<span class="wk-dates">${esc(w.dates)}</span>`:""}</td>${wc.map(([k])=>{
+    if(k==="ilos")return `<td class="c">${iloNums(p,w.ilos).join(", ")}</td>`;
+    if(k==="assess")return `<td>${wa.due.map(j=>`<strong>Due:</strong> ${esc(aName(p.assessments[j],j))}`).join("<br>")}</td>`;
+    return `<td>${lines(w[k])}</td>`}).join("")}</tr>`);
+  const weekly=W.length?table(["Week"].concat(wc.map(c=>c[1])),wRows,"week-table",wWidths):`<table class="doc-table"><tbody><tr><td class="muted-print">No weeks planned yet.</td></tr></tbody></table>`;
+  const secW=`<div class="sec" id="pWeeks"><div class="section-heading">Week-by-week plan</div>${weekly}</div>`;
+  const title=[p.code,p.title].filter(has).join(" · ")||"Untitled course";
+  const sideBox=gc.state?`<div class="doc-time">Assessment weighting<strong>${gc.total}%</strong>${gc.state!=="ok"?`<span class="time-flag ${gc.state}">${esc(gc.title)}</span>`:""}</div>`:"";
+  return `<div class="print-page">
+    <div class="doc-head"><div><p class="doc-kicker">Course map</p><h1 class="doc-title">${esc(title)}</h1></div>${sideBox}</div>
+    ${meta}${desc}${middle}${secA}${secMap}${secW}
+  </div>`;
+}
+const PAGE_H=(210-10-13)*MM; // printable height of A4 landscape in CSS px
+function printDoc(){
+  const p=collect(),root=$("printRoot");
+  root.classList.add("measuring");
+  root.innerHTML=buildPrint(p);
+  const setFont=pt=>root.style.setProperty("--pf",pt+"pt");
+  // Use the largest text size (10pt down to 7.5pt) that doesn't add pages compared with the smallest size.
+  // Pages are estimated by laying the blocks out in order: a section that is kept whole moves to the next page
+  // when it would cross a page break, and the week-by-week plan moves when it would start near the bottom.
+  const pages=pt=>{
+    setFont(pt);
+    const PH=PAGE_H*0.96,page=root.querySelector(".print-page");let shift=0,end=0;
+    [...page.children].forEach(el=>{
+      let top=el.offsetTop+shift;const h=el.offsetHeight,pageTop=Math.floor(top/PH)*PH;
+      const secs=el.classList.contains("sec")?[el]:[...el.querySelectorAll(".sec")];
+      const keep=secs.length&&secs.every(x=>x.classList.contains("keep"))&&h<=PH*0.85;
+      if((keep&&top+h>pageTop+PH)||(el.id==="pWeeks"&&top-pageTop>PH*0.7)){shift+=pageTop+PH-top;top=pageTop+PH}
+      end=Math.max(end,top+h);
+    });
+    return Math.ceil(end/PH);
+  };
+  const sizes=[10,9.5,9,8.5,8,7.5],least=pages(7.5);
+  const chosen=sizes.find(pt=>pages(pt)<=least)||8;
+  setFont(chosen);
+  // Keep sections whole where they fit on a page; let long ones flow across pages.
+  root.querySelectorAll(".sec").forEach(s=>{if(s.offsetHeight>PAGE_H*0.85)s.classList.remove("keep")});
+  // Start the week-by-week plan on a new page when it would otherwise begin near the bottom of a page.
+  const wk=$("pWeeks");
+  if(wk){const top=wk.offsetTop%PAGE_H;if(top>PAGE_H*0.7)wk.classList.add("new-page")}
+  root.classList.remove("measuring");
+  // Footer on every page with course and page numbers.
+  const cssStr=v=>'"'+String(v||"").replace(/[\\"]/g,"\\$&").replace(/[\n\r]/g," ")+'"';
+  let st=$("printPageStyle");if(!st){st=document.createElement("style");st.id="printPageStyle";document.head.appendChild(st)}
+  st.textContent=`@page{size:A4 landscape;margin:10mm 12mm 13mm;@bottom-left{content:${cssStr(["Course map",p.code,p.title].filter(has).join(" · "))};font:7pt Arial,sans-serif;color:#667680}@bottom-right{content:"Page " counter(page) " of " counter(pages);font:7pt Arial,sans-serif;color:#667680}}`;
+}
+let printMode="doc";
+function doPrint(){printMode="doc";document.body.classList.remove("print-seq");window.print()}
+function doPrintSeq(){printMode="seq";document.body.classList.add("print-seq");window.print()}
+window.addEventListener("beforeprint",()=>{if(printMode==="seq")printSeq();else printDoc()});
+window.addEventListener("afterprint",()=>{printMode="doc";document.body.classList.remove("print-seq")});
+$("printSeqBtn").onclick=doPrintSeq;$("printSeqBtn2").onclick=doPrintSeq;
+// Help pop-ups: any element with data-help="<dialog id>" opens that dialog.
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-help]");if(!b)return;
+  e.preventDefault();
+  const d=$(b.dataset.help);if(!d)return;
+  if(d.showModal)d.showModal();else d.setAttribute("open","");
+});
+document.querySelectorAll("dialog.abc-dialog").forEach(d=>d.addEventListener("click",e=>{if(e.target===d||e.target.closest("[data-close]"))d.close()}));
+$("printBtn").onclick=doPrint;
+// If the course map is open in another tab, both tabs autosave to the same place, so warn.
+window.addEventListener("storage",e=>{if(e.key!==STORAGE_KEY)return;const el=$("autosave");el.textContent="⚠ Changed in another tab. The last tab you type in is the one kept.";el.classList.add("warn")});
+setFields();
+</script>
+</body>
+</html>
